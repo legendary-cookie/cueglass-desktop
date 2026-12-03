@@ -26,7 +26,7 @@ import { Vault } from './vault';
 
 import { ChatGPTAuth } from './auth';
 
-import { providers, listModels, suggestedModels, regions, validateCustomUrl, testConnection } from './providers';
+import { providers, listModels, suggestedModels, regions, validateCustomUrl, testConnection, keySite } from './providers';
 
 import { Runner } from './runner';
 
@@ -292,6 +292,7 @@ app.whenReady().then(async()=>{
  handle('export-session',async(data:unknown)=>{const text=JSON.stringify(data,null,2);if(text.length>2000000)throw new Error('Session export is too large.');const result=await dialog.showSaveDialog(window,{defaultPath:'cueglass-session.json',filters:[{name:'Session JSON',extensions:['json']}]});if(!result.canceled&&result.filePath)await writeFile(result.filePath,text,'utf8');});
 
  handle('manage-usage',()=>shell.openExternal('https://chatgpt.com/#settings/Usage'));
+ handle('open-key-site',async(id:ProviderId)=>{const url=typeof id==='string'&&Object.hasOwn(providers,id)?keySite(id,vault.data.regions?.[id]):undefined;if(!url)throw new Error('No key page for this provider.');await shell.openExternal(url);});
 
  for(const name of Object.keys(shortcuts) as ShortcutAction[]){hotkeyBindings[name]=shortcuts[name];hotkeys[name]=globalShortcut.register(shortcuts[name],callbacks[name]);}
  for(const key of recoveryCandidates){hotkeyBindings.recover=key;if(globalShortcut.register(key,recover)){hotkeys.recover=true;break;}}hotkeys.recover??=false;

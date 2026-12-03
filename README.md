@@ -23,6 +23,8 @@ The installer includes Fast, Balanced and Higher accuracy multilingual Whisper m
 
 Choose a microphone, system playback or supported application audio. Choose a speech language, correct transcripts, and choose an independent answer language. Enable automatic speech-pause answers deliberately, or use Answer now. Select a provider and model for each answer card; Auto prefers lower usage/latency among available choices. Each additional card makes an additional request.
 
+Connect a ChatGPT plan by signing in, or add API keys for DeepSeek, Kimi, GLM, Qwen, Claude, OpenAI, Gemini, OpenRouter, Groq or any OpenAI-compatible endpoint; see [AI providers and sign-in](docs/PROVIDERS.md). Fill in the Prep tab (company, role, job description, resume) to tailor answers.
+
 Pin locks movement; Top controls always-on-top. Light/Dark/High contrast, custom colors, text size, compact mode and 0–90% background transparency are configurable. The tray provides Show/Hide, Settings, Pause and Quit. Global shortcuts are configurable, with collision feedback and recovery.
 
 ## Documentation

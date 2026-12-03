@@ -19,3 +19,6 @@ describe('model discovery auth failures',()=>{
  it('does not hide a rejected key behind suggested models',async()=>{const {listModels}=await import('../src/providers');vi.stubGlobal('fetch',async()=>new Response('{"error":{"message":"invalid key"}}',{status:401}));await expect(listModels('deepseek','bad')).rejects.toThrow('Bad API key');vi.unstubAllGlobals();});
  it('falls back to suggestions when discovery is missing',async()=>{const {listModels}=await import('../src/providers');vi.stubGlobal('fetch',async()=>new Response('',{status:404}));const models=await listModels('glm','k');expect(models.map(m=>m.id)).toContain('glm-4.6');vi.unstubAllGlobals();});
 });
+describe('key pages',()=>{
+ it('opens only allow-listed pages for the stored region',async()=>{const {keySite}=await import('../src/providers');expect(keySite('kimi','China')).toBe('https://platform.moonshot.cn');expect(keySite('kimi')).toBe('https://platform.moonshot.ai');expect(keySite('deepseek','China')).toBe('https://platform.deepseek.com');expect(keySite('practice')).toBeUndefined();});
+});

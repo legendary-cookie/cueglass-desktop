@@ -37,7 +37,7 @@ export interface Bridge {
  captureSources():Promise<CaptureSource[]>;captureImage(id:string):Promise<PreviewImage>;
  speechModels():Promise<SpeechModelState[]>;downloadModel(id:string):Promise<void>;cancelModelDownload():Promise<void>;selectSpeechModel(id:string):Promise<void>;
  audio(state:'recording'|'paused'|'stopped',source:'microphone'|'system',consent:boolean):Promise<void>; transcribe(wav:ArrayBuffer):Promise<string>; pickWhisper():Promise<Settings>; settings():Promise<Settings>;
- importSession():Promise<{transcript:Transcript[];context:string;answers:string}|undefined>; exportSession(session:{transcript:Transcript[];context:string;answers:string}):Promise<void>; manageUsage():Promise<void>;
+ importSession():Promise<{transcript:Transcript[];context:string;answers:string}|undefined>; exportSession(session:{transcript:Transcript[];context:string;answers:string}):Promise<void>; manageUsage():Promise<void>; openKeySite(id:ProviderId):Promise<void>;
  onVoice(callback:(event:VoiceEvent)=>void):()=>void;onSpeech(callback:(event:SpeechEvent)=>void):()=>void;
  onDownload(callback:(progress:DownloadProgress)=>void):()=>void;onMeter(callback:(peak:number)=>void):()=>void;
  onEvent(callback:(event:AnswerEvent)=>void):()=>void; onAction(callback:(action:string)=>void):()=>void; onStatus(callback:(status:Status)=>void):()=>void;

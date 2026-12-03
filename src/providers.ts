@@ -117,3 +117,7 @@ export async function testConnection(id:ProviderId,token:string,config:ProviderC
  if(!response.ok)throw await providerError(response,id,token,config);const body=await response.json();const models=body.data??body.models;if(!Array.isArray(models))throw new Error('Provider returned an invalid model catalog.');return {ok:true,models:models.length,ms:Date.now()-start,message:'Connection succeeded.'};
  }catch(error){return {ok:false,models:0,ms:Date.now()-start,message:error instanceof Error?error.message:'Connection failed.'};}
 }
+
+// Allow-listed key pages; the main process opens only these.
+export const keySites:Partial<Record<ProviderId,string|Record<'China'|'International',string>>>={deepseek:'https://platform.deepseek.com',glm:{China:'https://open.bigmodel.cn',International:'https://z.ai'},kimi:{China:'https://platform.moonshot.cn',International:'https://platform.moonshot.ai'},qwen:{China:'https://bailian.console.aliyun.com',International:'https://modelstudio.console.alibabacloud.com'},claude:'https://console.anthropic.com',openai:'https://platform.openai.com',openrouter:'https://openrouter.ai/keys',groq:'https://console.groq.com',gemini:'https://aistudio.google.com'};
+export function keySite(id:ProviderId,region?:string):string|undefined{const site=keySites[id];if(!site)return undefined;return typeof site==='string'?site:site[region==='China'?'China':'International'];}
