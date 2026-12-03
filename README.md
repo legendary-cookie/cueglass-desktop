@@ -2,7 +2,7 @@
 
 A configurable desktop overlay for interview practice and permitted meeting assistance. Local multilingual speech transcription, streamed provider answers, and an optional comparison of up to three selected models.
 
-**[Download the Windows installer](https://github.com/legendary-cookie/cueglass-desktop/releases/latest)** · **[Getting started](docs/QUICKSTART.md)** · **[Whisper model guide](docs/MODELS.md)** · **[Troubleshooting](docs/TROUBLESHOOTING.md)**
+**[Download the Windows installer](https://github.com/legendary-cookie/cueglass-desktop/releases/latest)** · **[Getting started](docs/QUICKSTART.md)** · **[Speech model guide](docs/MODELS.md)** · **[Troubleshooting](docs/TROUBLESHOOTING.md)**
 
 The installer includes **Qwen3-ASR 1.7B** (the default "Best accuracy" speech engine) plus Fast, Balanced and Accent mode multilingual Whisper models. No separate Python, Ollama or model download is needed. Qwen3-ASR needs about 2 GB of RAM while listening; on older or slower PCs choose Balanced or Fast. Online AI answers require your own supported account or separately billed provider credentials; local transcription works without them.
 
@@ -10,9 +10,38 @@ The installer includes **Qwen3-ASR 1.7B** (the default "Best accuracy" speech en
 
 **[Open the step-by-step beginner guide](docs/BEGINNER-GUIDE.md)** — plain-language instructions to download and install Cueglass, try it without an account, connect AI answers, and get help if something does not work.
 
-**Set up and use it in a real call:** [watch the setup video](docs/video/cueglass-setup-and-use.mp4) (about 2½ minutes, with captions and the interviewer's voice): connect DeepSeek, add your resume and the job, choose the speech language, and let Cueglass listen to an interviewer and answer three questions, one of them in Chinese.
+## See it in action
 
-**Prefer to watch?** [Watch the video](docs/video/cueglass-walkthrough.mp4) (about 1 minute, with captions) of trying Cueglass without an account: open Controls, type a question and get a practice answer. It never turns on your microphone. (Click the link, then press the play button.)
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/video/cueglass-setup-and-use.mp4"><img src="docs/images/readme/cueglass-setup-and-use-preview.jpg" alt="Setup video: Cueglass answering a live interview question about designing a rate limiter"></a><br><b>Set up and use it in a real call</b> (2½ min, captions and the interviewer's voice): connect DeepSeek, add your resume and the job, choose the speech language, then Cueglass listens to an interviewer and answers three questions, one in Chinese.</td>
+<td width="50%" valign="top"><a href="docs/video/cueglass-walkthrough.mp4"><img src="docs/images/readme/cueglass-walkthrough-preview.jpg" alt="Walkthrough video: an offline practice answer in Cueglass, no account needed"></a><br><b>Try it with no account</b> (40 s, captions): add a sample question, press Answer now and get an offline practice answer. The microphone stays off.</td>
+</tr>
+</table>
+
+Click a picture to open the video, then press play.
+
+## Configuration
+
+Everything is set from four tabs. Recording and automatic answers stay off until you turn them on.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/readme/session.png" alt="Session tab with the first-run checklist, model choice and Answer now button"><br><b>Session</b> · first-run checklist, one or more answer models, Answer now or automatic answers after speech pauses.</td>
+<td width="50%" valign="top"><img src="docs/images/readme/accounts.png" alt="Accounts tab with provider cards for DeepSeek, Kimi, GLM and Qwen"><br><b>Accounts</b> · sign in with a ChatGPT plan or add API keys; China or International region for Kimi, GLM and Qwen; Test connection before the call.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/images/readme/prep.png" alt="Prep tab with company, role, job description and resume filled in"><br><b>Prep</b> · company, role, job description, resume and notes, stored encrypted and used to tailor answers.</td>
+<td valign="top"><img src="docs/images/readme/speech.png" alt="Controls tab: speech language, answer language, Chinese characters and speech presets"><br><b>Speech</b> · speech and answer languages, Simplified or Traditional Chinese, and the offline speech presets (Qwen3-ASR by default; Balanced or Fast for slower PCs).</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/images/readme/appearance.png" alt="Appearance panel: transparency, text size, theme, colors, pin and always-on-top"><br><b>Appearance</b> · see-through background, text size, theme and colors with a contrast check, pin, always on top and compact layout.</td>
+<td valign="top"><img src="docs/images/readme/guardrails.png" alt="Visibility, shortcuts and usage guardrails"><br><b>Visibility, shortcuts and guardrails</b> · capture setting, global shortcuts, a paid-request switch and a per-session request budget.</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><img src="docs/images/readme/timing.png" alt="Realtime timing settings"><br><b>Realtime timing</b> · how long the speech must pause before an automatic answer, and the minimum gap between automatic answers.</td>
+</tr>
+</table>
 
 ## Before you install
 

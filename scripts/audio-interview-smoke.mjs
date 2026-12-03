@@ -15,11 +15,12 @@ const out=resolve(process.env.OUT_DIR??'evidence/audio-run');await rm(out,{recur
 const profileName='audio-interview';const profile=resolve('test-user-data',profileName);
 await rm(profile,{recursive:true,force:true});await mkdir(profile,{recursive:true});
 await writeFile(join(profile,'ui-preferences.json'),JSON.stringify({compact:false,topmost:false,opacity:1,transparent:false,textSize:15,bounds:{x:700,y:30,width:1000,height:800}}));
-const app=await electron.launch({executablePath:resolve('node_modules/electron/dist/electron.exe'),args:['.','--smoke',`--smoke-profile=${profileName}`],cwd:process.cwd(),timeout:30000});
+// CUE_EXE=<installed Cueglass.exe> tests an installed copy instead of this source tree.
+const installed=process.env.CUE_EXE;const app=await electron.launch({executablePath:installed?resolve(installed):resolve('node_modules/electron/dist/electron.exe'),args:[...(installed?[]:['.']),'--smoke',`--smoke-profile=${profileName}`],cwd:process.cwd(),timeout:60000});
 const report={video,events:[],transcript:[],answers:[],errors:[]};const t0=Date.now();const at=()=>+((Date.now()-t0)/1000).toFixed(1);
 const log=(name,data={})=>{report.events.push({t:at(),name,...data});console.log(`[${at()}s]`,name,JSON.stringify(data).slice(0,240));};
 app.process().stderr.on('data',d=>{const t=String(d);if(/DIAG/.test(t))console.log('MAINERR',t.trim().slice(0,300));});
-const page=await app.firstWindow();page.on('pageerror',e=>report.errors.push(String(e)));page.on('crash',()=>report.errors.push('renderer crash'));
+const page=await app.firstWindow();report.exe=installed??'source tree';page.on('pageerror',e=>report.errors.push(String(e)));page.on('crash',()=>report.errors.push('renderer crash'));
 const frames=[];const cdp=await page.context().newCDPSession(page);cdp.on('Page.screencastFrame',async f=>{frames.push({data:f.data,t:f.metadata.timestamp});await cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});});
 const caption=async(text)=>{await page.evaluate(t=>{let c=document.getElementById('demo-caption');if(!c){c=document.createElement('div');c.id='demo-caption';c.style.cssText='position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:99999;background:rgba(20,28,45,.92);color:#fff;font:600 16px Segoe UI;padding:9px 16px;border-radius:10px;max-width:92%;text-align:center;pointer-events:none';document.body.append(c);}c.textContent=t;c.hidden=!t;},text);};
 const tab=name=>page.locator(`[data-tab="${name}"]`).click();
@@ -39,7 +40,7 @@ try{
  await page.locator('#share-text').check();
  await tab('controls');await page.locator('#paid').check();await page.locator('#max-requests').fill('30');await page.locator('#max-requests').blur();
  if(!(await page.locator('#mixed-speech').isChecked()))await page.locator('#mixed-speech').check();
- if(process.env.SPEECH_MODEL)await page.evaluate(async id=>{await window.cue.selectSpeechModel(id);},process.env.SPEECH_MODEL);
+ if(process.env.SPEECH_MODEL)await page.evaluate(async id=>{await window.cue.selectSpeechModel(id);},process.env.SPEECH_MODEL); report.appVersion=(await page.evaluate(()=>window.cue.status())).version;report.speechModels=await page.evaluate(async()=>(await window.cue.speechModels()).filter(m=>m.selected).map(m=>m.id));
  log('setup done',{models:await page.evaluate(async()=>(await window.cue.speechModels()).filter(m=>m.selected).map(m=>m.id))});
  // Start the "call".
  player=spawn('ffplay',['-autoexit','-window_title','Interviewer - mock call','-x','640','-y','360','-left','20','-top','60','-loglevel','error',video],{stdio:'ignore'});

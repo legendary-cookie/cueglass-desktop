@@ -1,4 +1,14 @@
-# Release 0.6.0 validation
+# Release 0.7.0 validation (2026-12-04)
+
+- Lint, TypeScript, production build and 128 unit tests in 20 files passed.
+- `npm run smoke` passed on Electron 44.12.1: offline practice answer, sample question, recording refused without consent, encrypted storage, capture affinity 17/0/17.
+- Installer: 1.89 GB (under NSIS's 2 GiB limit), 129 files; the build re-checked the Qwen3-ASR and Whisper model hashes.
+- `scripts/installer-qwen-check.mjs` (isolated silent install): installed in 13 s, 2.23 GB installed; all four model hashes, the CrispASR runtime and the license files present; a clean profile starts on Qwen3-ASR with speech ready; silent uninstall worked.
+- Live spoken interview on the **installed** 0.7.0 app (`CUE_EXE=... scripts/audio-interview-smoke.mjs`): Qwen3-ASR selected, 5/5 questions transcribed and answered by DeepSeek `deepseek-flash`, 2.1-2.9 s after each question's transcript appeared, Chinese in Simplified, no errors, no speech-engine process left running. Test copy uninstalled afterwards.
+- Security: safe-anything scan reduced from 10 to 4 dependency findings; the remaining tar/minimatch advisories are inside electron-builder (build-time only).
+- Not tested: a signed installer (still unsigned); global shortcuts Ctrl+Shift+X and Ctrl+Shift+S did not register on the test PC (another app likely holds them).
+
+## Release 0.6.0 validation
 
 - Lint, TypeScript and 85 unit tests in 14 files passed.
 - Windows UI/main/native production build and directory packaging passed.

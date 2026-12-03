@@ -6,13 +6,13 @@ You need a Windows computer. Windows 11 is recommended.
 
 **Set up and use it in a real call:** [watch the setup video](video/cueglass-setup-and-use.mp4) (about 2½ minutes, with captions and the interviewer's voice): connect DeepSeek, add your resume and the job, choose the speech language, and let Cueglass listen to an interviewer and answer three questions, one of them in Chinese.
 
-**Prefer to watch?** [Watch the video](video/cueglass-walkthrough.mp4) (about 1 minute, with captions) of trying Cueglass without an account: open Controls, type a question and get a practice answer. It never turns on your microphone. (Click the link, then press the play button.)
+**Prefer to watch?** [Watch the video](video/cueglass-walkthrough.mp4) (40 seconds, with captions) of trying Cueglass without an account: add a sample question, press Answer now and get an offline practice answer. It never turns on your microphone. (Click the link, then press the play button.)
 
 ## 1. Download Cueglass
 
 1. Open the [Cueglass download page](https://github.com/legendary-cookie/cueglass-desktop/releases/latest).
 2. Find **Assets** near the bottom of the release. Click it if the download list is hidden.
-3. Download the file whose name starts with **Cueglass-Setup** and ends with **.exe**. For version 0.6.0, it is `Cueglass-Setup-0.6.0-x64.exe`.
+3. Download the file whose name starts with **Cueglass-Setup** and ends with **.exe**. For version 0.7.0, it is `Cueglass-Setup-0.7.0-x64.exe`.
 4. Also download **SHA256SUMS.txt**. This lets you check that the installer downloaded correctly.
 
    ![The GitHub release page. Under Assets, the file Cueglass-Setup-0.6.0-x64.exe is outlined in red.](images/00-download-page.png)
@@ -23,14 +23,14 @@ Choose the installer rather than either of the **Source code** downloads.
 
 The current installer is unsigned, so Windows may show a warning. Do not turn off Windows security. On a work computer, ask your IT team if installation is blocked.
 
-To check version 0.6.0:
+To check version 0.7.0:
 
 1. Open **File Explorer** and go to the folder containing your download, usually **Downloads**.
 2. Click the address bar at the top, type `powershell`, and press **Enter**.
 3. Paste this command and press **Enter**:
 
    ```powershell
-   Get-FileHash .\Cueglass-Setup-0.6.0-x64.exe -Algorithm SHA256
+   Get-FileHash .\Cueglass-Setup-0.7.0-x64.exe -Algorithm SHA256
    ```
 
 4. Open **SHA256SUMS.txt** in Notepad.

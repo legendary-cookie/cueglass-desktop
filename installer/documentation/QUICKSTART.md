@@ -1,7 +1,7 @@
 # Install and start
 
-1. Download `Cueglass-Setup-0.6.0-x64.exe` and `SHA256SUMS.txt` from the [release](https://github.com/legendary-cookie/cueglass-desktop/releases/tag/v0.6.0).
-2. In PowerShell, run `Get-FileHash .\Cueglass-Setup-0.6.0-x64.exe -Algorithm SHA256` and compare with the published checksum. A checksum confirms identical bytes, not a trusted publisher identity.
+1. Download `Cueglass-Setup-0.7.0-x64.exe` and `SHA256SUMS.txt` from the [release](https://github.com/legendary-cookie/cueglass-desktop/releases/tag/v0.6.0).
+2. In PowerShell, run `Get-FileHash .\Cueglass-Setup-0.7.0-x64.exe -Algorithm SHA256` and compare with the published checksum. A checksum confirms identical bytes, not a trusted publisher identity.
 3. Run the installer under your ordinary Windows account. It installs into `%LOCALAPPDATA%\Programs\Cueglass`, adds a current-user Start-menu entry and **Cueglass (installed)** desktop shortcut, and appears in Windows Installed apps. No admin elevation is requested. Existing unrelated nonempty installation folders are refused.
 4. Open the installed shortcut. Installation does not automatically launch the app. If another Cueglass copy is running, save/export that session and Quit it through its tray before opening the installed copy; the existing process can receive the second launch.
 5. In Controls, keep **Best accuracy** (Qwen3-ASR) or choose another bundled speech preset; on slower PCs choose **Balanced** or **Fast**. All four are available offline immediately. Start with an explicit speech language when known; use Auto when needed.

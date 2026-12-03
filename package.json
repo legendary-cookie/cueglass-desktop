@@ -1,6 +1,6 @@
 {
   "name": "cueglass",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Personal Windows interview practice and permitted meeting assistance",
   "author": "Cueglass",
   "license": "MIT",
@@ -42,7 +42,7 @@
     "electronDist": "node_modules/electron/dist",
     "npmRebuild": false,
     "directories": {
-      "output": "release/0.6.0"
+      "output": "release/0.7.0"
     },
     "files": [
       "dist/**",

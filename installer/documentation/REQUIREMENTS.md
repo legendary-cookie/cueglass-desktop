@@ -14,7 +14,7 @@ These are **practical recommendations, not measured minimum specifications**:
 | Meeting app + Balanced/Accent mode | 16 GB RAM or more and spare CPU capacity while the meeting runs; SSD recommended |
 | Best accuracy (Qwen3-ASR 1.7B, default) | 6-core x64 CPU and 16 GB RAM; it uses about 2 GB in use and reserves 4.7 GB. Measured 4.7x faster than real time on 4 threads of a Ryzen 7 9700X |
 | GPU | Not required. Transcription is CPU-only (Whisper up to 4 threads; Qwen3-ASR uses the same thread cap); GPU capability is not used automatically. |
-| Disk | Allow about 5 GB free to download and install. Measured for 0.6.0: installer 1.89 GB, installed app 2.23 GB (most of it the Qwen3-ASR model). Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
+| Disk | Allow about 5 GB free to download and install. Measured for 0.7.0: installer 1.89 GB, installed app 2.23 GB (most of it the Qwen3-ASR model). Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
 | Network | Not needed for the four included speech presets or offline practice; needed for sign-in/catalog refresh/online answers/optional downloads. |
 
 No low-end hardware certification or universal real-time guarantee is claimed. If transcription lags, use Fast, reduce competing workload, and pause/correct if chunks are dropped. Installation includes the CPU runtime and weights; Python, FFmpeg CLI, Ollama and another local model service are not required for these presets.
