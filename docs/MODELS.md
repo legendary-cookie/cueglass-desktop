@@ -59,6 +59,24 @@ Error rate = word error rate (character error rate for Chinese) against the refe
 
 What this means: Balanced is good enough for English with common accents, Chinese and Russian. For Arabic and French it misses a third to a half of the words, and Accent mode cuts that by more than half. Best accuracy is far better again but took longer than the clip itself, so it can't keep up with a live call on this CPU.
 
+### Candidate: Qwen3-ASR-0.6B (same 28 clips, 2026-12-04)
+
+[Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) (Apache-2.0) run through llama.cpp b12966 (`llama-server`, model kept loaded) with the official [ggml-org Q8_0 files](https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF) (767 MiB model + 204 MiB audio encoder). Same clips and scoring as above; language left on auto. Whisper times above include starting whisper-cli for every clip, Qwen times do not, so the speed columns favour Qwen somewhat.
+
+| Group | Whisper Balanced | Whisper Accent mode | Whisper Best accuracy | Qwen3-ASR, CPU 4 threads | Qwen3-ASR, GPU (Vulkan, RX 9070 XT) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Accented and dialect English (12) | 22% | 19% | 19% | 9% | 9% |
+| English, native (3) | 8% | 9% | 7% | 7% | 7% |
+| Chinese (3) | 23% | 27% | 1% | 2% | 2% |
+| Russian (3) | 20% | 18% | 11% | 19% | 19% |
+| French (3) | 35% | 16% | 2% | 5% | 5% |
+| Arabic, Egyptian (3) | 51% | 17% | 7% | 15% | 13% |
+| Spanish (1) | 13% | 3% | 0% | 3% | 3% |
+| **All 28** | **25%** | **18%** | **11%** | **9%** | **9%** |
+| Time per clip (avg) | 1.6 s | 5.4 s | 23.1 s | 0.95 s | 0.13 s |
+
+Qwen3-ASR made the fewest mistakes overall at Balanced-like speed on CPU, writes Simplified Chinese and punctuation by itself, and is the best on accented English by a wide margin. Russian errors are mostly formatting ("Wi-Fi" vs "wifi", "седьмым" vs "7-м"). Not yet integrated into the app.
+
 ## Provenance, hashes and licenses
 
 Weights are pinned to `ggerganov/whisper.cpp` revision `5359861c739e955e79d9a303bcbc70fb988958b1` on Hugging Face. Sizes and SHA-256 values were checked against that revision's upstream LFS metadata and downloaded bytes. The installer contains the MIT copyright/license texts for OpenAI Whisper and whisper.cpp. No additional model license acceptance or gated download is required.
