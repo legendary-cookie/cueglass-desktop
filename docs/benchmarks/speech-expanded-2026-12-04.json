@@ -1,0 +1,5640 @@
+{
+ "date": "2026-12-04",
+ "machine": "Ryzen 7 9700X, Radeon RX 9070 XT (Vulkan), Windows 11",
+ "metric": "word error rate (character error rate for zh and yue) after normalisation; see scripts/speech-bench/README.md",
+ "clips": 1162,
+ "groups": 71,
+ "scores": {
+  "cohere-transcribe": {
+   "clips": 1102,
+   "failed": 0,
+   "wild": 8,
+   "rtf": 0.0216,
+   "median_sec": 0.145,
+   "languages": {
+    "en": {
+     "err": 0.1664,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.3261,
+     "clips": 200
+    },
+    "yue": {
+     "err": 0.2274,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.0206,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.0713,
+     "clips": 80
+    },
+    "ar": {
+     "err": 0.5398,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0853,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2661,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0533,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0159,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0455,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0205,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0101,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.0403,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.1136,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.4555,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.5739,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.4806,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.5326,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.4716,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.4849,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.2201,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.1978,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 0.2274,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.0286,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.006,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.0324,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.0131,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.0079,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.0894,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.0463,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.0633,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.1343,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.0874,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.1401,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.7356,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.8333,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.2453,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.303,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.8352,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.7816,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.5314,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.51,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.6494,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.172,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2522,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.1981,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.3314,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.3284,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.2784,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1379,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1467,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.1818,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.1709,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1366,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.1683,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.3171,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1322,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.1085,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1285,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.191,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.0958,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.215,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1419,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.3776,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.1077,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2128,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2121,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0189,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.1212,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0682,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0323,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0556,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.0408,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "firered-asr2": {
+   "clips": 716,
+   "failed": 0,
+   "wild": 0,
+   "rtf": 0.1738,
+   "median_sec": 0.859,
+   "languages": {
+    "en": {
+     "err": 0.1652,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.0348,
+     "clips": 200
+    },
+    "yue": {
+     "err": 0.1032,
+     "clips": 20
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.106,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.3211,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0756,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0516,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0545,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0287,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0202,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.021,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.011,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.0427,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.0352,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.0247,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.055,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.0461,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.0301,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.0672,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.0324,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 0.1032,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.112,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2174,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.2107,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.3545,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.2814,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.2345,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1681,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1565,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.2211,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.1496,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1024,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.1274,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.2195,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1839,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.129,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1089,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.1834,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1018,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.1554,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1903,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.4481,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.0923,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2447,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.1667,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0566,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.1919,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0909,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.043,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0556,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.0306,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "gigaam-v4": {
+   "clips": 556,
+   "failed": 1,
+   "wild": 1,
+   "rtf": 0.0475,
+   "median_sec": 0.306,
+   "languages": {
+    "en": {
+     "err": 0.1592,
+     "clips": 496
+    },
+    "ru": {
+     "err": 0.0483,
+     "clips": 60
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0461,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2936,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0622,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0397,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0591,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0369,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "ru-fleurs": {
+     "err": 0.0656,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.0246,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.0177,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.132,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2116,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.2453,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.3256,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.2793,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.2139,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1552,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1222,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.1916,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.2094,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.0878,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.1562,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.2927,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1379,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.1026,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1285,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.191,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1257,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.171,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1645,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.3693,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.0692,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2872,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2273,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0377,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.1818,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0682,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0108,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0463,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.051,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "jais-asr": {
+   "clips": 220,
+   "failed": 0,
+   "wild": 10,
+   "rtf": 0.7577,
+   "median_sec": 3.479,
+   "languages": {
+    "ar": {
+     "err": 0.4048,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "ar-msa-fleurs": {
+     "err": 0.0643,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.1115,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.3631,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.7236,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.2679,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.3081,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.6966,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.5427,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.5092,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.49,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.6972,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    }
+   }
+  },
+  "omniasr-llm-300m": {
+   "clips": 1162,
+   "failed": 0,
+   "wild": 167,
+   "rtf": 0.06,
+   "median_sec": 0.267,
+   "languages": {
+    "en": {
+     "err": 0.3732,
+     "clips": 496
+    },
+    "zh": {
+     "err": 1.3913,
+     "clips": 200
+    },
+    "yue": {
+     "err": 1.1726,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.4563,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.3231,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.7055,
+     "clips": 60
+    },
+    "ar": {
+     "err": 1.4085,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.1452,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.3394,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0889,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0992,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0955,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0779,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0303,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.4726,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.381,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.6655,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 1.3169,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 4.0283,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 1.0412,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 2.7589,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 1.408,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 2.4104,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.536,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 1.1726,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.3007,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.1747,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.1667,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.3333,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 1.0979,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.5085,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.2033,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.095,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.5896,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.6284,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.8033,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.8496,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.1183,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.3885,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 2.0273,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 2.374,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.3736,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.4242,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 1.8652,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 1.8805,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 1.476,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 1.743,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 1.8167,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.24,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.4377,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.3585,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.4928,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.629,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.5979,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.2716,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.8875,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.4988,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.2308,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.8146,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.2596,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.2683,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.3966,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.3255,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.3984,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.4347,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.5269,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.272,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.3097,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.5685,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.1385,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 1.117,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.25,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.1132,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.2424,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.1136,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.2151,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0926,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.1122,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "qwen3-asr-0.6b": {
+   "clips": 1162,
+   "failed": 0,
+   "wild": 15,
+   "rtf": 0.0152,
+   "median_sec": 0.089,
+   "languages": {
+    "en": {
+     "err": 0.1479,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.075,
+     "clips": 200
+    },
+    "yue": {
+     "err": 0.0968,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.0419,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.1161,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.198,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.6074,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0622,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2569,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0711,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0317,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0773,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0246,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0202,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.021,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.0293,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.0712,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.0493,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.1201,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.0825,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.078,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.1204,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.153,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.0899,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 0.0968,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.0571,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.0301,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.0463,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.0392,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.0159,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.1277,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.0975,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.1086,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.1716,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.0902,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.2295,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.5133,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.162,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.2994,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.6474,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.8862,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.5547,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.4798,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.8464,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.8703,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.631,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.6345,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.8008,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.116,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2116,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.239,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.2767,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.2836,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.2165,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1379,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.132,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.172,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.1453,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1073,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.113,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.2561,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1494,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.0762,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.0976,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.1683,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1257,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.1451,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1323,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.4025,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.1077,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.234,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2045,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0472,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.1515,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0682,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0215,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0556,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.0408,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "qwen3-asr-1.7b": {
+   "clips": 1162,
+   "failed": 0,
+   "wild": 15,
+   "rtf": 0.0318,
+   "median_sec": 0.174,
+   "languages": {
+    "en": {
+     "err": 0.1317,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.0627,
+     "clips": 200
+    },
+    "yue": {
+     "err": 0.0694,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.0352,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.0923,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.1181,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.5617,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0346,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2477,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0622,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0198,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0409,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0328,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0101,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.021,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.022,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.0712,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.0493,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.0883,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.0653,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.0922,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.0702,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.1343,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.0647,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 0.0694,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.0503,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.006,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.037,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.0196,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.0238,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.0915,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.0926,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.0679,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.1343,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.0847,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.1475,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.1947,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.108,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.2548,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.6107,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.874,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.4566,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.4141,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.8315,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.8191,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.5941,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.5703,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.753,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.116,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2058,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.1824,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.2478,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.2537,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.1675,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1336,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1296,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.1425,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.141,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.0683,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.1034,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.2317,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1552,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.0821,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1122,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.1256,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1377,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.1269,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1419,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.3402,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.0692,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2234,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.1667,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0377,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.1111,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0909,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0323,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0648,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.051,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "rumble-2-flash": {
+   "clips": 1162,
+   "failed": 0,
+   "wild": 12,
+   "rtf": 0.0197,
+   "median_sec": 0.114,
+   "languages": {
+    "en": {
+     "err": 0.147,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.2276,
+     "clips": 200
+    },
+    "yue": {
+     "err": 0.2952,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.04,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.1063,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.1814,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.5852,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0576,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2844,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0756,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0317,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0773,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.041,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0202,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.0306,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.1099,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.2313,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.2887,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.3322,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.4055,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.2766,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.3779,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.2313,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.2086,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 0.2952,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.0599,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.0301,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.0324,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.0196,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.0185,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.1064,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.1074,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.086,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.1343,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.1148,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.2377,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.3363,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.1465,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.2261,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.575,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.9024,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.4679,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.5,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.8914,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.8737,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.6937,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.6426,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.7968,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.12,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.1942,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.1824,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.3026,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.2644,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.1907,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1638,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1491,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.1695,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.1282,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1024,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.1202,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.2561,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1437,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.085,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1106,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.1759,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1377,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.1373,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1323,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.3776,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.1077,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2128,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2121,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0566,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.1616,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0795,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0215,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0648,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.0408,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "sensevoice-small": {
+   "clips": 716,
+   "failed": 0,
+   "wild": 0,
+   "rtf": 0.0177,
+   "median_sec": 0.123,
+   "languages": {
+    "en": {
+     "err": 0.2041,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.1026,
+     "clips": 200
+    },
+    "yue": {
+     "err": 0.1113,
+     "clips": 20
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0806,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.367,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0933,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0794,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.1091,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0861,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0404,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.0274,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.0623,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.0996,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.1021,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.1307,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.1753,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.1773,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.1271,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.097,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.1115,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 0.1113,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.168,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2203,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.2579,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.4063,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.3539,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.2887,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1853,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.2005,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.2359,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.1752,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1561,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.2043,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.3902,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.2356,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.1173,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1593,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.2513,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1737,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.2124,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1839,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.4772,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.0923,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.3191,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2121,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.066,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.2323,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.1023,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0538,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0833,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.1122,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "voxtral-mini-4b-realtime": {
+   "clips": 1162,
+   "failed": 35,
+   "wild": 37,
+   "rtf": 0.1244,
+   "median_sec": 0.728,
+   "languages": {
+    "en": {
+     "err": 0.2118,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.4242,
+     "clips": 200
+    },
+    "yue": {
+     "err": 1.7435,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.0352,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.1203,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.2196,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.5141,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.2535,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2569,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0622,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0238,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.05,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0328,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.0339,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.1868,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.5053,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.4613,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.7774,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.6529,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.8262,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.6087,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.291,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.3309,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 1.7435,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.0531,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.012,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.0278,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.0458,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.0106,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.1894,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.0612,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.0679,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.2313,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.0984,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.377,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.4425,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.0746,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.1497,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.4533,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.9512,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.4415,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.404,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.8464,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.8157,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.5941,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.6386,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.7012,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.14,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.258,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.2767,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.3804,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.4456,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.3711,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1853,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1638,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.2113,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.3376,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.161,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.1779,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.3049,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1839,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.129,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1593,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.3191,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1377,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.2332,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1484,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.3983,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.1,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2553,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.25,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0755,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.2121,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0795,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.043,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0556,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.0918,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "whisper-base": {
+   "clips": 1162,
+   "failed": 5,
+   "wild": 39,
+   "rtf": 0.0278,
+   "median_sec": 0.077,
+   "languages": {
+    "en": {
+     "err": 0.2315,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.4429,
+     "clips": 200
+    },
+    "yue": {
+     "err": 2.6,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.1377,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.2853,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.3943,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.8201,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0945,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.3394,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0978,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0516,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.1091,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.1066,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0202,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.1081,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.2637,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.5801,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.6232,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.6961,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.6529,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.6773,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.5853,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.3321,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.2806,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 2.6,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.1415,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.0783,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.1435,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.1895,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.1323,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.3191,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.2579,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.2986,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.2687,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.2623,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.4754,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.7345,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.4602,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.4682,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.9087,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.9756,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.7623,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.7222,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.9251,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 1.0717,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.8635,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.8635,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.9721,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.204,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2493,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.3774,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.4265,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.3902,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.3222,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.2457,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1956,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.3194,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.1581,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1659,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.2019,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.439,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.3448,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.1642,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1675,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.2588,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1976,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.2617,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1774,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.5809,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.0923,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.3404,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2348,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.1321,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.2525,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.1477,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.1075,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0833,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.1224,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "whisper-large-v3-turbo": {
+   "clips": 1162,
+   "failed": 0,
+   "wild": 7,
+   "rtf": 0.0197,
+   "median_sec": 0.129,
+   "languages": {
+    "en": {
+     "err": 0.1708,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.2833,
+     "clips": 200
+    },
+    "yue": {
+     "err": 0.1726,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.0225,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.0797,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.1215,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.5122,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0507,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2202,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0667,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0198,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.05,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0205,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.0258,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.1832,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.452,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.3486,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.417,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.3849,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.3936,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.4682,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.2463,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.2014,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 0.1726,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.0313,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.0181,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.0278,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.0131,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.0079,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.0979,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.0545,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.0769,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.1343,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.0847,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.1393,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.2212,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.0797,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.1847,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.5079,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.8333,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.3811,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.3687,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.8052,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.8089,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.6347,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.5462,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.7211,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.184,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.2522,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.217,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.3516,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.3348,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.3067,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1638,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.154,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.2015,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.141,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1512,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.1538,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.3171,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.1839,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.1232,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1154,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.1784,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1257,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.2383,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1484,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.3693,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.0846,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2447,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2273,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.0283,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.101,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.0795,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0215,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0741,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.051,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "whisper-small": {
+   "clips": 1162,
+   "failed": 20,
+   "wild": 27,
+   "rtf": 0.0212,
+   "median_sec": 0.106,
+   "languages": {
+    "en": {
+     "err": 0.1973,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.3523,
+     "clips": 200
+    },
+    "yue": {
+     "err": 1.0,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.0649,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.1699,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.2346,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.674,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.0691,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.2844,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.0711,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.0238,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.0864,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.0615,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0606,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.0839,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.1758,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.4911,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.4331,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.5972,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.4708,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.4645,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.4682,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.3731,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.2698,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 1.0,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.0884,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.0301,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.0417,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.0784,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.0423,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.1574,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.1785,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.1222,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.2537,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.1284,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.3033,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.5044,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.2879,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.3631,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.7639,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.8984,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.6038,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.5455,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.8689,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.9044,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.69,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.6707,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.7849,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.196,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.258,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.2893,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.3285,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.3348,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.2835,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.1853,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.1809,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.2531,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.2009,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.1659,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.2067,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.3537,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.2644,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.129,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1236,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.2387,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.1796,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.2746,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.1516,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.4108,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.1385,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.2447,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2273,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.1038,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.2525,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.1023,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.0645,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.0741,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.051,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  },
+  "whisper-tiny": {
+   "clips": 1162,
+   "failed": 5,
+   "wild": 57,
+   "rtf": 0.0271,
+   "median_sec": 0.076,
+   "languages": {
+    "en": {
+     "err": 0.2938,
+     "clips": 496
+    },
+    "zh": {
+     "err": 0.5419,
+     "clips": 200
+    },
+    "yue": {
+     "err": 3.45,
+     "clips": 20
+    },
+    "es": {
+     "err": 0.216,
+     "clips": 86
+    },
+    "fr": {
+     "err": 0.4119,
+     "clips": 80
+    },
+    "ru": {
+     "err": 0.4842,
+     "clips": 60
+    },
+    "ar": {
+     "err": 0.8912,
+     "clips": 220
+    }
+   },
+   "groups": {
+    "en-us-fleurs": {
+     "err": 0.1152,
+     "clips": 20,
+     "lang": "en",
+     "accent": "US English"
+    },
+    "en-uk-irish": {
+     "err": 0.3486,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Irish (UK/Ireland)"
+    },
+    "en-uk-scottish": {
+     "err": 0.1333,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Scottish (UK/Ireland)"
+    },
+    "en-uk-welsh": {
+     "err": 0.1071,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Welsh (UK/Ireland)"
+    },
+    "en-uk-northern": {
+     "err": 0.15,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Northern (UK/Ireland)"
+    },
+    "en-uk-southern": {
+     "err": 0.1434,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Southern (UK/Ireland)"
+    },
+    "en-uk-midlands": {
+     "err": 0.0707,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Midlands (UK/Ireland)"
+    },
+    "zh-mandarin-fleurs": {
+     "err": 0.2161,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Standard Mandarin"
+    },
+    "zh-kespeech-mandarin": {
+     "err": 0.3883,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Mandarin"
+    },
+    "zh-kespeech-zhongyuan": {
+     "err": 0.6228,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Zhongyuan"
+    },
+    "zh-kespeech-jiao_liao": {
+     "err": 0.7746,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiao-Liao"
+    },
+    "zh-kespeech-jiang_huai": {
+     "err": 0.8587,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Jiang-Huai"
+    },
+    "zh-kespeech-lan_yin": {
+     "err": 0.7285,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Lan-Yin"
+    },
+    "zh-kespeech-southwestern": {
+     "err": 0.6986,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Southwestern"
+    },
+    "zh-kespeech-ji_lu": {
+     "err": 0.6689,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Ji-Lu"
+    },
+    "zh-kespeech-northeastern": {
+     "err": 0.4552,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Northeastern"
+    },
+    "zh-kespeech-beijing": {
+     "err": 0.3705,
+     "clips": 20,
+     "lang": "zh",
+     "accent": "Beijing"
+    },
+    "zh-cantonese-fleurs": {
+     "err": 3.45,
+     "clips": 20,
+     "lang": "yue",
+     "accent": "Cantonese (Hong Kong)"
+    },
+    "es-mls": {
+     "err": 0.2476,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Audiobook readers (mixed)"
+    },
+    "es-argentina": {
+     "err": 0.2289,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Argentina"
+    },
+    "es-chile": {
+     "err": 0.1898,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Chile"
+    },
+    "es-colombia": {
+     "err": 0.1961,
+     "clips": 20,
+     "lang": "es",
+     "accent": "Colombia"
+    },
+    "es-mixed-countries": {
+     "err": 0.172,
+     "clips": 6,
+     "lang": "es",
+     "accent": "Mixed countries incl. L2"
+    },
+    "fr-france-fleurs": {
+     "err": 0.5,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "France"
+    },
+    "fr-mls": {
+     "err": 0.3967,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Audiobook readers (France)"
+    },
+    "fr-quebec": {
+     "err": 0.3122,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "Quebec (parliament)"
+    },
+    "fr-african": {
+     "err": 0.3358,
+     "clips": 20,
+     "lang": "fr",
+     "accent": "African-accented"
+    },
+    "ru-fleurs": {
+     "err": 0.3361,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Read speech"
+    },
+    "ru-golos-crowd": {
+     "err": 0.7377,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Crowd, phone mics"
+    },
+    "ru-golos-farfield": {
+     "err": 0.6903,
+     "clips": 20,
+     "lang": "ru",
+     "accent": "Far-field"
+    },
+    "ar-msa-fleurs": {
+     "err": 0.6504,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA read (Egyptian speakers)"
+    },
+    "ar-msa-broadcast": {
+     "err": 0.7261,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "MSA broadcast (Al Jazeera)"
+    },
+    "ar-egypt-mgb3": {
+     "err": 0.9601,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egyptian (broadcast)"
+    },
+    "ar-algeria": {
+     "err": 0.9919,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Algeria"
+    },
+    "ar-egypt": {
+     "err": 0.8264,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Egypt"
+    },
+    "ar-jordan": {
+     "err": 0.8182,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Jordan"
+    },
+    "ar-mauritania": {
+     "err": 0.9925,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Mauritania"
+    },
+    "ar-morocco": {
+     "err": 0.9898,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Morocco"
+    },
+    "ar-palestine": {
+     "err": 0.9114,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Palestine"
+    },
+    "ar-uae": {
+     "err": 0.8996,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "UAE"
+    },
+    "ar-yemen": {
+     "err": 0.9841,
+     "clips": 20,
+     "lang": "ar",
+     "accent": "Yemen"
+    },
+    "en-edacc-indonesian": {
+     "err": 0.292,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Indonesian"
+    },
+    "en-edacc-mainstream_us_english": {
+     "err": 0.3043,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Mainstream US English"
+    },
+    "en-edacc-kenyan_english": {
+     "err": 0.4497,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Kenyan English"
+    },
+    "en-edacc-nigerian_english": {
+     "err": 0.5476,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Nigerian English"
+    },
+    "en-edacc-vietnamese": {
+     "err": 0.467,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-edacc-spanish": {
+     "err": 0.3093,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-edacc-scottish_english": {
+     "err": 0.3276,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Scottish English"
+    },
+    "en-edacc-chinese": {
+     "err": 0.3081,
+     "clips": 15,
+     "lang": "en",
+     "accent": "Chinese"
+    },
+    "en-edacc-southern_british_english": {
+     "err": 0.484,
+     "clips": 18,
+     "lang": "en",
+     "accent": "Southern British English"
+    },
+    "en-edacc-israeli": {
+     "err": 0.2265,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Israeli"
+    },
+    "en-edacc-italian": {
+     "err": 0.2585,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Italian"
+    },
+    "en-edacc-indian_english": {
+     "err": 0.2885,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Indian English"
+    },
+    "en-edacc-ghanain_english": {
+     "err": 0.3902,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Ghanain English"
+    },
+    "en-edacc-romanian": {
+     "err": 0.3103,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Romanian"
+    },
+    "en-edacc-latin_american": {
+     "err": 0.1877,
+     "clips": 16,
+     "lang": "en",
+     "accent": "Latin American"
+    },
+    "en-edacc-irish_english": {
+     "err": 0.1967,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Irish English"
+    },
+    "en-edacc-don_t_know": {
+     "err": 0.3819,
+     "clips": 19,
+     "lang": "en",
+     "accent": "Don't know"
+    },
+    "en-edacc-eastern_european": {
+     "err": 0.2036,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Eastern European"
+    },
+    "en-edacc-lithuanian": {
+     "err": 0.3083,
+     "clips": 17,
+     "lang": "en",
+     "accent": "Lithuanian"
+    },
+    "en-edacc-european": {
+     "err": 0.3,
+     "clips": 8,
+     "lang": "en",
+     "accent": "European"
+    },
+    "en-edacc-jamaican_english": {
+     "err": 0.6722,
+     "clips": 20,
+     "lang": "en",
+     "accent": "Jamaican English"
+    },
+    "en-edacc-french": {
+     "err": 0.1,
+     "clips": 7,
+     "lang": "en",
+     "accent": "French"
+    },
+    "en-edacc-catalan": {
+     "err": 0.4149,
+     "clips": 6,
+     "lang": "en",
+     "accent": "Catalan"
+    },
+    "en-edacc-bulgarian": {
+     "err": 0.2727,
+     "clips": 7,
+     "lang": "en",
+     "accent": "Bulgarian"
+    },
+    "en-l2-spanish": {
+     "err": 0.217,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Spanish"
+    },
+    "en-l2-vietnamese": {
+     "err": 0.3131,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Vietnamese"
+    },
+    "en-l2-korean": {
+     "err": 0.1364,
+     "clips": 8,
+     "lang": "en",
+     "accent": "Korean"
+    },
+    "en-l2-arabic": {
+     "err": 0.1183,
+     "clips": 9,
+     "lang": "en",
+     "accent": "Arabic"
+    },
+    "en-l2-hindi": {
+     "err": 0.1574,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Hindi"
+    },
+    "en-l2-chinese": {
+     "err": 0.1429,
+     "clips": 10,
+     "lang": "en",
+     "accent": "Chinese"
+    }
+   }
+  }
+ },
+ "cpu_timing": {
+  "threads": 4,
+  "note": "70-clip subset, CPU only, server already loaded",
+  "models": {
+   "qwen3-asr-0.6b": {
+    "clips": 70,
+    "audio_seconds": 528.2,
+    "x_real_time": 4.17,
+    "median_sec": 1.43,
+    "max_sec": 6.24
+   },
+   "qwen3-asr-1.7b": {
+    "clips": 70,
+    "audio_seconds": 528.2,
+    "x_real_time": 2.7,
+    "median_sec": 2.3,
+    "max_sec": 12.53
+   },
+   "rumble-2-flash": {
+    "clips": 70,
+    "audio_seconds": 528.2,
+    "x_real_time": 7.39,
+    "median_sec": 0.78,
+    "max_sec": 5.42
+   },
+   "whisper-base": {
+    "clips": 70,
+    "audio_seconds": 528.2,
+    "x_real_time": 4.69,
+    "median_sec": 0.86,
+    "max_sec": 12.66
+   },
+   "whisper-small": {
+    "clips": 70,
+    "audio_seconds": 528.2,
+    "x_real_time": 2.08,
+    "median_sec": 3.14,
+    "max_sec": 16.34
+   }
+  }
+ }
+}

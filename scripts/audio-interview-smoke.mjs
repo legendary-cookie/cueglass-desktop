@@ -1,7 +1,7 @@
 /* global document */
 // Real-audio interview test. Plays a spoken "interviewer" video in ffplay; Cueglass captures ffplay's
 // audio (per-app WASAPI loopback), transcribes locally with Whisper and answers after speech pauses.
-// Usage (after `npm run build`, with bundled/whisper present):
+// Usage (after `npm run build`, with bundled/whisper present; SPEECH_MODEL=small-q5_1 picks Accent mode):
 //   DS_KEY=<deepseek key> node scripts/audio-interview-smoke.mjs evidence/audio/interviewer.mp4
 // Writes evidence/audio-run/: report.json, screenshots, screencast frames + timing for the composite video.
 // The interviewer audio plays out loud on the default output device.
@@ -11,7 +11,7 @@ import {mkdir,rm,writeFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 const key=process.env.DS_KEY;if(!key)throw new Error('DS_KEY missing');
 const video=resolve(process.argv[2]??'evidence/audio/interviewer.mp4');
-const out=resolve('evidence/audio-run');await rm(out,{recursive:true,force:true});await mkdir(join(out,'frames'),{recursive:true});
+const out=resolve(process.env.OUT_DIR??'evidence/audio-run');await rm(out,{recursive:true,force:true});await mkdir(join(out,'frames'),{recursive:true});
 const profileName='audio-interview';const profile=resolve('test-user-data',profileName);
 await rm(profile,{recursive:true,force:true});await mkdir(profile,{recursive:true});
 await writeFile(join(profile,'ui-preferences.json'),JSON.stringify({compact:false,topmost:false,opacity:1,transparent:false,textSize:15,bounds:{x:700,y:30,width:1000,height:800}}));
@@ -39,6 +39,7 @@ try{
  await page.locator('#share-text').check();
  await tab('controls');await page.locator('#paid').check();await page.locator('#max-requests').fill('30');await page.locator('#max-requests').blur();
  if(!(await page.locator('#mixed-speech').isChecked()))await page.locator('#mixed-speech').check();
+ if(process.env.SPEECH_MODEL)await page.evaluate(async id=>{await window.cue.selectSpeechModel(id);},process.env.SPEECH_MODEL);
  log('setup done',{models:await page.evaluate(async()=>(await window.cue.speechModels()).filter(m=>m.selected).map(m=>m.id))});
  // Start the "call".
  player=spawn('ffplay',['-autoexit','-window_title','Interviewer - mock call','-x','640','-y','360','-left','20','-top','60','-loglevel','error',video],{stdio:'ignore'});
