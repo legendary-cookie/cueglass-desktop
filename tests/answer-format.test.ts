@@ -1,5 +1,5 @@
-import {describe,it,expect} from 'vitest';
-import {answerBlocks,boldParts,splitInlineList} from '../src/ui/answer-format';
+import {describe,it,expect,vi} from 'vitest';
+import {answerBlocks,boldParts,renderAnswer,splitInlineList} from '../src/ui/answer-format';
 describe('answer presentation',()=>{
  it('promotes the first nonempty line and preserves list numbers and plain paragraphs',()=>{
   expect(answerBlocks('\n Direct answer\r\n\n3. First point\n4) Next point\n- A bullet\n* Another\n• Last\nPlain paragraph')).toEqual([{kind:'lead',text:'Direct answer'},{kind:'ordered',text:'First point',number:3},{kind:'ordered',text:'Next point',number:4},{kind:'bullet',text:'A bullet'},{kind:'bullet',text:'Another'},{kind:'bullet',text:'Last'},{kind:'paragraph',text:'Plain paragraph'}]);
@@ -9,6 +9,23 @@ describe('answer presentation',()=>{
  });
  it('handles a numbered opening and preserves unsupported formatting',()=>{
   expect(answerBlocks('1. **Start here**\n## Heading\n`code`')).toEqual([{kind:'lead',text:'**Start here**',number:1},{kind:'paragraph',text:'## Heading'},{kind:'paragraph',text:'`code`'}]);
+ });
+ it('keeps fenced code literal and preserves indentation and blank lines while streaming',()=>{
+  const code='def f():\n    if True:\n\n\t    return "<b>**literal**</b>"  ';
+  const text='  Approach  \n```python\n'+code;
+  const blocks=[{kind:'lead',text:'Approach'},{kind:'code',text:code}];
+  expect(answerBlocks(text)).toEqual(blocks);
+  expect(answerBlocks(text+'\n```\n  1. After code  ')).toEqual([...blocks,{kind:'ordered',text:'After code',number:1}]);
+  const makeNode=(tag:string)=>({tag,textContent:'',append:vi.fn()});
+  const fragment=makeNode('fragment'),host={replaceChildren:vi.fn()};
+  const elements=new Map<string,ReturnType<typeof makeNode>>();
+  vi.stubGlobal('document',{createDocumentFragment:()=>fragment,createElement:(tag:string)=>{const node=makeNode(tag);elements.set(tag,node);return node;}});
+  try {
+   renderAnswer(host as unknown as HTMLElement,text);
+   expect(fragment.append).toHaveBeenCalledWith(elements.get('pre'));
+   expect(elements.get('pre')?.append).toHaveBeenCalledWith(elements.get('code'));
+   expect(elements.get('code')?.textContent).toBe(code);
+  }finally{vi.unstubAllGlobals();}
  });
 });
 describe('inline numbered lists',()=>{

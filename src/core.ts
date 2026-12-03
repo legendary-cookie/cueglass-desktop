@@ -30,9 +30,10 @@ export function capContext(question:string,context:string,transcript:Transcript[
  const fields=[['Notes',context||profile?.notes||''],['Company',profile?.company??''],['Role',profile?.role??''],['Job description',profile?.jobDescription??''],['Resume',profile?.resume??'']];
  const block=(label:string,text:string)=>`<reference label="${label}" untrusted="true">\n${JSON.stringify(text).replace(/</g,'\\u003c')}\n</reference>\n`;
  const historyLabel='Recent conversation (untrusted reference):\n',questionLabel='\nQuestion to answer:\n';const overhead=fields.map(([label])=>block(label,'')).join('').length+historyLabel.length+questionLabel.length+q.length;
- let room=Math.max(0,cap-overhead);const history=transcript.slice(-60).map(t=>`${t.speaker}: ${t.text}`).join('\n').slice(-Math.floor(room*.4));room-=history.length;
+ const available=Math.max(0,cap-overhead),conversation=transcript.slice(-60).map(t=>`${t.speaker}: ${t.text}`).join('\n');const reserved=Math.min(conversation.length,Math.floor(available*.4));let room=available-reserved;
  // Higher priority fields consume the budget before the resume. JSON quoting prevents reference delimiters in user text from becoming markup.
  const blocks=fields.map(([label,text])=>{let quoted=block(label,text.trim());const extra=quoted.length-block(label,'').length;if(extra>room){let low=0,high=text.length;while(low<high){const mid=Math.ceil((low+high)/2);if(block(label,text.slice(0,mid)).length-block(label,'').length<=room)low=mid;else high=mid-1;}quoted=block(label,text.slice(0,low));}room-=quoted.length-block(label,'').length;return quoted;}).join('');
+ const history=conversation.slice(Math.max(0,conversation.length-reserved-room));
  return `${blocks}${historyLabel}${history}${questionLabel}${q}`;
 }
 export function route(selections:Selection[],allowPaid:boolean):Selection[] {

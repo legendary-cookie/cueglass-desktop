@@ -26,7 +26,8 @@ export function validateCustomUrl(value:string):string {
  if(url.username||url.password||value.slice(value.indexOf('://')+3).split('/')[0].includes('@')||url.protocol!=='https:'&&!(url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)&&/^http:\/\/(?:localhost|127\.0\.0\.1)(?::[0-9]+)?(?:\/|$)/.test(value)))throw new Error('Use HTTPS, or HTTP only on localhost/127.0.0.1; URL credentials are forbidden.');
  return url.toString().replace(/\/+$/,'');
 }
-export function providerBase(id:ProviderId,config:ProviderConfig={}):string {return id==='custom'?validateCustomUrl(config.baseUrl??''):regions[id]?.[config.region??(id==='glm'?'China':'International')]??providers[id].base;}
+function defaultRegion(id:ProviderId):'China'|'International'{return id==='glm'?'China':'International';}
+export function providerBase(id:ProviderId,config:ProviderConfig={}):string {return id==='custom'?validateCustomUrl(config.baseUrl??''):regions[id]?.[config.region??defaultRegion(id)]??providers[id].base;}
 export async function providerError(response:Response,id:ProviderId,token:string,config:ProviderConfig={}):Promise<Error> {
  let detail='',code='';try{const reader=response.body?.getReader();if(reader){const chunks:Uint8Array[]=[];let size=0;try{while(size<4096){const part=await reader.read();if(part.done)break;const chunk=part.value.slice(0,4096-size);chunks.push(chunk);size+=chunk.length;}}finally{await reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}const body=JSON.parse(new TextDecoder().decode(bytes));detail=String(body.error?.message??body.message??'');code=String(body.error?.code??body.code??'');}}catch{ /* Non-JSON and oversized bodies are optional diagnostics. */ }
  if(token)detail=detail.split(token).join('[redacted]');detail=detail.replace(/Bearer\s+\S+|sk-[a-zA-Z0-9_-]+/gi,'[redacted]').slice(0,1500);
@@ -53,7 +54,7 @@ export function requestBody(r:ProviderRequest):Record<string,unknown> {
   else throw new Error('Generation mode is unsupported by this provider adapter.');
  }
  const chatContent=image?[{type:'text',text:r.prompt},{type:'image_url',image_url:{url:image.dataUrl}}]:r.prompt;
- if(kind==='responses')return {model:r.model,input:[{role:'user',content:image?[{type:'input_text',text:r.prompt},{type:'input_image',image_url:image.dataUrl,detail:'auto'}]:r.prompt}],instructions,store:false,stream:true,...options};
+ if(kind==='responses')return {model:r.model,input:[{role:'user',content:image?[{type:'input_text',text:r.prompt},{type:'input_image',image_url:image.dataUrl,detail:'auto'}]:r.prompt}],instructions,store:false,stream:true,...(r.provider==='openai'?{max_output_tokens:Math.floor(r.maxOutput)}:{}),...options};
  if(kind==='messages')return {model:r.model,system:instructions,messages:[{role:'user',content:image?[{type:'image',source:{type:'base64',media_type:image.dataUrl.slice(5,image.dataUrl.indexOf(';')),data:image.dataUrl.split(',')[1]}},{type:'text',text:r.prompt}]:r.prompt}],stream:true,max_tokens:Math.min(2048,Math.max(128,r.maxOutput)),...options};
  return {model:r.model,messages:[{role:'system',content:instructions},{role:'user',content:chatContent}],stream:true,stream_options:{include_usage:true},max_tokens:Math.min(2048,Math.max(128,r.maxOutput)),...options};
 }
@@ -66,8 +67,8 @@ export async function* sse(body:ReadableStream<Uint8Array>,signal:AbortSignal):A
 }
 export async function listModels(provider:ProviderId,token:string,config:ProviderConfig={}):Promise<Model[]> {
  if(provider==='practice')return [{id:'offline-coach',name:'Practice prompts · no AI request'}];
- try {const r=await fetch(providerBase(provider,config)+'/models',{headers:headers(provider,token),signal:AbortSignal.timeout(15000)});
- if(r.status===401||r.status===403)throw Object.assign(await providerError(r,provider,token,config),{auth:true});
+ const r=await fetch(providerBase(provider,config)+'/models',{headers:headers(provider,token),signal:AbortSignal.timeout(15000)});
+ if(r.status===401||r.status===403)throw await providerError(r,provider,token,config);
  if(!r.ok)throw new Error(`${providers[provider].name} model discovery returned HTTP ${r.status}. Use an exact model ID from your provider account if discovery is unavailable.`);
  const body=await r.json() as any;
  if(provider==='chatgpt'){
@@ -76,9 +77,11 @@ export async function listModels(provider:ProviderId,token:string,config:Provide
   if(visible.some((m:any)=>typeof m.slug!=='string'||!m.slug||typeof m.display_name!=='string'))throw new Error('ChatGPT model discovery returned an invalid catalog entry. Refresh again; the previous catalog is preserved.');
   return visible.map((m:any)=>({id:m.slug,name:m.display_name,capabilities:capabilities(provider,m.slug,m)}));
  }
- const catalog=(body.data??body.models??[]);if(!Array.isArray(catalog))return suggestedModels(provider);const models=catalog.map((m:any)=>({id:m.id??m.name,name:m.display_name??m.id??m.name,capabilities:capabilities(provider,m.id??m.name,m)})).filter((m:Model)=>typeof m.id==='string'&&Boolean(m.id));return models.length?models:suggestedModels(provider);
- }catch(error){if(provider==='chatgpt'||(error as {auth?:boolean})?.auth)throw error;return suggestedModels(provider);}
+ const catalog=body?.data??body?.models;if(!Array.isArray(catalog))throw new Error('Provider returned an invalid model catalog.');
+ const models:Model[]=catalog.filter(m=>{const id=m?.id??m?.name;return typeof id==='string'&&Boolean(id)&&(provider!=='openai'||supportsOpenAIResponses(id));}).map(m=>({id:m.id??m.name,name:m.display_name??m.id??m.name,capabilities:capabilities(provider,m.id??m.name,m)}));
+ if(!models.length)throw new Error('Provider returned no compatible models.');return models;
 }
+function supportsOpenAIResponses(id:string):boolean {const model=id.startsWith('ft:')?id.split(':',2)[1]:id;return /^(?:gpt-(?:3\.5|4o?|[56])|chatgpt-4o|o[134]|codex-mini)(?=[.-]|$)/.test(model)&&!/-(?:audio|realtime|transcribe|tts|search)(?:-|$)/.test(model);}
 export async function* streamProvider(r:ProviderRequest):AsyncGenerator<StreamEvent> {
  if(r.provider==='practice') {
   const text='Offline practice guide — this is a local template, not a model answer.\n\nOpen with your direct answer. Then give one concrete example from your own experience: situation, action, result. Explain your reasoning and the tradeoff you made. Close with what you learned.\n\nOffline practice is selected. This template did not use your connected accounts. Choose an online provider/model for a tailored answer.';
@@ -111,13 +114,13 @@ export async function* streamProvider(r:ProviderRequest):AsyncGenerator<StreamEv
  if(kind==='chat')yield {done:true};
 }
 
-export async function testConnection(id:ProviderId,token:string,config:ProviderConfig={},reserve?:()=>void):Promise<ConnectionResult> {
+export async function testConnection(id:ProviderId,token:string,config:ProviderConfig={},reserve?:()=>void,configuredModel?:string):Promise<ConnectionResult> {
  const start=Date.now();try{if(['chatgpt','practice'].includes(id))throw new Error('Choose a key-based provider.');const base=providerBase(id,config);let response=await fetch(base+'/models',{headers:headers(id,token),signal:AbortSignal.timeout(15000)});
- if(response.status===404){reserve?.();if(!reserve)throw new Error('The one-token probe needs session sharing, paid-request consent and request budget.');response=await fetch(base+'/chat/completions',{method:'POST',headers:headers(id,token),signal:AbortSignal.timeout(15000),body:JSON.stringify({model:suggestions[id]?.[0],messages:[{role:'user',content:'Reply OK.'}],max_tokens:1,stream:false})});if(!response.ok)throw await providerError(response,id,token,config);return {ok:true,models:0,ms:Date.now()-start,message:'One-token connection probe succeeded; provider usage may be billed.'};}
+ if(response.status===404){const model=configuredModel??(id==='custom'?undefined:suggestions[id]?.[0]);if(!model)throw new Error('Add an exact model ID before testing this connection.');if(!reserve)throw new Error('The one-token probe needs session sharing, paid-request consent and request budget.');reserve();response=await fetch(base+'/chat/completions',{method:'POST',headers:headers(id,token),signal:AbortSignal.timeout(15000),body:JSON.stringify({model,messages:[{role:'user',content:'Reply OK.'}],max_tokens:1,stream:false})});if(!response.ok)throw await providerError(response,id,token,config);return {ok:true,models:0,ms:Date.now()-start,message:'One-token connection probe succeeded; provider usage may be billed.'};}
  if(!response.ok)throw await providerError(response,id,token,config);const body=await response.json();const models=body.data??body.models;if(!Array.isArray(models))throw new Error('Provider returned an invalid model catalog.');return {ok:true,models:models.length,ms:Date.now()-start,message:'Connection succeeded.'};
  }catch(error){return {ok:false,models:0,ms:Date.now()-start,message:error instanceof Error?error.message:'Connection failed.'};}
 }
 
 // Allow-listed key pages; the main process opens only these.
 export const keySites:Partial<Record<ProviderId,string|Record<'China'|'International',string>>>={deepseek:'https://platform.deepseek.com',glm:{China:'https://open.bigmodel.cn',International:'https://z.ai'},kimi:{China:'https://platform.moonshot.cn',International:'https://platform.moonshot.ai'},qwen:{China:'https://bailian.console.aliyun.com',International:'https://modelstudio.console.alibabacloud.com'},claude:'https://console.anthropic.com',openai:'https://platform.openai.com',openrouter:'https://openrouter.ai/keys',groq:'https://console.groq.com',gemini:'https://aistudio.google.com'};
-export function keySite(id:ProviderId,region?:string):string|undefined{const site=keySites[id];if(!site)return undefined;return typeof site==='string'?site:site[region==='China'?'China':'International'];}
+export function keySite(id:ProviderId,region?:string):string|undefined{const site=keySites[id];if(!site)return undefined;return typeof site==='string'?site:site[region===undefined?defaultRegion(id):region==='China'?'China':'International'];}

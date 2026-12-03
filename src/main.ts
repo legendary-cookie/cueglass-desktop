@@ -177,8 +177,8 @@ async function transcribeChunk(wav:ArrayBuffer,minGapMs:number):Promise<string> 
 
  const settings=whisperSettings();if(!status().whisper)throw new Error('Local speech runtime/model unavailable. Check the complete release folder.');
 
- transcribing=true;lastWavAt=Date.now();
- if(qwenSelected()){try{const text=await localQwen().transcribe(bytes,speechCode(experience.languages));if(audio.state!=='recording')return '';return chineseScriptText(text.slice(0,12000),experience.languages.chineseScript);}finally{transcribing=false;}}
+ transcribing=true;lastWavAt=Date.now();const languages=experience.languages,language=speechCode(languages);
+ if(qwenSelected()){try{const text=await localQwen().transcribe(bytes,language);if(audio.state!=='recording')return '';return chineseScriptText(text.slice(0,12000),languages.chineseScript,language);}finally{transcribing=false;}}
  const dir=await mkdtemp(join(tmpdir(),'cueglass-'));const input=join(dir,'audio.wav'),output=join(dir,'transcript');
 
  try {
@@ -187,7 +187,7 @@ async function transcribeChunk(wav:ArrayBuffer,minGapMs:number):Promise<string> 
 
   await new Promise<void>((resolve,reject)=>{
 
-   const child=spawn(settings.whisperExe,whisperArguments(settings.whisperModel,input,output,experience.languages,whisperThreads(availableParallelism())),{windowsHide:true,stdio:'ignore',shell:false});transcriptionProcess=child;if(child.pid)try{setPriority(child.pid,constants.priority.PRIORITY_BELOW_NORMAL);}catch{ /* CPU thread cap remains in effect */ }
+   const child=spawn(settings.whisperExe,whisperArguments(settings.whisperModel,input,output,languages,whisperThreads(availableParallelism())),{windowsHide:true,stdio:'ignore',shell:false});transcriptionProcess=child;if(child.pid)try{setPriority(child.pid,constants.priority.PRIORITY_BELOW_NORMAL);}catch{ /* CPU thread cap remains in effect */ }
 
    const timeout=setTimeout(()=>child.kill(),60000);
 
@@ -197,7 +197,7 @@ async function transcribeChunk(wav:ArrayBuffer,minGapMs:number):Promise<string> 
 
   });
 
-  if(audio.state!=='recording')return '';return chineseScriptText((await readFile(output+'.txt','utf8')).trim().slice(0,12000),experience.languages.chineseScript);
+  if(audio.state!=='recording')return '';return chineseScriptText((await readFile(output+'.txt','utf8')).trim().slice(0,12000),languages.chineseScript,language);
 
  }finally{transcribing=false;await rm(dir,{recursive:true,force:true});}
 
@@ -274,8 +274,8 @@ app.whenReady().then(async()=>{
  handle('sign-out',async()=>{runner.cancel();catalogs.delete('chatgpt');return auth.signOut();});
 
  handle('set-provider-region',async(id:ProviderId,region:ProviderRegion)=>{if(!regions[id]||!['China','International'].includes(region))throw new Error('Invalid provider region.');runner.cancel();vault.data.regions={...vault.data.regions,[id]:region};vault.save();catalogs.delete(id);await refresh(id);changed();});
- handle('set-custom-endpoint',async(value:{baseUrl:string;name:string;key?:string})=>{if(!value||typeof value.name!=='string'||!value.name.trim()||value.name.length>100||value.key!==undefined&&(typeof value.key!=='string'||value.key.length>4096))throw new Error('Enter a display name and valid optional key.');const baseUrl=validateCustomUrl(value.baseUrl);runner.cancel();vault.data.custom={baseUrl,name:value.name.trim()};if(value.key!==undefined){if(value.key.trim())vault.data.keys.custom=value.key.trim();else delete vault.data.keys.custom;}vault.save();catalogs.delete('custom');await refresh('custom');});
- handle('test-provider',async(id:ProviderId,consent?:ProbeConsent)=>{const start=Date.now();try{if(!keyProvider(id))throw new Error('Choose a key-based provider.');const result=await testConnection(id,await token(id),config(id),()=>runner.reserveProbe(consent));changed();return result;}catch(error){return {ok:false,models:0,ms:Date.now()-start,message:error instanceof Error?error.message:'Connection failed.'};}});
+ handle('set-custom-endpoint',async(value:{baseUrl:string;name:string;key?:string})=>{if(!value||typeof value.name!=='string'||!value.name.trim()||value.name.length>100||value.key!==undefined&&(typeof value.key!=='string'||value.key.length>4096))throw new Error('Enter a display name and valid optional key.');const baseUrl=validateCustomUrl(value.baseUrl),oldUrl=vault.data.custom?.baseUrl,key=value.key?.trim();const originChanged=oldUrl!==undefined&&new URL(oldUrl).origin!==new URL(baseUrl).origin;runner.cancel();vault.data.custom={baseUrl,name:value.name.trim()};if(key)vault.data.keys.custom=key;else if(key!==undefined||originChanged)delete vault.data.keys.custom;vault.save();catalogs.delete('custom');await refresh('custom');});
+ handle('test-provider',async(id:ProviderId,consent?:ProbeConsent)=>{const start=Date.now();try{if(!keyProvider(id))throw new Error('Choose a key-based provider.');const models=vault.data.models[id]??[],preferred=experience.preferredModels[id]?.model;const model=preferred&&models.includes(preferred)?preferred:models[0];const result=await testConnection(id,await token(id),config(id),()=>runner.reserveProbe(consent),model);changed();return result;}catch(error){return {ok:false,models:0,ms:Date.now()-start,message:error instanceof Error?error.message:'Connection failed.'};}});
  handle('load-profile',()=>vault.data.profile??emptyProfile);
  handle('save-profile',(profile:CandidateProfile)=>{vault.data.profile=validateProfile(profile);vault.save();});
  handle('import-resume',async()=>{const result=await dialog.showOpenDialog(window,{title:'Import resume',filters:[{name:'Text / Markdown',extensions:['txt','md']}],properties:['openFile']});if(result.canceled)return;const path=result.filePaths[0];if(!['.txt','.md'].includes(extname(path).toLowerCase()))throw new Error('Choose a .txt or .md file.');const file=await readFile(path);if(file.length>200000)throw new Error('Resume exceeds 200 KB.');const resume=file.toString('utf8');vault.data.profile={...(vault.data.profile??emptyProfile),resume};vault.save();return resume;});

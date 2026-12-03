@@ -1,7 +1,9 @@
 """Build the expanded accent test set from Hugging Face datasets-server rows.
-Usage: fetch_clips2.py <out_dir>. Clips: 16 kHz mono wav, 1.5-30 s, at most 3 per speaker, up to N per group."""
-import json, os, random, urllib.error, subprocess, sys, time, urllib.parse, urllib.request
+Usage: fetch_clips_refill.py <out_dir>. Clips: 16 kHz mono wav, 1.5-30 s, at most 10 per speaker, up to N per group."""
+import json, os, random, shutil, urllib.error, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 N = 20
 API = 'https://datasets-server.huggingface.co'
@@ -22,10 +24,22 @@ def num_rows(ds, cfg, split):
 TEXT = ['raw_transcription', 'transcription', 'transcript', 'text', 'Text', 'sentence', 'prompt_text', 'GroundTruthText']
 SPK = ['speaker_id', 'speaker', 'Speaker', 'client_id']
 manifest_path = os.path.join(out, 'manifest.json')
-manifest = [m for m in json.load(open(manifest_path, encoding='utf8')) if not m['group'].startswith(('en-edacc', 'en-l2'))]
-import shutil
+refilled = ('en-edacc', 'en-l2')
+manifest = [m for m in json.load(open(manifest_path, encoding='utf8')) if not m['group'].startswith(refilled)]
+# Numbered clip paths are reused. Drop their cached transcripts before replacing audio.
+caches = {Path(out).resolve().parent / 'bench2'}
+if os.environ.get('BENCH_OUT'): caches.add(Path(os.environ['BENCH_OUT']).resolve())
+for cache in sorted(caches):
+    for path in cache.glob('*.json'):
+        data = json.loads(path.read_text(encoding='utf8'))
+        kept = {file: result for file, result in data.items() if not file.startswith(refilled)}
+        if len(kept) != len(data):
+            with TemporaryDirectory(dir=cache) as temp:
+                updated = Path(temp) / path.name
+                updated.write_text(json.dumps(kept, ensure_ascii=False), encoding='utf8')
+                updated.replace(path)
 for d in os.listdir(out):
-    if d.startswith(('en-edacc', 'en-l2')): shutil.rmtree(os.path.join(out, d))
+    if d.startswith(refilled): shutil.rmtree(os.path.join(out, d))
 done_groups = {m['group'] for m in manifest}
 def text_of(row):
     for k in TEXT:
