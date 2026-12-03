@@ -1,11 +1,23 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "platform": "Windows x64",
   "signed": false,
   "installer": "per-user NSIS, zlib compression, no auto-launch",
-  "payloadFiles": 115,
-  "payloadBytes": 701764914,
+  "payloadFiles": 129,
+  "payloadBytes": 2225160383,
   "models": [
+    {
+      "id": "qwen3-asr-1.7b-q4_k",
+      "name": "Qwen3-ASR 1.7B · Q4_K",
+      "file": "qwen3-asr-1.7b-q4_k.gguf",
+      "url": "https://huggingface.co/cstr/qwen3-asr-1.7b-GGUF/resolve/674df5d44b50a63e7102a18895ed20e3f91de301/qwen3-asr-1.7b-q4_k.gguf",
+      "bytes": 1490915200,
+      "sha256": "ec197cef7ccc589fdcae1becc3f4a3de119d0a41e790b898b519b1a048dad8d4",
+      "language": "Multilingual (auto detect)",
+      "tradeoff": "Bundled default. Fewest mistakes in our accent tests; needs about 2 GB RAM in use (4.7 GB reserved) and a 6-core CPU for live use.",
+      "license": "Apache-2.0",
+      "engine": "qwen3"
+    },
     {
       "id": "base-q5_1",
       "name": "base · Q5_1",
@@ -14,8 +26,9 @@
       "bytes": 59707625,
       "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
       "language": "Multilingual (auto detect)",
-      "tradeoff": "Balanced CPU default; better accuracy than tiny. About 388 MB reference memory before quantization.",
-      "license": "MIT"
+      "tradeoff": "Balanced CPU option; better accuracy than tiny. About 388 MB reference memory before quantization.",
+      "license": "MIT",
+      "engine": "whisper"
     },
     {
       "id": "small-q5_1",
@@ -26,7 +39,8 @@
       "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
       "language": "Multilingual (auto detect)",
       "tradeoff": "Better accuracy, slower CPU processing and more RAM. About 852 MB reference memory before quantization.",
-      "license": "MIT"
+      "license": "MIT",
+      "engine": "whisper"
     },
     {
       "id": "tiny-q5_1",
@@ -37,21 +51,25 @@
       "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
       "language": "Multilingual (auto detect)",
       "tradeoff": "Fastest and smallest; weaker accents/noise accuracy. About 273 MB reference memory before quantization.",
-      "license": "MIT"
+      "license": "MIT",
+      "engine": "whisper"
     }
   ],
-  "modelBytes": 281945785,
-  "defaultModel": "base-q5_1",
+  "modelBytes": 1772860985,
+  "defaultModel": "qwen3-asr-1.7b-q4_k",
   "runtime": {
+    "crispasr": "0.8.55",
     "whisperCpp": "1.9.2",
-    "electron": "44.5.1",
-    "jose": "6.2.12"
+    "electron": "44.12.1",
+    "jose": "6.2.12",
+    "openccJs": "1.4.2"
   },
+  "validation": "docs/VALIDATION.md (Release 0.7.0 validation)",
   "assets": [
     {
-      "name": "Cueglass-Setup-0.6.0-x64.exe",
-      "bytes": 432752656,
-      "sha256": "98be8680056816db36818030a7a0bfedade31046d331d441f1a1ee57c7ef6361"
+      "name": "Cueglass-Setup-0.7.0-x64.exe",
+      "bytes": 1886527530,
+      "sha256": "39c7e6bf258885e41ed8a8cc2aab355c7a5590408431f57c902e41a13a0f0ae2"
     },
     {
       "name": "ffmpeg-2b68d2babae73714846961fb0ee47e3b3d2e39a9-source.tar.gz",
@@ -59,21 +77,14 @@
       "sha256": "93f7a213a3a530d80563404bce90cd65307ebb0c9a7673784b8d1f1c108ad446"
     },
     {
-      "name": "electron-44.5.1-source-and-patches.zip",
-      "bytes": 21946649,
-      "sha256": "5d7a06e810ca090c1046bffe5f5bb67ee358ac747e15bbb52737d858f6c6ff0c"
+      "name": "electron-44.12.1-source-and-patches.zip",
+      "bytes": 25039788,
+      "sha256": "0d21fc1b843b18eb1e8144d1129a4a52d156b50bad93e363305ffc7bf6901f53"
     }
   ],
   "sourceLocations": {
     "ffmpeg": "https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/2b68d2babae73714846961fb0ee47e3b3d2e39a9/",
-    "electron": "https://github.com/electron/electron/tree/v44.5.1"
-  },
-  "validation": {
-    "unitTests": 85,
-    "installerLifecycle": "passed isolated namespace/target",
-    "threeBundledModels": "passed synthetic/offline",
-    "streaming": "passed mocks",
-    "liveProviderOAuth": "unverified",
-    "recipientMeetingCapture": "unverified"
+    "electron": "https://github.com/electron/electron/tree/v44.12.1",
+    "crispasr": "https://github.com/CrispStrobe/CrispASR/tree/v0.8.55"
   }
 }
