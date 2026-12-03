@@ -16,7 +16,7 @@ export function selectPalette(colors:Colors):{background:string;text:string;sche
  return {background,text:contrast(colors.text,background)>=4.5?colors.text:black>=white?'#000000':'#ffffff',scheme:black>=white?'light':'dark'};
 }
 export const speechPresets=[{id:'tiny-q5_1',name:'Fast',description:'Bundled multilingual tiny; lower CPU/RAM, less reliable on difficult speech.'},{id:'base-q5_1',name:'Balanced',description:'Bundled multilingual base; current default.'},{id:'small-q5_1',name:'Higher accuracy',description:'Bundled multilingual small; more CPU/RAM and latency. Accuracy is not guaranteed.'}];
-const providers:ProviderId[]=['chatgpt','claude','deepseek','glm','kimi','gemini','practice'];
+const providers:ProviderId[]=['chatgpt','claude','deepseek','glm','kimi','gemini','openai','openrouter','groq','qwen','custom','practice'];
 export function savedSelections(value:unknown):Partial<Record<ProviderId,Selection>> {const result:Partial<Record<ProviderId,Selection>>={};if(!value||typeof value!=='object')return result;for(const provider of providers){const v=(value as Record<string,Selection>)[provider];if(v&&typeof v.model==='string'&&/^[a-zA-Z0-9._:/-]{1,160}$/.test(v.model))result[provider]={provider,model:v.model,mode:['default','fast','reasoning'].includes(v.mode??'default')?v.mode:'default'};}return result;}
 
 export function providerPreference(value:unknown):ProviderId|undefined {return typeof value==='string'&&providers.includes(value as ProviderId)?value as ProviderId:undefined;}

@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { Bridge } from './shared';
 function listen(channel:string,callback:(value:any)=>void):()=>void {const listener=(_event:unknown,value:unknown)=>callback(value);ipcRenderer.on(channel,listener);return ()=>ipcRenderer.removeListener(channel,listener);}
 const bridge:Bridge={
+ testProvider:(id,consent)=>ipcRenderer.invoke('test-provider',id,consent),setProviderRegion:(id,region)=>ipcRenderer.invoke('set-provider-region',id,region),setCustomEndpoint:config=>ipcRenderer.invoke('set-custom-endpoint',config),loadProfile:()=>ipcRenderer.invoke('load-profile'),saveProfile:profile=>ipcRenderer.invoke('save-profile',profile),importResume:()=>ipcRenderer.invoke('import-resume'),
  experience:patch=>ipcRenderer.invoke('experience',patch),saveSelection:(selection,primary)=>ipcRenderer.invoke('save-selection',selection,primary),onVoice:cb=>listen('audio-voice',cb),onSpeech:cb=>listen('speech-text',cb),
  shortcut:(action,key)=>ipcRenderer.invoke('shortcut',action,key),resetShortcuts:()=>ipcRenderer.invoke('reset-shortcuts'),
  status:()=>ipcRenderer.invoke('status'),signIn:id=>ipcRenderer.invoke('sign-in',id),cancelSignIn:()=>ipcRenderer.invoke('cancel-sign-in'),switchAccount:id=>ipcRenderer.invoke('switch-account',id),signOut:()=>ipcRenderer.invoke('sign-out'),

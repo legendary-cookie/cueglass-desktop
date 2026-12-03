@@ -6,7 +6,7 @@ import {sendIfAlive} from './event-lifecycle';
 import {ModelManager} from './model-manager';
 import speechCatalog from './speech-catalog.json';
 import type {SpeechModel} from './model-manager';
-import {capabilities,fallbackCatalog,resolveSelection} from './capabilities';
+import {capabilities,resolveSelection} from './capabilities';
 import {NativeAudio} from './native-audio';
 import {validateImage} from './vision';
 import type {AudioSelection,AudioSource} from './shared';
@@ -26,7 +26,7 @@ import { Vault } from './vault';
 
 import { ChatGPTAuth } from './auth';
 
-import { providers, listModels } from './providers';
+import { providers, listModels, suggestedModels, regions, validateCustomUrl, testConnection } from './providers';
 
 import { Runner } from './runner';
 
@@ -37,9 +37,9 @@ import type { OverlayPreferences } from './overlay';
 import { trayCommands,toggleTray,closeToTray } from './tray-controls';
 import { shortcutDefaults, shortcutPreferences, rebind, recoveryCandidates } from './shortcuts';
 import type { Shortcuts, ShortcutAction } from './shortcuts';
-import { CaptureControl } from './core';
+import { CaptureControl,emptyProfile,validateProfile } from './core';
 
-import type { AssistRequest, Model, ProviderId, Status } from './shared';
+import type { AssistRequest, Model, ProviderId, Status, ProviderConfig, ProviderRegion, ProbeConsent, CandidateProfile } from './shared';
 
 if(process.argv.includes('--smoke')){const profile=process.argv.find(arg=>arg.startsWith('--smoke-profile='))?.slice('--smoke-profile='.length);if(profile&&!/^[a-z0-9-]{1,48}$/i.test(profile))throw new Error('Invalid isolated smoke profile name.');app.setPath('userData',profile?join(process.cwd(),'test-user-data',profile):join(process.cwd(),'test-user-data'));}
 
@@ -85,9 +85,12 @@ function providerNote(id:ProviderId):string {
  if((a.expires??0)<Date.now()&&!a.refresh)return 'Saved ChatGPT session expired and has no renewal token. Existing account is preserved; review Accounts before reauthorizing.';
  return 'Signed in locally. Refresh the account model catalog if needed; live inference has not been verified by development tests.';
 }
+function config(id:ProviderId):ProviderConfig{return {region:vault.data.regions?.[id],baseUrl:id==='custom'?vault.data.custom?.baseUrl:undefined};}
+function connected(id:ProviderId):boolean{return id==='custom'?Boolean(vault.data.custom):Boolean(vault.data.keys[id]);}
+function keyProvider(id:ProviderId):boolean{return Object.hasOwn(providers,id)&&!['chatgpt','practice'].includes(id);}
 function status():Status {
 
- return {version:app.getVersion(),trayOnly:true,experience,providers:(Object.keys(providers) as ProviderId[]).map(id=>({id,name:providers[id].name,connected:id==='practice'||(id==='chatgpt'?Boolean(vault.active()?.access&&vault.active()?.scopes.includes('chatgpt.tokens.use.direct')&&vault.active()?.scopes.includes('resource.invoke')):Boolean(vault.data.keys[id])),models:catalogs.get(id)?.length?catalogs.get(id)!:(fallbackCatalog[id]??[]).map(model=>({id:model,name:model+' · documented fallback (access unverified)',capabilities:capabilities(id,model)})),note:notes.get(id)??providerNote(id)})),accounts:vault.data.accounts.map(a=>({id:a.id,label:a.label,active:a.id===vault.data.active,connected:Boolean(a.access)})),capture:window?.isContentProtected()??false,captureNote:captureNote(),hotkeys,hotkeyBindings,audio:audio.state,audioSource:audio.source,whisper:Boolean(existsSync(whisperSettings().whisperExe)&&existsSync(whisperSettings().whisperModel)),requestCount:runner?.requestCount??0,usage:runner?.usage??{input:0,output:0},authPending:auth?.isPending()??false,overlay:{...ui,clickThrough,recovery:hotkeyBindings.recover??'',recoveryAvailable:hotkeys.recover===true}};
+ return {version:app.getVersion(),trayOnly:true,experience,providers:(Object.keys(providers) as ProviderId[]).map(id=>({id,name:id==='custom'?vault.data.custom?.name??providers[id].name:providers[id].name,region:regions[id]?config(id).region??(id==='glm'?'China':'International'):undefined,baseUrl:id==='custom'?vault.data.custom?.baseUrl:undefined,connected:id==='practice'||(id==='chatgpt'?Boolean(vault.active()?.access&&vault.active()?.scopes.includes('chatgpt.tokens.use.direct')&&vault.active()?.scopes.includes('resource.invoke')):connected(id)),models:catalogs.get(id)?.length?catalogs.get(id)!:suggestedModels(id),note:notes.get(id)??providerNote(id)})),accounts:vault.data.accounts.map(a=>({id:a.id,label:a.label,active:a.id===vault.data.active,connected:Boolean(a.access)})),capture:window?.isContentProtected()??false,captureNote:captureNote(),hotkeys,hotkeyBindings,audio:audio.state,audioSource:audio.source,whisper:Boolean(existsSync(whisperSettings().whisperExe)&&existsSync(whisperSettings().whisperModel)),requestCount:runner?.requestCount??0,usage:runner?.usage??{input:0,output:0},authPending:auth?.isPending()??false,overlay:{...ui,clickThrough,recovery:hotkeyBindings.recover??'',recoveryAvailable:hotkeys.recover===true}};
 
 }
 
@@ -101,17 +104,17 @@ function send(channel:string,value:unknown):void {
  sendIfAlive(window,channel,value);
 }
 
-async function token(id:ProviderId):Promise<string> {if(id==='practice')return '';if(id==='chatgpt')return auth.access();const key=vault.data.keys[id];if(!key)throw new Error('Configure this provider key first.');return key;}
+async function token(id:ProviderId):Promise<string> {if(id==='practice')return '';if(id==='chatgpt')return auth.access();const key=vault.data.keys[id];if(id==='custom'&&vault.data.custom)return key??'';if(!key)throw new Error('Configure this provider key first.');return key;}
 
 async function refresh(only?:ProviderId):Promise<void> {
 
  for(const id of Object.keys(providers) as ProviderId[]) {if(only&&id!==only)continue;
 
-  if(id!=='practice'&&!(id==='chatgpt'?vault.active()?.access:vault.data.keys[id])){catalogs.delete(id);continue;}
+  if(id!=='practice'&&!(id==='chatgpt'?vault.active()?.access:connected(id))){catalogs.delete(id);continue;}
 
-  try {const models=await listModels(id,await token(id));catalogs.set(id,models);notes.delete(id);}catch(error){if(id!=='chatgpt'&&!catalogs.get(id)?.length)catalogs.set(id,(fallbackCatalog[id]??[]).map(model=>({id:model,name:model+' · documented fallback (access unverified)',capabilities:capabilities(id,model)})));const code=/HTTP (\d{3})/.exec(error instanceof Error?error.message:'')?.[1];notes.set(id,id==='chatgpt'?`ChatGPT catalog unavailable${code?' (HTTP '+code+')':''}. Existing login is preserved. Check account/model access and retry Refresh; no practice fallback was used.`:'Discovery unavailable. Documented fallback IDs may need account access; add an exact ID if needed. No inference has been tested.');}
+  try {const models=await listModels(id,await token(id),config(id));catalogs.set(id,models);notes.delete(id);}catch(error){if(id!=='chatgpt'&&!catalogs.get(id)?.length)catalogs.set(id,suggestedModels(id));const code=/HTTP (\d{3})/.exec(error instanceof Error?error.message:'')?.[1];notes.set(id,id==='chatgpt'?`ChatGPT catalog unavailable${code?' (HTTP '+code+')':''}. Existing login is preserved. Check account/model access and retry Refresh; no practice fallback was used.`:'Discovery unavailable. Documented fallback IDs may need account access; add an exact ID if needed. No inference has been tested.');}
 
-  if(id!=='chatgpt') {const all=catalogs.get(id)??[];for(const model of vault.data.models[id]??[])if(!all.some(m=>m.id===model))all.push({id:model,name:model+' · configured'});catalogs.set(id,all);}
+  if(id!=='chatgpt') {const all=catalogs.get(id)??[];for(const model of vault.data.models[id]??[])if(!all.some(m=>m.id===model))all.push({id:model,name:model+' · configured',capabilities:capabilities(id,model)});catalogs.set(id,all);}
 
  }
 
@@ -185,11 +188,11 @@ app.whenReady().then(async()=>{
 
  auth=new ChatGPTAuth(vault,async url=>{if(process.argv.includes('--smoke')){Object.assign(globalThis,{cueAuthTest:{url}});return;}await shell.openExternal(url);},changed);
 
- runner=new Runner(token,s=>status().providers.some(p=>p.id===s.provider&&p.connected&&p.models.some(m=>m.id===s.model)),e=>{send('answer',e);if(e.kind==='done'||e.kind==='error')changed();});
+ runner=new Runner(token,s=>status().providers.some(p=>p.id===s.provider&&p.connected&&p.models.some(m=>m.id===s.model)),e=>{send('answer',e);if(e.kind==='done'||e.kind==='error')changed();},undefined,config);
 
  catalogs.set('practice',[{id:'offline-coach',name:'Practice prompts · no AI request'}]);
 
- for(const [id,models] of Object.entries(vault.data.models))catalogs.set(id as ProviderId,(models??[]).map(id=>({id,name:id+' · configured'})));
+ for(const [id,models] of Object.entries(vault.data.models))catalogs.set(id as ProviderId,[...suggestedModels(id as ProviderId).filter(m=>!models?.includes(m.id)),...(models??[]).map(model=>({id:model,name:model+' · configured',capabilities:capabilities(id as ProviderId,model)}))]);
 
  modelManager=new ModelManager(join(app.getPath('userData'),'models'),speechCatalog as SpeechModel[],Object.fromEntries((speechCatalog as SpeechModel[]).filter(model=>['tiny-q5_1','base-q5_1','small-q5_1'].includes(model.id)).map(model=>[model.id,resource('whisper',model.file)])),progress=>send('model-download',progress));
  nativeAudio=new NativeAudio(resource('native','CueAudio.exe'),async (wav,turn)=>{if(audio.state!=='recording'||nativeQueued)return;nativeQueued=true;const generation=audioGeneration;try{const text=await transcribe(wav);if(text&&audio.state==='recording'&&generation===audioGeneration)send('speech-text',{text,speaker:audio.source==='system'?'Interviewer':'You',turn:generation+':'+(turn??0)});}finally{nativeQueued=false;}},peak=>send('audio-meter',peak),message=>{stopAudio('stopped');if(message)action('notice:'+message);},undefined,(active,turn)=>send('audio-voice',{active,turn:audioGeneration+':'+turn}),()=>action('notice:Local transcription is busy; an audio chunk was dropped. Use a faster model or pause and correct the transcript.'));
@@ -247,13 +250,19 @@ app.whenReady().then(async()=>{
 
  handle('sign-out',async()=>{runner.cancel();catalogs.delete('chatgpt');return auth.signOut();});
 
- handle('save-key',async(id:ProviderId,key:string)=>{if(!['claude','deepseek','glm','kimi','gemini'].includes(id)||typeof key!=='string'||key.length<10||key.length>4096)throw new Error('Enter a valid provider key.');vault.data.keys[id]=key.trim();vault.save();await refresh();});
+ handle('set-provider-region',async(id:ProviderId,region:ProviderRegion)=>{if(!regions[id]||!['China','International'].includes(region))throw new Error('Invalid provider region.');runner.cancel();vault.data.regions={...vault.data.regions,[id]:region};vault.save();catalogs.delete(id);await refresh(id);changed();});
+ handle('set-custom-endpoint',async(value:{baseUrl:string;name:string;key?:string})=>{if(!value||typeof value.name!=='string'||!value.name.trim()||value.name.length>100||value.key!==undefined&&(typeof value.key!=='string'||value.key.length>4096))throw new Error('Enter a display name and valid optional key.');const baseUrl=validateCustomUrl(value.baseUrl);runner.cancel();vault.data.custom={baseUrl,name:value.name.trim()};if(value.key!==undefined){if(value.key.trim())vault.data.keys.custom=value.key.trim();else delete vault.data.keys.custom;}vault.save();catalogs.delete('custom');await refresh('custom');});
+ handle('test-provider',async(id:ProviderId,consent?:ProbeConsent)=>{const start=Date.now();try{if(!keyProvider(id))throw new Error('Choose a key-based provider.');const result=await testConnection(id,await token(id),config(id),()=>runner.reserveProbe(consent));changed();return result;}catch(error){return {ok:false,models:0,ms:Date.now()-start,message:error instanceof Error?error.message:'Connection failed.'};}});
+ handle('load-profile',()=>vault.data.profile??emptyProfile);
+ handle('save-profile',(profile:CandidateProfile)=>{vault.data.profile=validateProfile(profile);vault.save();});
+ handle('import-resume',async()=>{const result=await dialog.showOpenDialog(window,{title:'Import resume',filters:[{name:'Text / Markdown',extensions:['txt','md']}],properties:['openFile']});if(result.canceled)return;const path=result.filePaths[0];if(!['.txt','.md'].includes(extname(path).toLowerCase()))throw new Error('Choose a .txt or .md file.');const file=await readFile(path);if(file.length>200000)throw new Error('Resume exceeds 200 KB.');const resume=file.toString('utf8');vault.data.profile={...(vault.data.profile??emptyProfile),resume};vault.save();return resume;});
+ handle('save-key',async(id:ProviderId,key:string)=>{if(!keyProvider(id)||typeof key!=='string'||key.length<10||key.length>4096)throw new Error('Enter a valid provider key.');vault.data.keys[id]=key.trim();vault.save();await refresh();});
 
- handle('delete-key',(id:ProviderId)=>{runner.cancel();delete vault.data.keys[id];delete vault.data.models[id];catalogs.delete(id);vault.save();changed();});
+ handle('delete-key',(id:ProviderId)=>{if(!keyProvider(id))throw new Error('Unknown key provider.');runner.cancel();if(id==='custom')delete vault.data.custom;delete vault.data.keys[id];delete vault.data.models[id];catalogs.delete(id);vault.save();changed();});
 
- handle('add-model',(id:ProviderId,model:string)=>{if(!['claude','deepseek','glm','kimi','gemini'].includes(id)||typeof model!=='string'||!/^[a-zA-Z0-9._:/-]{1,160}$/.test(model))throw new Error('Configure a key and enter an exact model ID from that provider.');vault.data.models[id]=[...new Set([...(vault.data.models[id]??[]),model])];vault.save();const models=catalogs.get(id)??[];if(!models.some(m=>m.id===model))models.push({id:model,name:model+' · configured'});catalogs.set(id,models);changed();});
+ handle('add-model',(id:ProviderId,model:string)=>{if(!keyProvider(id)||typeof model!=='string'||!/^[a-zA-Z0-9._:/-]{1,160}$/.test(model))throw new Error('Configure a key and enter an exact model ID from that provider.');vault.data.models[id]=[...new Set([...(vault.data.models[id]??[]),model])];vault.save();const models=catalogs.get(id)??[];if(!models.some(m=>m.id===model))models.push({id:model,name:model+' · configured',capabilities:capabilities(id,model)});catalogs.set(id,models);changed();});
 
- handle('refresh-models',(id?:ProviderId)=>{if(id!==undefined&&!Object.hasOwn(providers,id))throw new Error('Unknown provider catalog.');return refresh(id);});handle('assist',(r:AssistRequest)=>{const selections=r.selections.map(s=>resolveSelection(s,catalogs.get(s.provider)??[],Boolean(r.image)));if(new Set(selections.map(s=>s.provider+':'+s.model)).size!==selections.length)throw new Error('Auto resolved duplicate models. Choose distinct models for independent answers.');if(r.image){validateImage(r.image);const image=nativeImage.createFromDataURL(r.image.dataUrl);if(image.isEmpty()||image.getSize().width!==r.image.width||image.getSize().height!==r.image.height)throw new Error('Image preview dimensions are invalid.');}return runner.start({...r,selections});});handle('cancel',()=>runner.cancel());
+ handle('refresh-models',(id?:ProviderId)=>{if(id!==undefined&&!Object.hasOwn(providers,id))throw new Error('Unknown provider catalog.');return refresh(id);});handle('assist',(r:AssistRequest)=>{const selections=r.selections.map(s=>resolveSelection(s,status().providers.find(p=>p.id===s.provider)?.models??[],Boolean(r.image)));if(new Set(selections.map(s=>s.provider+':'+s.model)).size!==selections.length)throw new Error('Auto resolved duplicate models. Choose distinct models for independent answers.');if(r.image){validateImage(r.image);const image=nativeImage.createFromDataURL(r.image.dataUrl);if(image.isEmpty()||image.getSize().width!==r.image.width||image.getSize().height!==r.image.height)throw new Error('Image preview dimensions are invalid.');}return runner.start({...r,selections});});handle('cancel',()=>runner.cancel());
 
  handle('protect',(on:boolean)=>{if(typeof on!=='boolean')throw new Error('Invalid capture setting.');window.setContentProtection(on&&process.platform==='win32');changed();});
 

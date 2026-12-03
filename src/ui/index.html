@@ -47,12 +47,12 @@
     <summary>Conversation & optional prompt <span id="conversation-count">No transcript yet</span></summary>
     <div class="conversation-content">
      <section class="transcript-panel"><div class="rail-heading"><h2>Conversation</h2><span class="local-tag">LOCAL</span></div>
-      <p class="muted">Transcript and candidate context stay in memory until you export the session.</p>
+      <p class="muted">Transcript stays in memory until export. Candidate details are saved in encrypted local storage.</p>
       <div id="transcript" class="transcript"><div class="empty-transcript">Add interviewer words here or start permitted audio capture.</div></div>
       <form id="utterance-form"><label for="speaker">Speaker</label><select id="speaker"><option>Interviewer</option><option>You</option></select><label for="utterance">Transcript entry</label><textarea id="utterance" rows="2" maxlength="12000" placeholder="How would you approach this problem?"></textarea><button class="secondary full" type="submit">Add to conversation</button></form>
      </section>
      <section class="prompt-panel"><label for="question">Optional manual prompt</label><textarea id="question" rows="2" maxlength="12000" placeholder="Leave blank to use the latest interviewer transcript."></textarea><label class="check"><input id="suggest" type="checkbox" checked> Suggest questions after a pause</label><button id="sample" class="text-button">Add a sample interview question</button>
-      <details><summary>Candidate context</summary><label for="context">Role, experience and examples</label><textarea id="context" rows="5" maxlength="100000" placeholder="Add only what you want included in your answers. No files are read automatically."></textarea></details>
+      <details><summary>Candidate context</summary><label for="company">Company</label><input id="company" maxlength="100000"><label for="role">Role</label><input id="role" maxlength="100000"><label for="job-description">Job description</label><textarea id="job-description" rows="4" maxlength="100000"></textarea><label for="resume">Resume</label><textarea id="resume" rows="5" maxlength="200000"></textarea><button id="import-resume">Import .txt/.md</button><label for="context">Notes</label><textarea id="context" rows="5" maxlength="100000" placeholder="Add only what you want included in your answers. No files are read automatically."></textarea></details>
       <div class="button-row"><button id="export" class="text-button">Export session</button><button id="import" class="text-button">Import session</button></div>
      </section>
     </div>
