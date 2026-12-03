@@ -5,7 +5,7 @@ import {readFile,rm,mkdir,writeFile,readdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-const target=resolve('.publish/installer-qwen-check');const setup=resolve('release/0.6.0/Cueglass-Installer-Validation.exe');
+const target=resolve('.publish/installer-qwen-check');const setup=resolve('release/'+JSON.parse(await readFile('package.json','utf8')).version+'/Cueglass-Installer-Validation.exe');
 const run=(file,args)=>{try{execFileSync(file,args,{windowsHide:true,windowsVerbatimArguments:true,stdio:'ignore',timeout:600000});return 0;}catch(e){if(typeof e.status==='number')return e.status;throw e;}};
 const findings={checks:[]};const ok=(c,m)=>{if(!c)throw Error(m);findings.checks.push(m);};
 await rm(target,{recursive:true,force:true});

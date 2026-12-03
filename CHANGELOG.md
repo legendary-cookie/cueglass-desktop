@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-04
 
 - New look: icon title bar, status pills (listening, capture exclusion, active model), first-run checklist, answer cards with the question, a bold direct answer, numbered points, Copy and timing footer.
 - Accounts: provider cards with status, Test connection and Get a key links; China/International regions for Kimi, GLM and Qwen.
@@ -23,4 +23,5 @@
 - Security updates: Electron 44.12.1 (was 44.5.1), vite 8.4.1, and `npm audit fix` for build tools (cross-spawn, undici, source-map-js, fast-uri, @vitest/mocker). Left: tar and minimatch inside electron-builder (build-time only; fixes need a breaking electron-builder upgrade).
 - Installer: built with Qwen3-ASR bundled. Measured: installer 1,886,527,566 bytes (1.76 GiB, under NSIS's 2 GiB limit), installed app 2.23 GB; silent install 13 s; installed model hashes, CrispASR runtime and licenses checked; a clean profile starts on Qwen with speech ready; silent uninstall works (`scripts/installer-qwen-check.mjs`). Installer documentation now describes the Qwen default, Accent mode and Electron 44.12.1, and ships the opencc-js (Apache-2.0) license.
 - `npm run smoke` updated for the redesigned Session tab (sample question lives in the conversation drawer; "Answer now" replaces "Assist").
+- README home page: both videos with preview images, and a Configuration gallery (Session, Accounts, Prep, Speech, Appearance, shortcuts and guardrails, timing) captured from the real UI by `scripts/readme-screenshots.mjs`. The no-account walkthrough video is re-recorded on the new UI (`scripts/walkthrough-video.mjs`); it was previously missing from the repository.
 - See [docs/PROVIDERS.md](docs/PROVIDERS.md).
