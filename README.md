@@ -4,11 +4,13 @@ A configurable desktop overlay for interview practice and permitted meeting assi
 
 **[Download the Windows installer](https://github.com/legendary-cookie/cueglass-desktop/releases/latest)** · **[Getting started](docs/QUICKSTART.md)** · **[Whisper model guide](docs/MODELS.md)** · **[Troubleshooting](docs/TROUBLESHOOTING.md)**
 
-The installer includes Fast, Balanced and Higher accuracy multilingual Whisper models. No separate Python, Ollama or model download is needed for these presets. Balanced is the default. Online AI answers require your own supported account or separately billed provider credentials; local transcription works without them.
+The installer includes **Qwen3-ASR 1.7B** (the default "Best accuracy" speech engine) plus Fast, Balanced and Accent mode multilingual Whisper models. No separate Python, Ollama or model download is needed. Qwen3-ASR needs about 2 GB of RAM while listening; on older or slower PCs choose Balanced or Fast. Online AI answers require your own supported account or separately billed provider credentials; local transcription works without them.
 
 ## New to Cueglass? Start here
 
 **[Open the step-by-step beginner guide](docs/BEGINNER-GUIDE.md)** — plain-language instructions to download and install Cueglass, try it without an account, connect AI answers, and get help if something does not work.
+
+**Set up and use it in a real call:** [watch the setup video](docs/video/cueglass-setup-and-use.mp4) (about 2½ minutes, with captions and the interviewer's voice): connect DeepSeek, add your resume and the job, choose the speech language, and let Cueglass listen to an interviewer and answer three questions, one of them in Chinese.
 
 **Prefer to watch?** [Watch the video](docs/video/cueglass-walkthrough.mp4) (about 1 minute, with captions) of trying Cueglass without an account: open Controls, type a question and get a practice answer. It never turns on your microphone. (Click the link, then press the play button.)
 
@@ -22,6 +24,8 @@ The installer includes Fast, Balanced and Higher accuracy multilingual Whisper m
 ## What you can do
 
 Choose a microphone, system playback or supported application audio. Choose a speech language, correct transcripts, and choose an independent answer language. Enable automatic speech-pause answers deliberately, or use Answer now. Select a provider and model for each answer card; Auto prefers lower usage/latency among available choices. Each additional card makes an additional request.
+
+Connect a ChatGPT plan by signing in, or add API keys for DeepSeek, Kimi, GLM, Qwen, Claude, OpenAI, Gemini, OpenRouter, Groq or any OpenAI-compatible endpoint; see [AI providers and sign-in](docs/PROVIDERS.md). Fill in the Prep tab (company, role, job description, resume) to tailor answers.
 
 Pin locks movement; Top controls always-on-top. Light/Dark/High contrast, custom colors, text size, compact mode and 0–90% background transparency are configurable. The tray provides Show/Hide, Settings, Pause and Quit. Global shortcuts are configurable, with collision feedback and recovery.
 

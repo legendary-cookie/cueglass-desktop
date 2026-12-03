@@ -4,14 +4,14 @@ import {mkdir,stat,rename,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
-export type SpeechModel={id:string;name:string;file:string;url:string;bytes:number;sha256:string;language:string;tradeoff:string;license:'MIT'};
+export type SpeechModel={id:string;name:string;file:string;url:string;bytes:number;sha256:string;language:string;tradeoff:string;license:'MIT'|'Apache-2.0';engine:'whisper'|'qwen3'};
 export type SpeechModelState=SpeechModel & {installed:boolean;selected:boolean};
 export type DownloadProgress={id:string;received:number;total:number;state:'downloading'|'verifying'|'complete'|'canceled'|'error';message?:string};
 export async function fileHash(path:string):Promise<string>{const hash=createHash('sha256');for await(const chunk of createReadStream(path))hash.update(chunk);return hash.digest('hex');}
 export class ModelManager {
  private controller?:AbortController;private active?:string;
  constructor(private root:string,private catalog:SpeechModel[],private bundled:Record<string,string>,private notify:(progress:DownloadProgress)=>void,private fetcher:typeof fetch=fetch){}
- private entry(id:string):SpeechModel{const e=this.catalog.find(m=>m.id===id);if(!e||!/^ggml-[a-z0-9._-]+\.bin$/.test(e.file)||!/^https:\/\/huggingface.co\/ggerganov\/whisper.cpp\/resolve\/[a-f0-9]{40}\//.test(e.url))throw new Error('Unknown compatible speech model.');return e;}
+ private entry(id:string):SpeechModel{const e=this.catalog.find(m=>m.id===id);if(!e||!(e.engine==='whisper'&&/^ggml-[a-z0-9._-]+\.bin$/.test(e.file)&&/^https:\/\/huggingface\.co\/ggerganov\/whisper\.cpp\/resolve\/[a-f0-9]{40}\//.test(e.url)||e.engine==='qwen3'&&/^qwen3-asr-[a-z0-9._-]+\.gguf$/.test(e.file)&&/^https:\/\/huggingface\.co\/cstr\/qwen3-asr-1\.7b-GGUF\/resolve\/[a-f0-9]{40}\//.test(e.url)))throw new Error('Unknown compatible speech model.');return e;}
  path(id:string):string {const e=this.entry(id);return this.bundled[id]??join(this.root,e.file);}
  async list(selected:string):Promise<SpeechModelState[]>{return Promise.all(this.catalog.map(async e=>{const p=this.path(e.id);const size=await stat(p).then(s=>s.size).catch(()=>0);return {...e,installed:size===e.bytes,selected:p===selected};}));}
  async select(id:string):Promise<string>{const e=this.entry(id),p=this.path(id);if(!existsSync(p)||await fileHash(p)!==e.sha256)throw new Error('Model is missing or corrupt. Download it again before selecting.');return p;}

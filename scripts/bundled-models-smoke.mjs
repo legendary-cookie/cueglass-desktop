@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 const exe=resolve(process.env.CUEGLASS_TEST_EXE??'release/0.6.0/win-unpacked/Cueglass.exe');
 const source=resolve(process.env.CUEGLASS_SYNTHETIC_WAV??'.publish/installer-synthetic.wav');
-const ids=['tiny-q5_1','base-q5_1','small-q5_1'];const labels=['Fast','Balanced','Higher accuracy'];
+const ids=['tiny-q5_1','base-q5_1','small-q5_1'];const labels=['Fast','Balanced','Accent mode'];
 const profile='installer-models-v0-6-0';const findings={version:'0.6.0',syntheticOnly:true,realRecording:false,providerRequests:false,uiErrors:[],models:[]};
 const launch=()=>electron.launch({executablePath:exe,args:['--smoke',`--smoke-profile=${profile}`],cwd:process.cwd(),timeout:30000});
 const assert=(ok,message)=>{if(!ok)throw Error(message);};

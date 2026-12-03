@@ -4,6 +4,8 @@ This guide explains how to install Cueglass, try it, and get your first answer.
 
 You need a Windows computer. Windows 11 is recommended.
 
+**Set up and use it in a real call:** [watch the setup video](video/cueglass-setup-and-use.mp4) (about 2½ minutes, with captions and the interviewer's voice): connect DeepSeek, add your resume and the job, choose the speech language, and let Cueglass listen to an interviewer and answer three questions, one of them in Chinese.
+
 **Prefer to watch?** [Watch the video](video/cueglass-walkthrough.mp4) (about 1 minute, with captions) of trying Cueglass without an account: open Controls, type a question and get a practice answer. It never turns on your microphone. (Click the link, then press the play button.)
 
 ## 1. Download Cueglass
@@ -55,7 +57,7 @@ Start here to learn the controls.
 1. Open **Controls**.
 
 
-   ![The Controls tab showing the interface, speech and answer language menus and the Fast, Balanced and Higher accuracy speech presets.](images/02-controls.png)
+   ![The Controls tab showing the interface, speech and answer language menus and the Fast, Balanced and Accent mode speech presets.](images/02-controls.png)
 2. Leave the speech preset on **Balanced**. The required speech files are already included.
 3. Choose the language you will speak, such as **English**.
 4. Select **Offline practice**.

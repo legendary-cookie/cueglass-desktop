@@ -2,9 +2,9 @@ import { safeStorage } from 'electron';
 import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { newHostId } from './host';
-import type { ProviderId, Settings } from './shared';
+import type { ProviderId, Settings, ProviderRegion, CandidateProfile } from './shared';
 export type Account = { id:string; clientId:string; sub:string; label:string; access?:string; refresh?:string; idToken?:string; expires?:number; scopes:string[]; registrationOnly?:boolean };
-export type VaultData = { hostId:string; active?:string; accounts:Account[]; keys:Partial<Record<ProviderId,string>>; models:Partial<Record<ProviderId,string[]>>; settings:Settings };
+export type VaultData = { hostId:string; active?:string; accounts:Account[]; keys:Partial<Record<ProviderId,string>>; models:Partial<Record<ProviderId,string[]>>; regions?:Partial<Record<ProviderId,ProviderRegion>>;custom?:{baseUrl:string;name:string};profile?:CandidateProfile;settings:Settings };
 export class Vault {
  data:VaultData;
  constructor(private path:string) {

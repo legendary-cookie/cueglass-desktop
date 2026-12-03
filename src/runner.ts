@@ -4,11 +4,12 @@ import type {PreviewImage} from './vision';
 import { randomUUID } from 'node:crypto';
 import { capContext, normalize, route, validateRequest } from './core';
 import { streamProvider } from './providers';
-import type { AnswerEvent, AssistRequest, ProviderId, Selection } from './shared';
+import type { AnswerEvent, AssistRequest, ProviderId, Selection, ProviderConfig, ProbeConsent } from './shared';
 type Stream=typeof streamProvider;
 export class Runner {
  requestCount=0;usage={input:0,output:0};private controller?:AbortController;private last='';private running=false;private generation=0;
- constructor(private token:(p:ProviderId)=>Promise<string>,private known:(s:Selection)=>boolean,private emit:(e:AnswerEvent)=>void,private stream:Stream=streamProvider){}
+ constructor(private token:(p:ProviderId)=>Promise<string>,private known:(s:Selection)=>boolean,private emit:(e:AnswerEvent)=>void,private stream:Stream=streamProvider,private config:(id:ProviderId)=>ProviderConfig=()=>({})){}
+ reserveProbe(consent?:ProbeConsent):void {if(!consent||consent.shareText!==true||consent.allowPaid!==true)throw new Error('Allow session sharing and paid requests before a one-token probe.');if(!Number.isInteger(consent.maxRequests)||consent.maxRequests<1||consent.maxRequests>100||this.requestCount>=consent.maxRequests)throw new Error('Session request limit reached.');this.requestCount++;}
  cancel():void {this.generation++;this.controller?.abort();this.running=false;this.last='';}
  async start(request:AssistRequest):Promise<string> {
   validateRequest(request);if(request.image){validateImage(request.image);if(request.shareImage!==true)throw new Error('Review the image and allow sharing before sending it.');if(request.selections.some(s=>s.provider==='practice'))throw new Error('Offline practice cannot analyze images.');}const chosen=route(request.selections,request.allowPaid);
@@ -19,7 +20,7 @@ export class Runner {
   if(this.requestCount+reserved>request.maxRequests)throw new Error('Session request limit reached. Increase it deliberately in Controls.');
   this.cancel();this.running=true;this.last=key;const generation=this.generation;const run=randomUUID();const controller=new AbortController();this.controller=controller;
   this.requestCount+=reserved;
-  const prompt=languagePrompt(request.answerLanguage)+'\n'+capContext(request.question,request.context,request.transcript,request.maxContext);
+  const prompt=languagePrompt(request.answerLanguage)+'\n'+capContext(request.question,request.context,request.transcript,request.maxContext,request.profile);
   // Queue after returning the run ID so the renderer can attach to it.
   setTimeout(()=>void this.execute(run,generation,controller,request,chosen,prompt),0);return run;
  }
@@ -37,9 +38,10 @@ export class Runner {
   const timeout=AbortSignal.timeout(90000);const combined=AbortSignal.any([signal,timeout]);
   try {
    const token=await this.token(selection.provider);if(combined.aborted)throw new DOMException('Canceled','AbortError');
-   for await(const event of this.stream({...selection,token,prompt,signal:combined,maxOutput:max,image,mode:selection.mode})) {
+   for await(const event of this.stream({...selection,token,prompt,signal:combined,maxOutput:max,image,mode:selection.mode,config:this.config(selection.provider)})) {
     if(combined.aborted)throw new DOMException('Canceled','AbortError');
     if(event.delta){firstTokenMs??=Date.now()-start;text+=event.delta;this.emit({run,key,kind:'delta',text:event.delta,firstTokenMs});if(text.length>Math.min(32000,Math.max(512,max*5)))throw new Error('Local answer length cap reached; partial text retained.');}
+    if(event.note)this.emit({run,key,kind:'delta',text:'\n\n'+event.note});
     input=event.input??input;output=event.output??output;if(event.done)done=true;
    }
    if(!done)throw new Error('Answer ended without completion.');

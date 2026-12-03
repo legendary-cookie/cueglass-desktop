@@ -1,0 +1,204 @@
+[
+ {
+  "file": "fleurs-fr_fr-0.wav",
+  "text": "il y a de nombreuses répercussions sociales et politiques telles que l'utilisation du système métrique le passage de l'absolutisme au républicanisme le nationalisme et la conviction que le pays appartient au peuple et non à un seul dirigeant",
+  "source": "FLEURS fr_fr",
+  "lang": "fr",
+  "gender": 0
+ },
+ {
+  "file": "fleurs-fr_fr-1.wav",
+  "text": "il n'avait pas non plus le pouvoir de déroger aux lois fiscales ni à celles sur les droits de douane entre les états",
+  "source": "FLEURS fr_fr",
+  "lang": "fr",
+  "gender": 0
+ },
+ {
+  "file": "fleurs-fr_fr-2.wav",
+  "text": "maintenant largement disponible dans tout l’archipel la cuisine javanaise propose un éventail de plats simplement assaisonnés les saveurs prédominantes que les javanais privilégient étant les cacahuètes les piments le sucre en particulier le sucre de coco javanais et diverses épices aromatiques",
+  "source": "FLEURS fr_fr",
+  "lang": "fr",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-ar_eg-0.wav",
+  "text": "قام البرتغاليون بتدميرها وإعادة بنائها تحت اسم كازا برانكا فقط ليهجروها بعد زلزال 1755",
+  "source": "FLEURS ar_eg",
+  "lang": "ar",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-ar_eg-1.wav",
+  "text": "ومع هذا فمعظم الإشارات يتم التعبير عنها باللغة الكاتالونية لأنها وبموجب القانون تعتبر اللغة الرسمية الأولى",
+  "source": "FLEURS ar_eg",
+  "lang": "ar",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-ar_eg-2.wav",
+  "text": "عندما سافرت إلى الخارج في البداية ربما كان الناس صبورين ومتفهمين مع العلم أن المسافرين في بلد جديد بحاجة إلى التكيف",
+  "source": "FLEURS ar_eg",
+  "lang": "ar",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-cmn_hans_cn-0.wav",
+  "text": "报 告 警 告 称 没 有 人 能 保 证 目 前 在 伊 拉 克 采 取 的 任 何 行 动 能 够 阻 止 宗 派 战 争 不 断 增 长 的 暴 力 或 走 向 混 乱",
+  "source": "FLEURS cmn_hans_cn",
+  "lang": "zh",
+  "gender": 0
+ },
+ {
+  "file": "fleurs-cmn_hans_cn-1.wav",
+  "text": "因 为 远 离 大 陆 哺 乳 动 物 无 法 长 途 跋 涉 而 来 使 得 巨 龟 成 为 科 隆 群 岛 主 要 的 食 草 动 物",
+  "source": "FLEURS cmn_hans_cn",
+  "lang": "zh",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-cmn_hans_cn-2.wav",
+  "text": "亚 马 逊 河 也 是 地 球 上 最 宽 的 河 流 有 些 河 段 的 宽 度 可 达 6 英 里",
+  "source": "FLEURS cmn_hans_cn",
+  "lang": "zh",
+  "gender": 0
+ },
+ {
+  "file": "fleurs-ru_ru-0.wav",
+  "text": "они умеют отлично видеть в темноте при помощи ночного видения и почти незаметно передвигаться оцелоты выслеживают добычу сливаясь с окружающей обстановкой а затем набрасываются на добычу",
+  "source": "FLEURS ru_ru",
+  "lang": "ru",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-ru_ru-1.wav",
+  "text": "он сказал что создал дверной звонок работающий от wifi",
+  "source": "FLEURS ru_ru",
+  "lang": "ru",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-ru_ru-2.wav",
+  "text": "в японии приблизительно 7000 островов самый большой из которых — хонсю что делает японию 7-м по величине островом в мире!",
+  "source": "FLEURS ru_ru",
+  "lang": "ru",
+  "gender": 0
+ },
+ {
+  "file": "fleurs-en_us-0.wav",
+  "text": "when you call someone who is thousands of miles away you are using a satellite",
+  "source": "FLEURS en_us",
+  "lang": "en",
+  "gender": 0
+ },
+ {
+  "file": "fleurs-en_us-1.wav",
+  "text": "now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices",
+  "source": "FLEURS en_us",
+  "lang": "en",
+  "gender": 1
+ },
+ {
+  "file": "fleurs-en_us-2.wav",
+  "text": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+  "source": "FLEURS en_us",
+  "lang": "en",
+  "gender": 0
+ },
+ {
+  "file": "edacc-1.wav",
+  "text": "HELLO MY PARTICIPANT NUMBER IS C FOURTEEN DASH P ONE",
+  "source": "EdAcc",
+  "lang": "en",
+  "accent": "Scottish English",
+  "raw_accent": "Scottish (Fife)"
+ },
+ {
+  "file": "edacc-2.wav",
+  "text": "WE WOULD STAR START THE THIRD PIECE THE CONVERSATION",
+  "source": "EdAcc",
+  "lang": "en",
+  "accent": "Don't know",
+  "raw_accent": "NA"
+ },
+ {
+  "file": "edacc-3.wav",
+  "text": "YEAH THAT LOOKS LIKE IT'S RECORDING OKAY WELL HI MY PARTICIPANT NUMBER IS C THREE P ONE",
+  "source": "EdAcc",
+  "lang": "en",
+  "accent": "Eastern European",
+  "raw_accent": "International"
+ },
+ {
+  "file": "edacc-4.wav",
+  "text": "HELLO AND MY NUMBER IS C THREE P TWO",
+  "source": "EdAcc",
+  "lang": "en",
+  "accent": "Mainstream US English",
+  "raw_accent": "American"
+ },
+ {
+  "file": "edacc-5.wav",
+  "text": "OKAY NOW WE CAN JUST START THIS CONVERSATION AND WE DON'T NEED TO BE PERSONAL AND JUST WE NEED TO PRO PROTECT EACH OTHER'S PRIVACY SO WE DON'T NEED TO MENTION SPECIFIC NAMES OR SPECIFIC PLACES OR LIKE THAT SO LET'S JUST TALK ABOUT IT UH YEAH HOW IS THE WEATHER NOW JUST IN YOUR PLACE",
+  "source": "EdAcc",
+  "lang": "en",
+  "accent": "Chinese",
+  "raw_accent": "Chinese accent or mixed accent(US, UK, China..) perhaps"
+ },
+ {
+  "file": "edacc-6.wav",
+  "text": "NOW WE CAN WE CAN TALK WE HAVE HERE SOME",
+  "source": "EdAcc",
+  "lang": "en",
+  "accent": "Catalan",
+  "raw_accent": "Catalan"
+ },
+ {
+  "file": "dialect-irish_male.wav",
+  "text": "It is thirteen degrees with drizzle in Exeter",
+  "source": "english_dialects",
+  "lang": "en",
+  "accent": "irish_male"
+ },
+ {
+  "file": "dialect-scottish_female.wav",
+  "text": "Choose the voice your assistant will use to talk to you",
+  "source": "english_dialects",
+  "lang": "en",
+  "accent": "scottish_female"
+ },
+ {
+  "file": "dialect-welsh_male.wav",
+  "text": "Here's one for the joystick generation",
+  "source": "english_dialects",
+  "lang": "en",
+  "accent": "welsh_male"
+ },
+ {
+  "file": "dialect-northern_female.wav",
+  "text": "There is a cheaper way to go from Walton Station to Penistone Station",
+  "source": "english_dialects",
+  "lang": "en",
+  "accent": "northern_female"
+ },
+ {
+  "file": "dialect-southern_male.wav",
+  "text": "The splendid fort with the awe-inspiring rock and the aesthetically fortified courts stir the imagination of tourists",
+  "source": "english_dialects",
+  "lang": "en",
+  "accent": "southern_male"
+ },
+ {
+  "file": "dialect-midlands_female.wav",
+  "text": "Flights on American Airlines from Swansea to Surat leaving August 17 and coming back August 28 start at 600 pounds",
+  "source": "english_dialects",
+  "lang": "en",
+  "accent": "midlands_female"
+ },
+ {
+  "file": "mls-es-0.wav",
+  "text": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo que así resulta ser del dolor obra el dolor o la nada quien tenga corazón venga y escoja",
+  "source": "MLS spanish",
+  "lang": "es",
+  "speaker": "11266"
+ }
+]
