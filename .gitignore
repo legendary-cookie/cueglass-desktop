@@ -26,6 +26,7 @@ cueglass-session*.json
 *.exe
 *.dll
 *.bin
+*.gguf
 Thumbs.db
 .DS_Store
 

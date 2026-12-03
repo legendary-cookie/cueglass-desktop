@@ -1,5 +1,17 @@
 [
  {
+  "id": "qwen3-asr-1.7b-q4_k",
+  "name": "Qwen3-ASR 1.7B · Q4_K",
+  "file": "qwen3-asr-1.7b-q4_k.gguf",
+  "url": "https://huggingface.co/cstr/qwen3-asr-1.7b-GGUF/resolve/674df5d44b50a63e7102a18895ed20e3f91de301/qwen3-asr-1.7b-q4_k.gguf",
+  "bytes": 1490915200,
+  "sha256": "ec197cef7ccc589fdcae1becc3f4a3de119d0a41e790b898b519b1a048dad8d4",
+  "language": "Multilingual (auto detect)",
+  "tradeoff": "Bundled default. Fewest mistakes in our accent tests; needs about 2 GB RAM in use (4.7 GB reserved) and a 6-core CPU for live use.",
+  "license": "Apache-2.0",
+  "engine": "qwen3"
+ },
+ {
   "id": "base-q5_1",
   "name": "base · Q5_1",
   "file": "ggml-base-q5_1.bin",
@@ -7,8 +19,9 @@
   "bytes": 59707625,
   "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
   "language": "Multilingual (auto detect)",
-  "tradeoff": "Balanced CPU default; better accuracy than tiny. About 388 MB reference memory before quantization.",
-  "license": "MIT"
+  "tradeoff": "Balanced CPU option; better accuracy than tiny. About 388 MB reference memory before quantization.",
+  "license": "MIT",
+  "engine": "whisper"
  },
  {
   "id": "base.en-q5_1",
@@ -18,8 +31,9 @@
   "bytes": 59721011,
   "sha256": "4baf70dd0d7c4247ba2b81fafd9c01005ac77c2f9ef064e00dcf195d0e2fdd2f",
   "language": "English only",
-  "tradeoff": "Balanced CPU default; better accuracy than tiny. About 388 MB reference memory before quantization.",
-  "license": "MIT"
+  "tradeoff": "Balanced CPU option; better accuracy than tiny. About 388 MB reference memory before quantization.",
+  "license": "MIT",
+  "engine": "whisper"
  },
  {
   "id": "small-q5_1",
@@ -30,7 +44,8 @@
   "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
   "language": "Multilingual (auto detect)",
   "tradeoff": "Better accuracy, slower CPU processing and more RAM. About 852 MB reference memory before quantization.",
-  "license": "MIT"
+  "license": "MIT",
+  "engine": "whisper"
  },
  {
   "id": "small.en-q5_1",
@@ -41,7 +56,8 @@
   "sha256": "bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30",
   "language": "English only",
   "tradeoff": "Better accuracy, slower CPU processing and more RAM. About 852 MB reference memory before quantization.",
-  "license": "MIT"
+  "license": "MIT",
+  "engine": "whisper"
  },
  {
   "id": "tiny-q5_1",
@@ -52,7 +68,8 @@
   "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
   "language": "Multilingual (auto detect)",
   "tradeoff": "Fastest and smallest; weaker accents/noise accuracy. About 273 MB reference memory before quantization.",
-  "license": "MIT"
+  "license": "MIT",
+  "engine": "whisper"
  },
  {
   "id": "tiny.en-q5_1",
@@ -63,7 +80,8 @@
   "sha256": "c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b",
   "language": "English only",
   "tradeoff": "Fastest and smallest; weaker accents/noise accuracy. About 273 MB reference memory before quantization.",
-  "license": "MIT"
+  "license": "MIT",
+  "engine": "whisper"
  },
  {
   "id": "large-v3-turbo-q5_0",
@@ -74,6 +92,7 @@
   "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
   "language": "Multilingual (auto detect)",
   "tradeoff": "Optional download. Best accuracy on accents and dialects; needs more CPU and about 1 GB RAM.",
-  "license": "MIT"
+  "license": "MIT",
+  "engine": "whisper"
  }
 ]

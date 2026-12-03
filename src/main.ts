@@ -1,9 +1,10 @@
-import {languagePreferences,languageDefaults,whisperArguments,whisperThreads} from './languages';
+import {languagePreferences,languageDefaults,speechCode,whisperArguments,whisperThreads} from './languages';
 import {chineseScriptText} from './chinese-script';
 import {realtimeSettings,realtimeDefaults} from './realtime';
 import {savedSelections,providerPreference} from './experience';
 import type {ExperiencePreferences,ExperiencePatch,Selection} from './shared';
 import {sendIfAlive} from './event-lifecycle';
+import {QwenServer} from './qwen-server';
 import {ModelManager} from './model-manager';
 import speechCatalog from './speech-catalog.json';
 import type {SpeechModel} from './model-manager';
@@ -52,7 +53,11 @@ const audio=new CaptureControl();const catalogs=new Map<ProviderId,Model[]>();co
 
 let nativeAudio:NativeAudio;let modelManager:ModelManager;let audioChoice:AudioSelection={kind:'microphone',id:'default'};let audioCatalog:AudioSource[]=[];let nativeQueued=false;let visionBusy=false;let audioGeneration=0;
 function resource(...parts:string[]):string{return join(app.isPackaged?process.resourcesPath:process.cwd(),'bundled',...parts);}
-function whisperSettings(){return {whisperExe:vault.data.settings.whisperExe||resource('whisper','whisper-cli.exe'),whisperModel:vault.data.settings.whisperModel||resource('whisper','ggml-base-q5_1.bin')};}
+function whisperSettings(){return {whisperExe:vault.data.settings.whisperExe||resource('whisper','whisper-cli.exe'),whisperModel:vault.data.settings.whisperModel||(existsSync(resource('qwen','qwen3-asr-1.7b-q4_k.gguf'))?resource('qwen','qwen3-asr-1.7b-q4_k.gguf'):resource('whisper','ggml-base-q5_1.bin'))};}
+let qwenServer:QwenServer|undefined;
+function qwenSelected():boolean{return extname(whisperSettings().whisperModel).toLowerCase()==='.gguf';}
+function localQwen():QwenServer{return qwenServer??=new QwenServer(resource('qwen','crispasr.exe'),whisperSettings().whisperModel);}
+function stopQwen():void{qwenServer?.stop();qwenServer=undefined;}
 let experience:ExperiencePreferences={languages:{...languageDefaults},realtime:{...realtimeDefaults},preferredModels:{}};let experienceFile='';
 let quitting=false;let shortcutFile='';let shortcuts:Shortcuts={...shortcutDefaults};
 const callbacks:Record<ShortcutAction,()=>void>={assist:()=>action('assist'),visibility:()=>{if(window.isVisible())hide();else recover();},pause:()=>stopAudio('paused'),cancel:()=>{runner.cancel();action('cancel');},capture:()=>{recover();action('capture');}};
@@ -91,7 +96,7 @@ function connected(id:ProviderId):boolean{return id==='custom'?Boolean(vault.dat
 function keyProvider(id:ProviderId):boolean{return Object.hasOwn(providers,id)&&!['chatgpt','practice'].includes(id);}
 function status():Status {
 
- return {version:app.getVersion(),trayOnly:true,experience,providers:(Object.keys(providers) as ProviderId[]).map(id=>({id,name:id==='custom'?vault.data.custom?.name??providers[id].name:providers[id].name,region:regions[id]?config(id).region??(id==='glm'?'China':'International'):undefined,baseUrl:id==='custom'?vault.data.custom?.baseUrl:undefined,connected:id==='practice'||(id==='chatgpt'?Boolean(vault.active()?.access&&vault.active()?.scopes.includes('chatgpt.tokens.use.direct')&&vault.active()?.scopes.includes('resource.invoke')):connected(id)),models:catalogs.get(id)?.length?catalogs.get(id)!:suggestedModels(id),note:notes.get(id)??providerNote(id)})),accounts:vault.data.accounts.map(a=>({id:a.id,label:a.label,active:a.id===vault.data.active,connected:Boolean(a.access)})),capture:window?.isContentProtected()??false,captureNote:captureNote(),hotkeys,hotkeyBindings,audio:audio.state,audioSource:audio.source,whisper:Boolean(existsSync(whisperSettings().whisperExe)&&existsSync(whisperSettings().whisperModel)),requestCount:runner?.requestCount??0,usage:runner?.usage??{input:0,output:0},authPending:auth?.isPending()??false,overlay:{...ui,clickThrough,recovery:hotkeyBindings.recover??'',recoveryAvailable:hotkeys.recover===true}};
+ return {version:app.getVersion(),trayOnly:true,experience,providers:(Object.keys(providers) as ProviderId[]).map(id=>({id,name:id==='custom'?vault.data.custom?.name??providers[id].name:providers[id].name,region:regions[id]?config(id).region??(id==='glm'?'China':'International'):undefined,baseUrl:id==='custom'?vault.data.custom?.baseUrl:undefined,connected:id==='practice'||(id==='chatgpt'?Boolean(vault.active()?.access&&vault.active()?.scopes.includes('chatgpt.tokens.use.direct')&&vault.active()?.scopes.includes('resource.invoke')):connected(id)),models:catalogs.get(id)?.length?catalogs.get(id)!:suggestedModels(id),note:notes.get(id)??providerNote(id)})),accounts:vault.data.accounts.map(a=>({id:a.id,label:a.label,active:a.id===vault.data.active,connected:Boolean(a.access)})),capture:window?.isContentProtected()??false,captureNote:captureNote(),hotkeys,hotkeyBindings,audio:audio.state,audioSource:audio.source,whisper:Boolean(existsSync(qwenSelected()?resource('qwen','crispasr.exe'):whisperSettings().whisperExe)&&existsSync(whisperSettings().whisperModel)),requestCount:runner?.requestCount??0,usage:runner?.usage??{input:0,output:0},authPending:auth?.isPending()??false,overlay:{...ui,clickThrough,recovery:hotkeyBindings.recover??'',recoveryAvailable:hotkeys.recover===true}};
 
 }
 
@@ -127,11 +132,11 @@ function stopAudio(state:'paused'|'stopped'):void {
 
  if(state==='paused'&&audio.state==='stopped')return;
 
- audioGeneration++;audio.set(state,audio.source,false);nativeAudio?.stop();transcriptionProcess?.kill();action(state==='paused'?'pause-audio':'stop-audio');changed();
+ audioGeneration++;audio.set(state,audio.source,false);nativeAudio?.stop();stopQwen();transcriptionProcess?.kill();action(state==='paused'?'pause-audio':'stop-audio');changed();
 
 }
 
-function hide():void {audioGeneration++;clearTimeout(recoveryTimer);clickThrough=false;window.setIgnoreMouseEvents(false);window.setFocusable(true);audio.hide();nativeAudio?.stop();if(audio.state==='paused')action('pause-audio');transcriptionProcess?.kill();runner?.cancel();action('cancel');auth?.cancel();window.hide();changed();}
+function hide():void {audioGeneration++;clearTimeout(recoveryTimer);clickThrough=false;window.setIgnoreMouseEvents(false);window.setFocusable(true);audio.hide();nativeAudio?.stop();stopQwen();if(audio.state==='paused')action('pause-audio');transcriptionProcess?.kill();runner?.cancel();action('cancel');auth?.cancel();window.hide();changed();}
 
 function handle(name:string,fn:(...args:any[])=>any):void {
 
@@ -170,9 +175,11 @@ async function transcribeChunk(wav:ArrayBuffer,minGapMs:number):Promise<string> 
 
  const bytes=Buffer.from(wav);if(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WAVE'||bytes.readUInt32LE(24)!==16000||bytes.readUInt16LE(22)!==1||bytes.readUInt16LE(34)!==16)throw new Error('Local transcription needs 16 kHz mono PCM WAV.');
 
- const settings=whisperSettings();if(!status().whisper)throw new Error('Choose a local whisper-cli executable and GGML model in Controls.');
+ const settings=whisperSettings();if(!status().whisper)throw new Error('Local speech runtime/model unavailable. Check the complete release folder.');
 
- transcribing=true;lastWavAt=Date.now();const dir=await mkdtemp(join(tmpdir(),'cueglass-'));const input=join(dir,'audio.wav'),output=join(dir,'transcript');
+ transcribing=true;lastWavAt=Date.now();
+ if(qwenSelected()){try{const text=await localQwen().transcribe(bytes,speechCode(experience.languages));if(audio.state!=='recording')return '';return chineseScriptText(text.slice(0,12000),experience.languages.chineseScript);}finally{transcribing=false;}}
+ const dir=await mkdtemp(join(tmpdir(),'cueglass-'));const input=join(dir,'audio.wav'),output=join(dir,'transcript');
 
  try {
 
@@ -210,7 +217,7 @@ app.whenReady().then(async()=>{
 
  for(const [id,models] of Object.entries(vault.data.models))catalogs.set(id as ProviderId,[...suggestedModels(id as ProviderId).filter(m=>!models?.includes(m.id)),...(models??[]).map(model=>({id:model,name:model+' · configured',capabilities:capabilities(id as ProviderId,model)}))]);
 
- modelManager=new ModelManager(join(app.getPath('userData'),'models'),speechCatalog as SpeechModel[],Object.fromEntries((speechCatalog as SpeechModel[]).filter(model=>['tiny-q5_1','base-q5_1','small-q5_1'].includes(model.id)).map(model=>[model.id,resource('whisper',model.file)])),progress=>send('model-download',progress));
+ modelManager=new ModelManager(join(app.getPath('userData'),'models'),speechCatalog as SpeechModel[],Object.fromEntries((speechCatalog as SpeechModel[]).filter(model=>['qwen3-asr-1.7b-q4_k','tiny-q5_1','base-q5_1','small-q5_1'].includes(model.id)).map(model=>[model.id,resource(model.engine==='qwen3'?'qwen':'whisper',model.file)])),progress=>send('model-download',progress));
  nativeAudio=new NativeAudio(resource('native','CueAudio.exe'),async (wav,turn)=>queueNative(wav,turn),peak=>send('audio-meter',peak),message=>{stopAudio('stopped');if(message)action('notice:'+message);},undefined,(active,turn)=>send('audio-voice',{active,turn:audioGeneration+':'+turn}),()=>action('notice:Local transcription is busy; an audio chunk was dropped. Use a faster model or pause and correct the transcript.'));
  experienceFile=join(app.getPath('userData'),'experience-preferences.json');try{const stored=JSON.parse(readFileSync(experienceFile,'utf8'));experience={languages:languagePreferences(stored.languages),realtime:realtimeSettings(stored.realtime),preferredProvider:providerPreference(stored.preferredProvider),preferredModels:savedSelections(stored.preferredModels)};}catch{ /* safe independent defaults */ }
  uiFile=join(app.getPath('userData'),'ui-preferences.json');try{ui=overlayPreferences(JSON.parse(readFileSync(uiFile,'utf8')));}catch{ui={...overlayDefaults};}
@@ -231,7 +238,7 @@ app.whenReady().then(async()=>{
  window.on('show',()=>window.setSkipTaskbar(true));window.on('restore',()=>window.setSkipTaskbar(true));window.on('focus',()=>window.setSkipTaskbar(true));
  window.on('will-move',event=>{if(ui.positionLocked)event.preventDefault();});
  window.on('minimize',hide);window.on('close',event=>{clearTimeout(geometryTimer);clearTimeout(recoveryTimer);ui.bounds=window.getBounds();saveUI();stopAudio('stopped');runner.cancel();auth.cancel();if(closeToTray(quitting,Boolean(tray&&!tray.isDestroyed()))){event.preventDefault();hide();}});
- window.on('closed',()=>{clearTimeout(geometryTimer);clearTimeout(recoveryTimer);audioGeneration++;nativeAudio?.stop();transcriptionProcess?.kill();runner?.cancel();auth?.cancel();});
+ window.on('closed',()=>{clearTimeout(geometryTimer);clearTimeout(recoveryTimer);audioGeneration++;nativeAudio?.stop();stopQwen();transcriptionProcess?.kill();runner?.cancel();auth?.cancel();});
 
  session.defaultSession.setPermissionRequestHandler((contents,permission,callback,details)=>{
 
@@ -287,8 +294,8 @@ app.whenReady().then(async()=>{
  handle('audio-sources',async()=>{const raw=await nativeAudio.list(Number(release().split('.')[2])>=20348);audioCatalog=raw;return raw;});
  handle('audio-selection',()=>audioChoice);
  handle('select-audio',(source:AudioSelection)=>{if(audio.state==='recording')throw new Error('Pause audio before changing its source.');if(!source||!['microphone','system','output','app'].includes(source.kind)||typeof source.id!=='string'||source.id.length>500)throw new Error('Invalid audio source.');if(source.id!=='default'&&!audioCatalog.some(s=>s.kind===source.kind&&s.id===source.id&&s.supported))throw new Error('Refresh sources and select an available device or supported application.');if(source.kind==='app'&&Number(release().split('.')[2])<20348)throw new Error('Application loopback needs Windows build 20348 or newer.');audioChoice={...source};});
- handle('speech-models',()=>modelManager.list(whisperSettings().whisperModel));handle('download-model',(id:string)=>modelManager.download(id));handle('cancel-model-download',()=>modelManager.cancel());handle('select-speech-model',async(id:string)=>{if(audio.state==='recording')throw new Error('Pause audio before switching speech models.');const path=await modelManager.select(id);vault.data.settings.whisperModel=path;vault.save();changed();});
- handle('audio',async(state:'recording'|'paused'|'stopped',source:'microphone'|'system',consent:boolean)=>{if(!['recording','paused','stopped'].includes(state)||!['microphone','system'].includes(source))throw new Error('Invalid audio control.');if(state==='recording'&&audio.state==='recording')throw new Error('Audio is already recording.');if(state==='recording'&&!status().whisper)throw new Error('Local Whisper runtime/model unavailable.');if(state==='recording')whisperArguments(whisperSettings().whisperModel,'language-validation.wav','language-validation',experience.languages);audio.set(state,source,consent===true);const generation=++audioGeneration;changed();if(state!=='recording'){nativeAudio.stop();transcriptionProcess?.kill();}else {try{await nativeAudio.start(audioChoice);}catch(error){if(generation===audioGeneration){audio.set('stopped',source,false);changed();}throw error;}}changed();});
+ handle('speech-models',()=>modelManager.list(whisperSettings().whisperModel));handle('download-model',(id:string)=>modelManager.download(id));handle('cancel-model-download',()=>modelManager.cancel());handle('select-speech-model',async(id:string)=>{if(audio.state==='recording')throw new Error('Pause audio before switching speech models.');const path=await modelManager.select(id);stopQwen();vault.data.settings.whisperModel=path;vault.save();changed();});
+ handle('audio',async(state:'recording'|'paused'|'stopped',source:'microphone'|'system',consent:boolean)=>{if(!['recording','paused','stopped'].includes(state)||!['microphone','system'].includes(source))throw new Error('Invalid audio control.');if(state==='recording'&&audio.state==='recording')throw new Error('Audio is already recording.');if(state==='recording'&&!status().whisper)throw new Error('Local speech runtime/model unavailable.');if(state==='recording'&&!qwenSelected())whisperArguments(whisperSettings().whisperModel,'language-validation.wav','language-validation',experience.languages);audio.set(state,source,consent===true);const generation=++audioGeneration;changed();if(state!=='recording'){nativeAudio.stop();stopQwen();transcriptionProcess?.kill();}else {try{if(qwenSelected())void localQwen().prewarm().catch(error=>{if(generation===audioGeneration&&audio.state==='recording'){stopAudio('stopped');action('notice:'+error.message);}});await nativeAudio.start(audioChoice);}catch(error){if(generation===audioGeneration){audio.set('stopped',source,false);stopQwen();changed();}throw error;}}changed();});
 
  handle('transcribe',transcribe);handle('settings',whisperSettings);
 
@@ -300,7 +307,7 @@ app.whenReady().then(async()=>{
 
   if(extname(exe.filePaths[0]).toLowerCase()!=='.exe'||extname(model.filePaths[0]).toLowerCase()!=='.bin')throw new Error('Choose whisper-cli.exe and a .bin GGML model.');
 
-  vault.data.settings={whisperExe:exe.filePaths[0],whisperModel:model.filePaths[0]};vault.save();changed();return vault.data.settings;
+  stopQwen();vault.data.settings={whisperExe:exe.filePaths[0],whisperModel:model.filePaths[0]};vault.save();changed();return vault.data.settings;
 
  });
 
@@ -333,7 +340,7 @@ app.whenReady().then(async()=>{
 
 app.on('second-instance',()=>{if(window){recover();}});
 
-app.on('before-quit',()=>{quitting=true;});
+app.on('before-quit',()=>{quitting=true;stopQwen();});
 app.on('window-all-closed',()=>{if(quitting||!tray||tray.isDestroyed())app.quit();});
 
-app.on('will-quit',()=>{clearTimeout(recoveryTimer);clearTimeout(geometryTimer);modelManager?.cancel();nativeAudio?.stop();tray?.destroy();globalShortcut.unregisterAll();transcriptionProcess?.kill();});
+app.on('will-quit',()=>{clearTimeout(recoveryTimer);clearTimeout(geometryTimer);modelManager?.cancel();nativeAudio?.stop();stopQwen();tray?.destroy();globalShortcut.unregisterAll();transcriptionProcess?.kill();});

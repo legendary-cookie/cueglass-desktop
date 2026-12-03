@@ -1,15 +1,19 @@
-# Offline Whisper presets
+# Offline speech presets
 
-All presets run locally through the included official **whisper.cpp 1.9.2 CPU runtime**. These are OpenAI Whisper weights converted/quantized by whisper.cpp's upstream model repository, not different commercial transcription services. **Q5_1** is the quantization format; it reduces disk/memory compared with full-precision weights and may affect recognition quality.
+**Best accuracy (default): Qwen3-ASR 1.7B.** Bundled since 2026-12-04. It runs locally through the included **CrispASR 0.8.55 CPU runtime** (MIT) as a background process that listens only on 127.0.0.1, needs a random per-run key, starts when you start listening and closes when you pause, stop or quit. Weights: `qwen3-asr-1.7b-q4_k.gguf` (Apache-2.0, 1,490,915,200 bytes, SHA-256 `ec197cef7ccc589fdcae1becc3f4a3de119d0a41e790b898b519b1a048dad8d4`, from `cstr/qwen3-asr-1.7b-GGUF` revision `674df5d4`). It made the fewest mistakes in our tests (see [Expanded benchmark](#expanded-benchmark-1162-clips-71-accent-groups-13-models-plus-jais-asr-on-arabic-2026-12-04)); requirements are in [REQUIREMENTS.md](REQUIREMENTS.md).
+
+**Set the speech language when you can.** With an explicit language Qwen3-ASR scored 10.1% / 3.0% / 7.2% / 2.2% / 7.1% / 14.4% / 57.6% (en / Mandarin / Cantonese / es / fr / ru / ar, 70-clip subset); with Auto it detects the language itself and scored 10.7% / 15.8% / 9.1% / 2.2% / 7.1% / 18.3% / 61.8%. In Auto mode it occasionally writes an English translation instead of the original words (2 of 40 non-Latin-script clips in that run).
+
+The Whisper presets below run through the included official **whisper.cpp 1.9.2 CPU runtime**. These are OpenAI Whisper weights converted/quantized by whisper.cpp's upstream model repository, not different commercial transcription services. **Q5_1** is the quantization format; it reduces disk/memory compared with full-precision weights and may affect recognition quality.
 
 | Preset | Exact compatible weights | Parameters (upstream family) | Exact file bytes | Practical expectation |
 | --- | --- | --- | ---: | --- |
 | Fast | `tiny-q5_1` / `ggml-tiny-q5_1.bin` | 39 million | 32,152,673 | Lowest compute/memory of these presets. Good starting point for weak CPUs; more recognition mistakes can occur on difficult speech. |
-| Balanced (default) | `base-q5_1` / `ggml-base-q5_1.bin` | 74 million | 59,707,625 | Middle resource cost. Start here, then judge your own language/microphone. |
+| Balanced | `base-q5_1` / `ggml-base-q5_1.bin` | 74 million | 59,707,625 | Middle resource cost. Start here, then judge your own language/microphone. |
 | Accent mode | `small-q5_1` / `ggml-small-q5_1.bin` | 244 million | 190,085,487 | Use for strong accents, dialects and technical words. About 3x slower than Balanced; no guarantee on every utterance. |
-| Best accuracy (optional download) | `large-v3-turbo-q5_0` / `ggml-large-v3-turbo-q5_0.bin` | 809 million | 574,041,195 | Not bundled. Downloaded from the pinned revision and hash-checked when you click it. Needs a fast CPU and about 1 GB RAM. |
+| Whisper large (optional download) | `large-v3-turbo-q5_0` / `ggml-large-v3-turbo-q5_0.bin` | 809 million | 574,041,195 | Not bundled. Downloaded from the pinned revision and hash-checked when you click it. Needs a fast CPU and about 1 GB RAM. |
 
-The three bundled presets are **multilingual**, not `.en` variants. Total weights: **281,945,785 bytes** (about 269 MiB). They are included in the installer, available immediately offline and hash-checked on selection. A clean profile starts on Balanced. Your explicit saved choices are retained during upgrades.
+The three bundled presets are **multilingual**, not `.en` variants. Total weights: **281,945,785 bytes** (about 269 MiB). They are included in the installer, available immediately offline and hash-checked on selection. A clean profile starts on Best accuracy (Qwen3-ASR); without the Qwen files it falls back to Balanced. Your explicit saved choices are retained during upgrades.
 
 ## What results to expect
 
@@ -75,7 +79,7 @@ What this means: Balanced is good enough for English with common accents, Chines
 | **All 28** | **25%** | **18%** | **11%** | **9%** | **9%** |
 | Time per clip (avg) | 1.6 s | 5.4 s | 23.1 s | 0.95 s | 0.13 s |
 
-Qwen3-ASR made the fewest mistakes overall at Balanced-like speed on CPU, writes Simplified Chinese and punctuation by itself, and is the best on accented English by a wide margin. Russian errors are mostly formatting ("Wi-Fi" vs "wifi", "седьмым" vs "7-м"). Not yet integrated into the app.
+Qwen3-ASR made the fewest mistakes overall at Balanced-like speed on CPU, writes Simplified Chinese and punctuation by itself, and is the best on accented English by a wide margin. Russian errors are mostly formatting ("Wi-Fi" vs "wifi", "седьмым" vs "7-м"). This first test used Qwen3-ASR-0.6B; the app now ships the 1.7B model (see the top of this page).
 
 ### Expanded benchmark: 1,162 clips, 71 accent groups, 13 models plus Jais-ASR on Arabic (2026-12-04)
 
@@ -103,7 +107,7 @@ Error rate by language (lower is better; – means the model does not support th
 | Whisper large-v3-turbo (Best accuracy preset) | 17.1% | 28.3% | 17.3% | 2.2% | 8.0% | 12.2% | 51.2% |
 | Voxtral Mini 4B Realtime | 21.2% | 42.4% | 174% | 3.5% | 12.0% | 22.0% | 51.4% |
 | Whisper small (Accent mode preset) | 19.7% | 35.2% | 100% | 6.5% | 17.0% | 23.5% | 67.4% |
-| Whisper base (Balanced preset, the default) | 23.2% | 44.3% | 260% | 13.8% | 28.5% | 39.4% | 82.0% |
+| Whisper base (Balanced preset) | 23.2% | 44.3% | 260% | 13.8% | 28.5% | 39.4% | 82.0% |
 | Whisper tiny (Fast preset) | 29.4% | 54.2% | 345% | 21.6% | 41.2% | 48.4% | 89.1% |
 | omniASR-LLM-300M | 37.3% | 139% | 117% | 45.6% | 32.3% | 70.5% | 141% |
 | FireRedASR2 (Chinese and English only) | 16.5% | **3.5%** | 10.3% | – | – | – | – |
@@ -131,7 +135,7 @@ Speed on CPU only (70 clips, 10 per language, 528 s of audio, 4 threads, nothing
 
 On the GPU (Vulkan), Qwen3-ASR-1.7B ran at 31x and Qwen3-ASR-0.6B at 66x real time, measured while other tests shared the CPU.
 
-**Conclusion.** Qwen3-ASR-1.7B is the best all-rounder: lowest or near-lowest error in English, Mandarin, Cantonese, Spanish, French and Russian, and on four CPU threads it is faster than today's Accent mode while making fewer mistakes in every language: about half as many in Spanish, French and Russian, a fifth as many in Mandarin. Qwen3-ASR-0.6B is the choice for slower computers: Balanced-like speed with far fewer errors than Balanced. Arabic is the exception: Qwen3-ASR-1.7B is mid-pack there (56%) and Jais-ASR is clearly better (40.5%). Specialists win single languages (Jais-ASR for Arabic, GigaAM-v4 for Russian, FireRedASR2 for Mandarin, Cohere Transcribe for Spanish and French) but none covers all six. Not yet integrated into the app.
+**Conclusion.** Qwen3-ASR-1.7B is the best all-rounder: lowest or near-lowest error in English, Mandarin, Cantonese, Spanish, French and Russian, and on four CPU threads it is faster than today's Accent mode while making fewer mistakes in every language: about half as many in Spanish, French and Russian, a fifth as many in Mandarin. Qwen3-ASR-0.6B would suit slower computers (Balanced-like speed with far fewer errors), but the app ships only the 1.7B model; slower PCs use the Whisper presets. Arabic is the exception: Qwen3-ASR-1.7B is mid-pack there (56%) and Jais-ASR is clearly better (40.5%). Specialists win single languages (Jais-ASR for Arabic, GigaAM-v4 for Russian, FireRedASR2 for Mandarin, Cohere Transcribe for Spanish and French) but none covers all six. Integrated on 2026-12-04 as the bundled default (see the top of this page). The shipped portable CPU runtime gave the same results on all 1,162 clips within about a point (en 13.4%, Mandarin 6.4%, Cantonese 6.9%, es 3.8%, fr 9.2%, ru 13.1%, ar 57.0%).
 
 Not tested to the end: Phonon-2.5 (English, Spanish, French and Russian only), Hojo-ASR-Multi-V1 (Spanish and French only, about 19 s per clip on CPU), GigaAM-Multilingual-v2 and omniASR-CTC-1B. They were downloaded and transcribe correctly in spot checks, but cannot be the default for a six-language app, so the full runs were stopped. Gaps in the test set: no Taiwan Mandarin, Saudi Arabic or Spain-only Spanish data was available without sign-in; some EdAcc groups have only 6–10 clips; each L2-ARCTIC group is one speaker.
 

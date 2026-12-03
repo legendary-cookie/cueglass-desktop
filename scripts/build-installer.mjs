@@ -8,15 +8,15 @@ const payload=resolve(`release/${version}/win-unpacked`);const root=resolve(oldF
 mkdirSync(root,{recursive:true});
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const catalog=JSON.parse(readFileSync('src/speech-catalog.json'));
-for(const model of catalog.filter(m=>(oldFixture?['base-q5_1']:['tiny-q5_1','base-q5_1','small-q5_1']).includes(m.id))){const bytes=readFileSync(join(payload,'resources/bundled/whisper',model.file));if(bytes.length!==model.bytes||sha(bytes)!==model.sha256)throw new Error('Bundled model verification failed: '+model.id);}
+for(const model of catalog.filter(m=>(oldFixture?['base-q5_1']:['qwen3-asr-1.7b-q4_k','tiny-q5_1','base-q5_1','small-q5_1']).includes(m.id))){const bytes=readFileSync(join(payload,'resources/bundled',model.engine==='qwen3'?'qwen':'whisper',model.file));if(bytes.length!==model.bytes||sha(bytes)!==model.sha256)throw new Error('Bundled model verification failed: '+model.id);}
 const cache=join(process.env.LOCALAPPDATA,'electron-builder','Cache','nsis-3.0.4.1');
 const nsis=readdirSync(cache).map(name=>join(cache,name,'Bin','makensis.exe')).find(p=>existsSync(p));if(!nsis)throw new Error('Verified electron-builder NSIS 3.0.4.1 compiler is unavailable.');
 if(!oldFixture){
  const docs=join(payload,'documentation');mkdirSync(join(docs,'licenses'),{recursive:true});
  for(const name of readdirSync('installer/documentation'))copyFileSync(join('installer/documentation',name),join(docs,name));
  copyFileSync('LICENSE',join(docs,'LICENSE-Cueglass.txt'));
- const notices={'LICENSE-Electron.txt':'node_modules/electron/dist/LICENSE','LICENSES.chromium.html':'node_modules/electron/dist/LICENSES.chromium.html','LICENSE-jose.txt':'node_modules/jose/LICENSE.md','LICENSE-Whisper.txt':'bundled/whisper/LICENSE-Whisper.txt','LICENSE-whisper.cpp.txt':'bundled/whisper/LICENSE-whisper.cpp.txt','LICENSE-SDL2.txt':'bundled/whisper/LICENSE-SDL2.txt','LICENSE-NSIS.txt':join(nsis,'..','..','COPYING')};
- for(const [name,path] of Object.entries(notices))copyFileSync(path,join(docs,'licenses',name));copyFileSync('bundled/whisper/manifest.json',join(docs,'models-manifest.json'));
+ const notices={'LICENSE-Electron.txt':'node_modules/electron/dist/LICENSE','LICENSES.chromium.html':'node_modules/electron/dist/LICENSES.chromium.html','LICENSE-jose.txt':'node_modules/jose/LICENSE.md','LICENSE-Whisper.txt':'bundled/whisper/LICENSE-Whisper.txt','LICENSE-whisper.cpp.txt':'bundled/whisper/LICENSE-whisper.cpp.txt','LICENSE-SDL2.txt':'bundled/whisper/LICENSE-SDL2.txt','LICENSE-CrispASR.txt':'bundled/qwen/LICENSE-CrispASR.txt','THIRD_PARTY_NOTICES-CrispASR.txt':'bundled/qwen/THIRD_PARTY_NOTICES-CrispASR.txt','LICENSE-Qwen3-ASR.txt':'bundled/qwen/LICENSE-Qwen3-ASR.txt','LICENSE-NSIS.txt':join(nsis,'..','..','COPYING')};
+ for(const [name,path] of Object.entries(notices))copyFileSync(path,join(docs,'licenses',name));copyFileSync('bundled/whisper/manifest.json',join(docs,'models-manifest.json'));copyFileSync('bundled/qwen/manifest.json',join(docs,'qwen-manifest.json'));
 }
 const guard=join(root,'InstallGuard.exe');
 const compiler=join(process.env.WINDIR,'Microsoft.NET','Framework64','v4.0.30319','csc.exe');

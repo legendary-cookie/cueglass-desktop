@@ -12,7 +12,8 @@ These are **practical recommendations, not measured minimum specifications**:
 | --- | --- |
 | Fast / light practice | Modern x64 CPU with at least four logical cores, 8 GB system RAM, SSD storage |
 | Meeting app + Balanced/Small | 16 GB RAM or more and spare CPU capacity while the meeting runs; SSD recommended |
-| GPU | Not required. The supplied transcription path is CPU-only, two threads; GPU capability is not used automatically. |
+| Best accuracy (Qwen3-ASR 1.7B, the default) | 6-core or better x64 CPU and 16 GB RAM recommended. While listening it uses about 1.9 GB of RAM and reserves 4.7 GB (Windows commit charge), so 8 GB PCs work only with little else open. Choose Balanced or Fast on older or slower PCs. |
+| GPU | Not required. All bundled speech runs on the CPU (Whisper: up to 4 threads; Qwen3-ASR: up to 4 threads); GPU capability is not used. |
 | Disk | Allow roughly 3 GB free during install/upgrade for setup, installed files and temporary copies; this is a headroom estimate. Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
 | Network | Not needed for the three included Whisper presets or offline practice; needed for sign-in/catalog refresh/online answers/optional downloads. |
 
@@ -31,6 +32,17 @@ Host: AMD Ryzen 7 9700X (8 cores / 16 logical processors), approximately 32 GB R
 | Higher accuracy / Small Q5_1 | 3.848 s | Intended words recovered; original punctuation retained |
 
 This easy English fixture does not establish a WER, accent/noise quality ranking, multilingual accuracy, code-switch performance or meeting end-to-end latency. GPU/PyTorch speed charts elsewhere are not equivalent. Local capture/chunking, speech-pause gating and online provider streaming add additional delay.
+
+## Qwen3-ASR 1.7B measurement (2026-12-04)
+
+Same host, CrispASR 0.8.55 portable CPU build, Qwen3-ASR 1.7B Q4_K, model already loaded, 21 real clips (3 per language, 159 s of audio). Peak memory of the speech process: 1.9 GB in use, 4.7 GB reserved.
+
+| Threads | Qwen3-ASR 1.7B | Whisper small (Accent mode) |
+| --- | ---: | ---: |
+| 4 | 4.7x real time (median 1.2 s per clip, slowest 3.9 s) | 3.5x |
+| 2 | 3.3x real time (median 1.8 s, slowest 5.2 s) | 2.1x |
+
+A 70-clip run on the same machine measured 2.7x on 4 threads, so plan for 3–5x on a fast desktop and less on laptops. Not measured on other hardware. Disk: the Qwen files add about 1.5 GB to the installation.
 
 ## Release checks and known gaps
 
