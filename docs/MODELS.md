@@ -23,8 +23,8 @@ If replies are delayed, first distinguish transcription time from provider/netwo
 
 The language menus list the six UN languages first: English, Chinese, Spanish, French, Russian and Arabic. The other Whisper languages follow under "More languages". All presets are the same multilingual models; the grouping only puts the common choices on top.
 
-- **Chinese script.** Whisper tends to write Mandarin in Traditional characters. Cueglass primes the decoder with a short sentence in the script you pick (Controls → Chinese characters, Simplified by default) whenever the speech language is Chinese or Auto. Language detection runs before that hint is read, so English and Russian audio stay in their own language (checked on the test clips below).
-- **Accents and dialects.** Balanced handled the test accents (US English, Mandarin, Russian TTS voices). For strong regional accents, Cantonese, or Gulf and Maghrebi Arabic, switch to Accent mode, and set the speech language explicitly instead of Auto. Best accuracy is the strongest option when the CPU allows it.
+- **Chinese script.** Whisper often writes Mandarin in Traditional characters. Cueglass primes the decoder with a short sentence in the script you pick (Controls → Chinese characters, Simplified by default) and then converts the transcript to that script with [OpenCC](https://github.com/nk2028/opencc-js) (MIT). The hint alone still left 5 of 12 test transcripts in Traditional; the conversion fixes the rest. Text with Japanese kana is left alone. Language detection runs before the hint is read, so other languages are not pushed towards Chinese.
+- **Accents and dialects.** Balanced is fine for English (including the accents tested below), Chinese and Russian. For Arabic, French and Spanish, strong accents or dialects, use Accent mode, and set the speech language explicitly instead of Auto. Best accuracy is the most accurate everywhere but too slow for live answers on this CPU.
 - **Threads.** Whisper now uses up to 4 CPU threads (half the cores, at most 4), up from 2.
 
 ### Measured on this machine (16 cores, CPU only, 4 threads)
@@ -38,6 +38,26 @@ Five interview clips of 5 to 9 seconds from Windows text-to-speech voices (two E
 | Accent mode | ~4 s | All correct, including "our P99" |
 
 Four threads were about 1.7x faster than two on the same clips.
+
+### Real speech: native speakers and accented English (2026-12-04)
+
+28 real recordings, each cut to at most 20 s: 15 native-speaker clips from [Google FLEURS](https://huggingface.co/datasets/google/fleurs) (French, Arabic (Egypt), Mandarin, Russian, US English; 3 each, CC-BY 4.0), 1 Spanish clip from [Multilingual LibriSpeech](https://huggingface.co/datasets/facebook/multilingual_librispeech) (CC-BY 4.0), 6 conversational clips from the [Edinburgh International Accents of English Corpus](https://huggingface.co/datasets/edinburghcstr/edacc) (Scottish, Eastern European, Chinese, Catalan, US and one unlabelled speaker; CC-BY-SA 4.0) and 6 UK/Irish dialect clips from [english_dialects](https://huggingface.co/datasets/ylacombe/english_dialects) (Irish, Scottish, Welsh, Northern, Southern, Midlands; CC-BY-SA 4.0). Speech language Auto, 4 threads, 16-core CPU, no GPU.
+
+Error rate = word error rate (character error rate for Chinese) against the reference transcript after removing case and punctuation. Lower is better. Numbers written as digits ("C14") count as errors against spelled-out references ("C FOURTEEN"), which inflates the accented-English row for every preset equally. Small samples: treat as direction, not a benchmark.
+
+| Group (clips) | Fast | Balanced | Accent mode | Best accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Accented and dialect English (12) | 25% | 22% | 19% | 19% |
+| English, native (3) | 13% | 8% | 9% | 7% |
+| Chinese (3) | 44% | 23% | 27% | 1% |
+| Russian (3) | 27% | 20% | 18% | 11% |
+| French (3) | 44% | 35% | 16% | 2% |
+| Arabic, Egyptian (3) | 61% | 51% | 17% | 7% |
+| Spanish (1) | 32% | 13% | 3% | 0% |
+| **All 28** | **32%** | **25%** | **18%** | **11%** |
+| Time per clip (avg) | 0.9 s | 1.6 s | 5.4 s | 23.1 s |
+
+What this means: Balanced is good enough for English with common accents, Chinese and Russian. For Arabic and French it misses a third to a half of the words, and Accent mode cuts that by more than half. Best accuracy is far better again but took longer than the clip itself, so it can't keep up with a live call on this CPU.
 
 ## Provenance, hashes and licenses
 

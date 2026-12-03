@@ -33,7 +33,8 @@
     "vitest": "^4.0.0"
   },
   "dependencies": {
-    "jose": "^6.1.0"
+    "jose": "^6.1.0",
+    "opencc-js": "1.4.2"
   },
   "build": {
     "appId": "local.cueglass.desktop",

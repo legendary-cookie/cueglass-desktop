@@ -1,4 +1,5 @@
 import {languagePreferences,languageDefaults,whisperArguments,whisperThreads} from './languages';
+import {chineseScriptText} from './chinese-script';
 import {realtimeSettings,realtimeDefaults} from './realtime';
 import {savedSelections,providerPreference} from './experience';
 import type {ExperiencePreferences,ExperiencePatch,Selection} from './shared';
@@ -189,7 +190,7 @@ async function transcribeChunk(wav:ArrayBuffer,minGapMs:number):Promise<string> 
 
   });
 
-  if(audio.state!=='recording')return '';return (await readFile(output+'.txt','utf8')).trim().slice(0,12000);
+  if(audio.state!=='recording')return '';return chineseScriptText((await readFile(output+'.txt','utf8')).trim().slice(0,12000),experience.languages.chineseScript);
 
  }finally{transcribing=false;await rm(dir,{recursive:true,force:true});}
 
