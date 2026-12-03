@@ -144,11 +144,26 @@ function handle(name:string,fn:(...args:any[])=>any):void {
 
 }
 
-async function transcribe(wav:ArrayBuffer):Promise<string> {
+// Renderer chunks are throttled (3 s) so a compromised renderer cannot flood Whisper. Native helper
+// chunks follow speech pauses and are already serialized by drainNative, so they skip the throttle.
+function transcribe(wav:ArrayBuffer):Promise<string>{return transcribeChunk(wav,3000);}
+const nativePending:{wav:ArrayBuffer;turn:number;generation:number}[]=[];let nativeFailures=0;
+async function drainNative():Promise<void> {
+ if(nativeQueued)return;nativeQueued=true;
+ try{while(nativePending.length){const job=nativePending.shift()!;if(audio.state!=='recording'||job.generation!==audioGeneration)continue;
+  try{const text=await transcribeChunk(job.wav,0);nativeFailures=0;if(text&&audio.state==='recording'&&job.generation===audioGeneration)send('speech-text',{text,speaker:audio.source==='system'?'Interviewer':'You',turn:job.generation+':'+job.turn});}
+  catch{nativeFailures++;if(nativeFailures>=3){nativePending.length=0;nativeFailures=0;stopAudio('stopped');action('notice:Local transcription failed 3 times in a row. Pause and check the selected model.');break;}action('notice:One audio chunk could not be transcribed; still listening.');}}}
+ finally{nativeQueued=false;}
+}
+function queueNative(wav:ArrayBuffer,turn?:number):void {
+ if(audio.state!=='recording')return;if(nativePending.length>=4){nativePending.shift();action('notice:Local transcription is behind; the oldest audio chunk was dropped. Use a faster model or pause and correct the transcript.');}
+ nativePending.push({wav,turn:turn??0,generation:audioGeneration});void drainNative();
+}
+async function transcribeChunk(wav:ArrayBuffer,minGapMs:number):Promise<string> {
 
  if(audio.state!=='recording')throw new Error('Audio capture is paused or stopped.');
 
- if(transcribing)return '';if(Date.now()-lastWavAt<3000)throw new Error('Audio chunks arrived too quickly.');
+ if(transcribing)return '';if(Date.now()-lastWavAt<minGapMs)throw new Error('Audio chunks arrived too quickly.');
 
  if(!(wav instanceof ArrayBuffer)||wav.byteLength<44||wav.byteLength>16*16000*2+44)throw new Error('Invalid audio chunk.');
 
@@ -195,7 +210,7 @@ app.whenReady().then(async()=>{
  for(const [id,models] of Object.entries(vault.data.models))catalogs.set(id as ProviderId,[...suggestedModels(id as ProviderId).filter(m=>!models?.includes(m.id)),...(models??[]).map(model=>({id:model,name:model+' · configured',capabilities:capabilities(id as ProviderId,model)}))]);
 
  modelManager=new ModelManager(join(app.getPath('userData'),'models'),speechCatalog as SpeechModel[],Object.fromEntries((speechCatalog as SpeechModel[]).filter(model=>['tiny-q5_1','base-q5_1','small-q5_1'].includes(model.id)).map(model=>[model.id,resource('whisper',model.file)])),progress=>send('model-download',progress));
- nativeAudio=new NativeAudio(resource('native','CueAudio.exe'),async (wav,turn)=>{if(audio.state!=='recording'||nativeQueued)return;nativeQueued=true;const generation=audioGeneration;try{const text=await transcribe(wav);if(text&&audio.state==='recording'&&generation===audioGeneration)send('speech-text',{text,speaker:audio.source==='system'?'Interviewer':'You',turn:generation+':'+(turn??0)});}finally{nativeQueued=false;}},peak=>send('audio-meter',peak),message=>{stopAudio('stopped');if(message)action('notice:'+message);},undefined,(active,turn)=>send('audio-voice',{active,turn:audioGeneration+':'+turn}),()=>action('notice:Local transcription is busy; an audio chunk was dropped. Use a faster model or pause and correct the transcript.'));
+ nativeAudio=new NativeAudio(resource('native','CueAudio.exe'),async (wav,turn)=>queueNative(wav,turn),peak=>send('audio-meter',peak),message=>{stopAudio('stopped');if(message)action('notice:'+message);},undefined,(active,turn)=>send('audio-voice',{active,turn:audioGeneration+':'+turn}),()=>action('notice:Local transcription is busy; an audio chunk was dropped. Use a faster model or pause and correct the transcript.'));
  experienceFile=join(app.getPath('userData'),'experience-preferences.json');try{const stored=JSON.parse(readFileSync(experienceFile,'utf8'));experience={languages:languagePreferences(stored.languages),realtime:realtimeSettings(stored.realtime),preferredProvider:providerPreference(stored.preferredProvider),preferredModels:savedSelections(stored.preferredModels)};}catch{ /* safe independent defaults */ }
  uiFile=join(app.getPath('userData'),'ui-preferences.json');try{ui=overlayPreferences(JSON.parse(readFileSync(uiFile,'utf8')));}catch{ui={...overlayDefaults};}
 

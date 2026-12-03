@@ -1,3 +1,4 @@
+/* global document, performance */
 // Live dummy interview: DS_KEY=<deepseek key> node scripts/dummy-interview-smoke.mjs  (after npm run build). Writes evidence/interview/ (report, screenshots, screencast frames).
 // Dummy interview driven through the real UI, recorded to video. Key comes from DS_KEY only.
 import {_electron as electron} from 'playwright';
@@ -10,7 +11,7 @@ await rm(profile,{recursive:true,force:true});await mkdir(profile,{recursive:tru
 await writeFile(join(profile,'ui-preferences.json'),JSON.stringify({compact:false,topmost:false,opacity:1,transparent:false,textSize:15,bounds:{x:40,y:30,width:1000,height:800}}));
 const app=await electron.launch({executablePath:resolve('node_modules/electron/dist/electron.exe'),args:['.','--smoke',`--smoke-profile=${profileName}`],cwd:process.cwd(),timeout:30000});
 const report={steps:[],answers:[],errors:[]};const t0=Date.now();
-const page=await app.firstWindow();await page.waitForTimeout(800);const title=await page.title();
+const page=await app.firstWindow();
 const frames=[];const cdp=await page.context().newCDPSession(page);cdp.on('Page.screencastFrame',async f=>{frames.push({data:f.data,t:f.metadata.timestamp});await cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});});await cdp.send('Page.startScreencast',{format:'jpeg',quality:85,everyNthFrame:1});
 const caption=async(text)=>{await page.evaluate(t=>{let c=document.getElementById('demo-caption');if(!c){c=document.createElement('div');c.id='demo-caption';c.style.cssText='position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:99999;background:rgba(20,28,45,.92);color:#fff;font:600 17px Segoe UI;padding:10px 18px;border-radius:10px;max-width:90%;text-align:center;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.append(c);}c.textContent=t;},text);await page.waitForTimeout(1400);};
 const step=(name,data={})=>{report.steps.push({name,at:Math.round((Date.now()-t0)/1000),...data});console.log('STEP',name,JSON.stringify(data));};
@@ -22,10 +23,10 @@ async function ask(label,question,{lang}={}){
  const drawer=page.locator('#conversation-details');if(!(await drawer.evaluate(d=>d.open)))await drawer.locator('summary').click();
  await page.locator('#speaker').selectOption('Interviewer');await page.locator('#utterance').fill('');await page.locator('#utterance').pressSequentially(question,{delay:8});
  await page.getByRole('button',{name:'Add to conversation'}).click();
- const before=await page.locator('.answer-card').count();const start=Date.now();
+ const start=Date.now();
  await page.locator('#assist').click();
  const allow=page.locator('.consent-allow');if(await allow.isVisible({timeout:1500}).catch(()=>false)){await caption('First answer · one click allows this session’s text and billed requests');await allow.click();}
- await page.waitForFunction(q=>{const c=[...document.querySelectorAll('.answer-card')].pop();return c&&c.innerText.includes(q)&&['complete','failed','canceled'].includes(c.dataset.state);},question,{timeout:120000}).catch(e=>report.errors.push('timeout: '+label));
+ await page.waitForFunction(q=>{const c=[...document.querySelectorAll('.answer-card')].pop();return c&&c.innerText.includes(q)&&['complete','failed','canceled'].includes(c.dataset.state);},question,{timeout:120000}).catch(()=>report.errors.push('timeout: '+label));
  const card=page.locator('.answer-card').last();await card.scrollIntoViewIfNeeded();
  const data=await card.evaluate(c=>({state:c.dataset.state,text:c.innerText}));
  const answer={label,question,lang:lang??'auto',state:data.state,seconds:+((Date.now()-start)/1000).toFixed(1),text:data.text};report.answers.push(answer);const heap=await page.evaluate(()=>Math.round(performance.memory.usedJSHeapSize/1e6));const nodes=await page.evaluate(()=>document.getElementsByTagName('*').length);step('answer '+label,{state:data.state,seconds:answer.seconds,heap,nodes});
@@ -65,7 +66,7 @@ await shot('03-ready');
 }catch(e){report.errors.push(String(e));console.log('ERROR',String(e));await shot('error').catch(()=>{});}
 finally{await cdp.send('Page.stopScreencast').catch(()=>{});await app.close();
  const dir=join(out,'video','frames');await mkdir(dir,{recursive:true});let list='';
- for(let i=0;i<frames.length;i++){const name=`f${String(i).padStart(5,'0')}.jpg`;await writeFile(join(dir,name),Buffer.from(frames[i].data,'base64'));const dur=i+1<frames.length?Math.min(5,Math.max(.03,frames[i+1].t-frames[i].t)):2;list+=`file '${name}'
+ for(let i=0;i<frames.length;i++){const name=`f${String(i).padStart(5,'0')}.jpg`;await writeFile(join(dir,name),Buffer.from(frames[i].data,'base64'));const dur=i+1<frames.length?Math.min(120,Math.max(.03,frames[i+1].t-frames[i].t)):2;list+=`file '${name}'
 duration ${dur.toFixed(3)}
 `;}
  if(frames.length)list+=`file 'f${String(frames.length-1).padStart(5,'0')}.jpg'
