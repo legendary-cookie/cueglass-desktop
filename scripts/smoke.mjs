@@ -12,8 +12,8 @@ try{
  const page=await app.firstWindow();page.on('pageerror',error=>findings.uiErrors.push(error.message));await page.waitForSelector('h1');
  const initial=await page.evaluate(()=>window.cue.status());if(initial.audio!=='stopped'||initial.requestCount!==0)throw new Error('App did not launch offline with recording stopped.');
  findings.secureStorage=await app.evaluate(({safeStorage})=>safeStorage.isEncryptionAvailable()&&safeStorage.decryptString(safeStorage.encryptString('synthetic-fixture'))==='synthetic-fixture');
- await page.getByRole('button',{name:'Try a practice question'}).click();await page.getByRole('button',{name:/Question ready/}).waitFor({timeout:5000});findings.questionSuggestion=true;
- await page.getByRole('button',{name:/^Assist/}).click();await page.locator('.answer-status').filter({hasText:'complete'}).waitFor({timeout:10000});
+ const drawer=page.locator('#conversation-details');if(!(await drawer.evaluate(d=>d.open)))await drawer.locator('summary').click();await page.getByRole('button',{name:'Add a sample interview question'}).click();await page.waitForFunction(()=>window.document.querySelector('#question')?.value.trim().length>0,null,{timeout:5000});findings.questionSuggestion=true;
+ await page.getByRole('button',{name:/^Answer now/}).click();await page.locator('.answer-status').filter({hasText:'complete'}).waitFor({timeout:10000});
  findings.offlineAnswer=(await page.locator('.answer-body').textContent()).includes('local template');
  findings.audioIndicatorVisible=await page.evaluate(()=>{const box=window.document.querySelector('header').getBoundingClientRect();return box.top>=0&&box.bottom<=window.innerHeight;});
  await page.screenshot({path:resolve(evidence,'session.png')});

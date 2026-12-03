@@ -11,10 +11,11 @@ These are **practical recommendations, not measured minimum specifications**:
 | Use | Starting recommendation |
 | --- | --- |
 | Fast / light practice | Modern x64 CPU with at least four logical cores, 8 GB system RAM, SSD storage |
-| Meeting app + Balanced/Small | 16 GB RAM or more and spare CPU capacity while the meeting runs; SSD recommended |
-| GPU | Not required. The supplied transcription path is CPU-only, two threads; GPU capability is not used automatically. |
-| Disk | Allow roughly 3 GB free during install/upgrade for setup, installed files and temporary copies; this is a headroom estimate. Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
-| Network | Not needed for the three included Whisper presets or offline practice; needed for sign-in/catalog refresh/online answers/optional downloads. |
+| Meeting app + Balanced/Accent mode | 16 GB RAM or more and spare CPU capacity while the meeting runs; SSD recommended |
+| Best accuracy (Qwen3-ASR 1.7B, default) | 6-core x64 CPU and 16 GB RAM; it uses about 2 GB in use and reserves 4.7 GB. Measured 4.7x faster than real time on 4 threads of a Ryzen 7 9700X |
+| GPU | Not required. Transcription is CPU-only (Whisper up to 4 threads; Qwen3-ASR uses the same thread cap); GPU capability is not used automatically. |
+| Disk | Allow about 5 GB free to download and install. Measured for 0.6.0: installer 1.89 GB, installed app 2.23 GB (most of it the Qwen3-ASR model). Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
+| Network | Not needed for the four included speech presets or offline practice; needed for sign-in/catalog refresh/online answers/optional downloads. |
 
 No low-end hardware certification or universal real-time guarantee is claimed. If transcription lags, use Fast, reduce competing workload, and pause/correct if chunks are dropped. Installation includes the CPU runtime and weights; Python, FFmpeg CLI, Ollama and another local model service are not required for these presets.
 
@@ -28,7 +29,7 @@ Host: AMD Ryzen 7 9700X (8 cores / 16 logical processors), approximately 32 GB R
 | --- | ---: | --- |
 | Fast / Tiny Q5_1 | 0.759 s | Intended words recovered; original punctuation retained |
 | Balanced / Base Q5_1 | 1.118 s | Intended words recovered; split into sentences with different punctuation |
-| Higher accuracy / Small Q5_1 | 3.848 s | Intended words recovered; original punctuation retained |
+| Accent mode / Small Q5_1 | 3.848 s | Intended words recovered; original punctuation retained |
 
 This easy English fixture does not establish a WER, accent/noise quality ranking, multilingual accuracy, code-switch performance or meeting end-to-end latency. GPU/PyTorch speed charts elsewhere are not equivalent. Local capture/chunking, speech-pause gating and online provider streaming add additional delay.
 
