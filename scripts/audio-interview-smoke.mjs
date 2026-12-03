@@ -1,4 +1,4 @@
-/* global document, performance */
+/* global document */
 // Real-audio interview test. Plays a spoken "interviewer" video in ffplay; Cueglass captures ffplay's
 // audio (per-app WASAPI loopback), transcribes locally with Whisper and answers after speech pauses.
 // Usage (after `npm run build`, with bundled/whisper present):

@@ -1,4 +1,4 @@
-import {languagePreferences,languageDefaults,whisperArguments} from './languages';
+import {languagePreferences,languageDefaults,whisperArguments,whisperThreads} from './languages';
 import {realtimeSettings,realtimeDefaults} from './realtime';
 import {savedSelections,providerPreference} from './experience';
 import type {ExperiencePreferences,ExperiencePatch,Selection} from './shared';
@@ -20,7 +20,7 @@ import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 
 import { spawn } from 'node:child_process';
 
-import { tmpdir, release, setPriority, constants } from 'node:os';
+import { tmpdir, release, setPriority, constants, availableParallelism } from 'node:os';
 
 import { Vault } from './vault';
 
@@ -179,7 +179,7 @@ async function transcribeChunk(wav:ArrayBuffer,minGapMs:number):Promise<string> 
 
   await new Promise<void>((resolve,reject)=>{
 
-   const child=spawn(settings.whisperExe,whisperArguments(settings.whisperModel,input,output,experience.languages),{windowsHide:true,stdio:'ignore',shell:false});transcriptionProcess=child;if(child.pid)try{setPriority(child.pid,constants.priority.PRIORITY_BELOW_NORMAL);}catch{ /* CPU thread cap remains in effect */ }
+   const child=spawn(settings.whisperExe,whisperArguments(settings.whisperModel,input,output,experience.languages,whisperThreads(availableParallelism())),{windowsHide:true,stdio:'ignore',shell:false});transcriptionProcess=child;if(child.pid)try{setPriority(child.pid,constants.priority.PRIORITY_BELOW_NORMAL);}catch{ /* CPU thread cap remains in effect */ }
 
    const timeout=setTimeout(()=>child.kill(),60000);
 

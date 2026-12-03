@@ -30,3 +30,17 @@ Run: `npm run build`, then `DS_KEY=<key> node scripts/dummy-interview-smoke.mjs`
 | Renderer memory | flat (~10 MB heap) across the session; no page errors |
 
 Video: [docs/video/cueglass-dummy-interview.mp4](video/cueglass-dummy-interview.mp4) (65 s, recorded from the renderer because the window is excluded from screen capture).
+
+## Spoken-audio interview after the language update (2026-12-04)
+
+`scripts/audio-interview-smoke.mjs` with `evidence/audio/interviewer.mp4` (122 s, Windows TTS voices: two English, one Mandarin), Balanced preset, 4 Whisper threads, Simplified Chinese hint, DeepSeek `deepseek-flash` Fast, mixed-language speech on. Nothing typed.
+
+| Question (as transcribed) | Answer complete at | Time after question text |
+| --- | ---: | ---: |
+| Tell me about a time you disagreed with another team, and how you resolved it? | 26.6 s | 3.2 s |
+| How would you design a rate limiter for our public order API? | 46.9 s | 3.2 s |
+| (After a deploy, p99 latency jumped…) How would you debug that? | 72.5 s | 2.5 s |
+| 你为什么想加入我们公司? | 92.4 s | 2.8 s |
+| What is the time complexity of detecting a cycle in a linked list? | 114.0 s | 2.0 s |
+
+5 of 5 answered automatically, no renderer errors. The Chinese question is now in Simplified characters (the run before this change gave 你為什麼想加入我們公司?). Balanced still hears "our p99" as "RP99"; Accent mode gets it right on the same clip. Not tested yet: real human accents, and Spanish, French and Arabic audio (no Windows voices installed for them).

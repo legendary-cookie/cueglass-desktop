@@ -55,7 +55,7 @@ Start here to learn the controls.
 1. Open **Controls**.
 
 
-   ![The Controls tab showing the interface, speech and answer language menus and the Fast, Balanced and Higher accuracy speech presets.](images/02-controls.png)
+   ![The Controls tab showing the interface, speech and answer language menus and the Fast, Balanced and Accent mode speech presets.](images/02-controls.png)
 2. Leave the speech preset on **Balanced**. The required speech files are already included.
 3. Choose the language you will speak, such as **English**.
 4. Select **Offline practice**.

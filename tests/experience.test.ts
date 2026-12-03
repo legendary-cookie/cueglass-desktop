@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {themes,contrast,themeColors,savedSelections,speechPresets,initialSelection,providerPreference} from '../src/experience';
 import {overlayPreferences} from '../src/overlay';
-import {languagePreferences,languagePrompt,whisperArguments} from '../src/languages';
+import {languagePreferences,languagePrompt,whisperArguments,whisperThreads,speechLanguages,mainLanguages} from '../src/languages';
 import {message} from '../src/i18n';
 import type {ExperiencePreferences,ProviderInfo} from '../src/shared';
 import {TurnGate,realtimeSettings} from '../src/realtime';
@@ -13,7 +13,9 @@ describe('appearance safety and independent controls',()=>{
  it('preserves preset names with their saved colors and rejects prototype keys',()=>{const preset=overlayPreferences({theme:'contrast'});expect(overlayPreferences(JSON.parse(JSON.stringify(preset))).theme).toBe('contrast');expect(overlayPreferences({theme:'__proto__'}).theme).toBe('light');expect(languagePreferences({speechLanguage:'__proto__' as 'en'}).speechLanguage).toBe('auto');});
 });
 describe('language and model preferences',()=>{
- it('uses only multilingual models in Fast/Balanced/Higher accuracy presets',()=>{expect(speechPresets.map(p=>p.id)).toEqual(['tiny-q5_1','base-q5_1','small-q5_1']);});
+ it('uses only multilingual models in Fast/Balanced/Accent/Best presets',()=>{expect(speechPresets.map(p=>p.id)).toEqual(['tiny-q5_1','base-q5_1','small-q5_1','large-v3-turbo-q5_0']);expect(speechPresets.map(p=>p.name)).toContain('Accent mode');});
+ it('lists the six UN languages first',()=>{expect(Object.keys(speechLanguages).slice(0,6)).toEqual([...mainLanguages]);expect(mainLanguages).toEqual(['en','zh','es','fr','ru','ar']);});
+ it('primes Chinese script for zh and auto only, and caps threads',()=>{const zh=whisperArguments('ggml-base-q5_1.bin','i.wav','o',languagePreferences({speechLanguage:'zh'}),4);expect(zh.slice(-2)).toEqual(['--prompt','以下是普通话的句子。']);expect(zh[zh.indexOf('-t')+1]).toBe('4');const tw=whisperArguments('ggml-base-q5_1.bin','i.wav','o',languagePreferences({speechLanguage:'auto',chineseScript:'traditional'}));expect(tw.at(-1)).toBe('以下是普通話的句子。');expect(whisperArguments('ggml-base-q5_1.bin','i.wav','o',languagePreferences({speechLanguage:'ru'}))).not.toContain('--prompt');expect(languagePreferences({chineseScript:'klingon' as 'simplified'}).chineseScript).toBe('simplified');expect([whisperThreads(16),whisperThreads(4),whisperThreads(1)]).toEqual([4,2,1]);});
  it('keeps speech and answer language separate and ignores unknown/unsafe codes',()=>{expect(languagePreferences({speechLanguage:'zh',answerLanguage:'es',uiLocale:'zh' as 'en'})).toMatchObject({speechLanguage:'zh',answerLanguage:'es',uiLocale:'en'});expect(languagePreferences({speechLanguage:'../../x' as 'en'}).speechLanguage).toBe('auto');expect(message('pin','missing')).toBe('Pin');});
  it('requests original-language transcription without translation and rejects English-only mismatch',()=>{const settings=languagePreferences({speechLanguage:'zh',answerLanguage:'es'});expect(whisperArguments('ggml-base-q5_1.bin','input.wav','output',settings)).toContain('zh');expect(whisperArguments('ggml-base-q5_1.bin','input.wav','output',settings)).not.toContain('-tr');expect(()=>whisperArguments('ggml-base.en-q5_1.bin','input.wav','output',settings)).toThrow('English-only');const mixed=languagePreferences({speechLanguage:'zh',mixedSpeech:true});expect(whisperArguments('ggml-base-q5_1.bin','input.wav','output',mixed)[9]).toBe('auto');});
  it('preserves safe exact IDs and model preferences without secrets',()=>{expect(savedSelections({claude:{model:'claude-example',mode:'fast'},kimi:{model:'<script>'},unknown:{model:'x'}})).toEqual({claude:{provider:'claude',model:'claude-example',mode:'fast'}});expect(languagePrompt('es')).toContain('Spanish');expect(languagePrompt('auto')).toContain('language of the question');});

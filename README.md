@@ -4,7 +4,7 @@ A configurable desktop overlay for interview practice and permitted meeting assi
 
 **[Download the Windows installer](https://github.com/legendary-cookie/cueglass-desktop/releases/latest)** · **[Getting started](docs/QUICKSTART.md)** · **[Whisper model guide](docs/MODELS.md)** · **[Troubleshooting](docs/TROUBLESHOOTING.md)**
 
-The installer includes Fast, Balanced and Higher accuracy multilingual Whisper models. No separate Python, Ollama or model download is needed for these presets. Balanced is the default. Online AI answers require your own supported account or separately billed provider credentials; local transcription works without them.
+The installer includes Fast, Balanced and Accent mode multilingual Whisper models. No separate Python, Ollama or model download is needed for these presets. Balanced is the default. Online AI answers require your own supported account or separately billed provider credentials; local transcription works without them.
 
 ## New to Cueglass? Start here
 

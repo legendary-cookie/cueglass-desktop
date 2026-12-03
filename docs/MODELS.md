@@ -1,4 +1,4 @@
-# Three offline Whisper presets
+# Offline Whisper presets
 
 All presets run locally through the included official **whisper.cpp 1.9.2 CPU runtime**. These are OpenAI Whisper weights converted/quantized by whisper.cpp's upstream model repository, not different commercial transcription services. **Q5_1** is the quantization format; it reduces disk/memory compared with full-precision weights and may affect recognition quality.
 
@@ -6,9 +6,10 @@ All presets run locally through the included official **whisper.cpp 1.9.2 CPU ru
 | --- | --- | --- | ---: | --- |
 | Fast | `tiny-q5_1` / `ggml-tiny-q5_1.bin` | 39 million | 32,152,673 | Lowest compute/memory of these presets. Good starting point for weak CPUs; more recognition mistakes can occur on difficult speech. |
 | Balanced (default) | `base-q5_1` / `ggml-base-q5_1.bin` | 74 million | 59,707,625 | Middle resource cost. Start here, then judge your own language/microphone. |
-| Higher accuracy | `small-q5_1` / `ggml-small-q5_1.bin` | 244 million | 190,085,487 | Larger model and higher CPU/latency cost; may improve difficult speech, without guaranteeing a more accurate result on every utterance. |
+| Accent mode | `small-q5_1` / `ggml-small-q5_1.bin` | 244 million | 190,085,487 | Use for strong accents, dialects and technical words. About 3x slower than Balanced; no guarantee on every utterance. |
+| Best accuracy (optional download) | `large-v3-turbo-q5_0` / `ggml-large-v3-turbo-q5_0.bin` | 809 million | 574,041,195 | Not bundled. Downloaded from the pinned revision and hash-checked when you click it. Needs a fast CPU and about 1 GB RAM. |
 
-All three are **multilingual**, not `.en` variants. Total weights: **281,945,785 bytes** (about 269 MiB). They are included in the installer, available immediately offline and hash-checked on selection. A clean profile starts on Balanced. Your explicit saved choices are retained during upgrades.
+The three bundled presets are **multilingual**, not `.en` variants. Total weights: **281,945,785 bytes** (about 269 MiB). They are included in the installer, available immediately offline and hash-checked on selection. A clean profile starts on Balanced. Your explicit saved choices are retained during upgrades.
 
 ## What results to expect
 
@@ -16,7 +17,27 @@ Whisper produces approximate text, not verified facts, speaker identity or guara
 
 OpenAI documents a size/speed trade-off and language-dependent performance. Its published relative-speed figures come from a different PyTorch/GPU setup; they are **not Cueglass CPU benchmarks**. whisper.cpp's upstream reference memory figures (~273 MB Tiny, ~388 MB Base, ~852 MB Small) refer to its reference models and **are not measured memory requirements for these Q5_1 files**, nor total app RAM. The app, OS and meeting software need additional memory. See [measured release validation](REQUIREMENTS.md) for the specific synthetic test; no general WER, accent benchmark or real-meeting accuracy score is claimed.
 
-If replies are delayed, first distinguish transcription time from provider/network response time. Fast can reduce local compute; a faster online model helps only the latter. If meaning is wrong, try an explicit speech language, reduce noise, correct text, or compare Balanced and Higher accuracy. Do not infer correctness from fluent generated answers.
+If replies are delayed, first distinguish transcription time from provider/network response time. Fast can reduce local compute; a faster online model helps only the latter. If meaning is wrong, try an explicit speech language, reduce noise, correct text, or compare Balanced and Accent mode. Do not infer correctness from fluent generated answers.
+
+## Main languages, accents and dialects
+
+The language menus list the six UN languages first: English, Chinese, Spanish, French, Russian and Arabic. The other Whisper languages follow under "More languages". All presets are the same multilingual models; the grouping only puts the common choices on top.
+
+- **Chinese script.** Whisper tends to write Mandarin in Traditional characters. Cueglass primes the decoder with a short sentence in the script you pick (Controls → Chinese characters, Simplified by default) whenever the speech language is Chinese or Auto. Language detection runs before that hint is read, so English and Russian audio stay in their own language (checked on the test clips below).
+- **Accents and dialects.** Balanced handled the test accents (US English, Mandarin, Russian TTS voices). For strong regional accents, Cantonese, or Gulf and Maghrebi Arabic, switch to Accent mode, and set the speech language explicitly instead of Auto. Best accuracy is the strongest option when the CPU allows it.
+- **Threads.** Whisper now uses up to 4 CPU threads (half the cores, at most 4), up from 2.
+
+### Measured on this machine (16 cores, CPU only, 4 threads)
+
+Five interview clips of 5 to 9 seconds from Windows text-to-speech voices (two English voices, one Mandarin) plus one Russian clip. Not a word-error-rate benchmark and not real accented speech.
+
+| Preset | Time per clip | Result |
+| --- | ---: | --- |
+| Fast | ~0.7 s | Minor word errors |
+| Balanced | ~1.3 s | English, Chinese and Russian correct except "our p99" heard as "RP99" |
+| Accent mode | ~4 s | All correct, including "our P99" |
+
+Four threads were about 1.7x faster than two on the same clips.
 
 ## Provenance, hashes and licenses
 
@@ -27,5 +48,6 @@ Weights are pinned to `ggerganov/whisper.cpp` revision `5359861c739e955e79d9a303
 | Tiny Q5_1 | `818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7` |
 | Base Q5_1 | `422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898` |
 | Small Q5_1 | `ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb` |
+| Large-v3-turbo Q5_0 | `394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2` |
 
 [Pinned upstream catalog](https://huggingface.co/ggerganov/whisper.cpp/tree/5359861c739e955e79d9a303bcbc70fb988958b1) · [Whisper model/language trade-offs and MIT weights license](https://github.com/openai/whisper#available-models-and-languages) · [whisper.cpp quantization and memory reference](https://github.com/ggml-org/whisper.cpp) · [Runtime release](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2)
