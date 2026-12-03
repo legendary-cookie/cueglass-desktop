@@ -1,6 +1,12 @@
 export type AnswerBlock={kind:'lead'|'paragraph'|'ordered'|'bullet';text:string;number?:number};
+// Models sometimes run "1. … 2. …" together on one line; split only a run numbered 1,2,3… after a sentence break.
+export function splitInlineList(line:string):string[]{
+ const run:number[]=[];for(const m of line.matchAll(/(?<=^|[\s。.!?！？；;:：])(\d{1,2})[.)、](?=\s*[^\d\s])/g)){if(Number(m[1])===run.length+1)run.push(m.index);}
+ if(run.length<2)return [line];const parts=[line.slice(0,run[0]),...run.map((at,i)=>line.slice(at,run[i+1]??line.length))];
+ return parts.map(part=>part.trim().replace(/^(\d{1,2})[.)、]\s*/,'$1. ')).filter(Boolean);
+}
 export function answerBlocks(text:string):AnswerBlock[]{
- let first=true;return text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const ordered=line.match(/^(\d+)[.)]\s+(.+)$/),bullet=line.match(/^[-*•]\s+(.+)$/);const kind=first?'lead':ordered?'ordered':bullet?'bullet':'paragraph';first=false;return {kind,text:ordered?.[2]??bullet?.[1]??line,...(ordered?{number:Number(ordered[1])}:{})};});
+ let first=true;return text.split(/\r?\n/).flatMap(splitInlineList).map(line=>line.trim()).filter(Boolean).map(line=>{const ordered=line.match(/^(\d+)[.)]\s+(.+)$/),bullet=line.match(/^[-*•]\s+(.+)$/);const kind=first?'lead':ordered?'ordered':bullet?'bullet':'paragraph';first=false;return {kind,text:ordered?.[2]??bullet?.[1]??line,...(ordered?{number:Number(ordered[1])}:{})};});
 }
 export function boldParts(text:string):{text:string;bold:boolean}[]{
  return text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map(part=>({text:part.startsWith('**')&&part.endsWith('**')?part.slice(2,-2):part,bold:part.startsWith('**')&&part.endsWith('**')}));

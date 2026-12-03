@@ -12,7 +12,7 @@ export function capabilities(provider:ProviderId,id:string,metadata?:any):Capabi
  if(provider==='kimi'&&['kimi-k3','kimi-k2.6','kimi-k2.7-code','kimi-k2.7-code-highspeed'].includes(id))c={vision:false,modes:['default'],source:'Kimi API overview; choose highspeed model explicitly when desired'};
  if(provider==='kimi'&&['kimi-k3','kimi-k2.6'].includes(id))c.modes=['default','fast','reasoning'];
  if(provider==='glm'&&['glm-4.5v','glm-4.6v','glm-4.6v-flash'].includes(id))c={vision:true,modes:['default'],source:'GLM-4.6V API documentation'};
- if(provider==='deepseek'&&['deepseek-flash'].includes(id))c={vision:false,modes:['default','fast','reasoning'],source:'DeepSeek thinking-mode documentation; vision not verified in this catalog'};
+ if(provider==='deepseek'&&['deepseek-flash','deepseek-v4-pro'].includes(id))c={vision:false,modes:['default','fast','reasoning'],source:'DeepSeek thinking-mode documentation; vision not verified in this catalog'};
  if(provider==='qwen'&&id==='qwen-vl-max')c={vision:true,modes:['default'],source:'Qwen vision model ID'};
  if(provider==='openai'&&['gpt-5-mini','gpt-5'].includes(id))c={vision:false,modes:['default','fast','reasoning'],source:'OpenAI reasoning effort mapping; vision unverified'};
  if(provider==='chatgpt'&&Array.isArray(metadata?.input_modalities))c.vision=metadata.input_modalities.includes('image');

@@ -11,3 +11,22 @@
 These are release acceptance checks, not hardware certification or a live meeting trial. No real microphone/system recording, provider inference, new OAuth grant or real screen transmission occurred. Windows 10/ARM64, other CPU/device combinations, every share mode and complete live OAuth/provider interoperability remain unverified. No signing certificate was purchased; the installer is unsigned.
 
 Corresponding third-party source downloads accompany the release: exact Chromium FFmpeg revision `2b68d2babae73714846961fb0ee47e3b3d2e39a9` and Electron `44.5.1` source/patch archive. The full notices remain installed and publicly available. The public repo begins with a clean documentation commit; private application history, raw diagnostic evidence and user account/session data are not included.
+
+## Unreleased: live DeepSeek dummy interview (2026-12-04)
+
+Run: `npm run build`, then `DS_KEY=<key> node scripts/dummy-interview-smoke.mjs`. It drives the real UI with an isolated `--smoke` profile: paste key → Save → Test, fill Prep, pick DeepSeek, then answer five typed interviewer questions. Audio capture was not part of this run (questions are typed into the transcript).
+
+| Check | Result |
+|---|---|
+| Test connection | OK · 2 models · ~100 ms |
+| Live catalog | `deepseek-flash`, `deepseek-v4-pro` (older `deepseek-chat` / `deepseek-reasoner` still answer) |
+| Modes | flash and v4-pro answer in default, fast and reasoning |
+| Q1 behavioural (STAR from resume) | complete, 2.7 s, uses the resume's idempotency-RFC story |
+| Q2 system design (rate limiter) | complete, 2.4 s |
+| Q3 coding (cycle detection) | complete, 1.0 s, approach + O(n)/O(1), code on request |
+| Q4 English question, answer language 中文 | complete, 1.6 s, answered in Chinese |
+| Q5 Mandarin question, auto language | complete, 2.3 s, placeholders instead of invented facts |
+| Bad key | "Bad API key" with the provider's message, key redacted |
+| Renderer memory | flat (~10 MB heap) across the session; no page errors |
+
+Video: [docs/video/cueglass-dummy-interview.mp4](video/cueglass-dummy-interview.mp4) (65 s, recorded from the renderer because the window is excluded from screen capture).
