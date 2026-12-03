@@ -1,6 +1,17 @@
 import type { AssistRequest, Selection, Transcript, CandidateProfile } from './shared';
 export function normalize(text:string):string { return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(); }
-export function likelyQuestion(text:string):boolean { return text.trim().length >= (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Arabic}]/u.test(text)?4:12) && (/[?？؟]\s*$/.test(text) || /^(?:so\s+)?(?:what|why|how|when|where|which|can you|could you|would you|tell me|describe|explain|walk me|give me|cómo|por qué|qué|cuándo|dónde|comment|pourquoi|quel|wie|warum|was)\b/i.test(text.trim()) || /^(?:如何|为什么|為什麼|怎么|怎麼|请解释|請解釋|説明して|なぜ)/.test(text.trim())); }
+// Question intent for the six main languages (plus German and Japanese). Whisper often drops "?", "¿" and "؟",
+// so a question word near the start of any sentence also counts. Not a semantic model: small talk can still slip through.
+const questionWords=[
+ 'what|why|how|when|where|which|who|whose|can you|could you|would you|will you|do you|did you|have you|are you|is there|tell me|describe|explain|walk me|give me|talk me|share',
+ 'qué|cómo|por qué|cuál|cuáles|cuándo|dónde|quién|quiénes|puedes|podrías|podría|cuéntame|cuentame|háblame|hablame|describe|explica|explícame|\\p{L}+rías',
+ "qu'est-ce|est-ce que|comment|pourquoi|quel|quelle|quels|quelles|quand|où|qui|pouvez-vous|pouvez vous|vous pouvez|pourriez-vous|pourriez vous|parlez-moi|parlez moi|décrivez|expliquez|racontez|\\p{L}+riez-vous",
+ 'что (?:вы|ты|такое|бы|для|было|самое|именно)|как|почему|зачем|какой|какая|какое|какие|когда|где|кто|расскажите|расскажи|опишите|объясните|можете|могли бы',
+ 'و?(?:ما هي|ما هو|ما الذي|ماذا|لماذا|كيف|هل|متى|أين|اين|أي|اشرح|صف|حدثني|حدّثني|أخبرني|اخبرني|ما)',
+ 'wie|warum|was'].join('|');
+const questionStarts=new RegExp('^(?:(?:so|and|okay|ok|right|alright|well|now|et|alors|bon|y|bueno|entonces|и|а|итак|ну|و|ف)[,\\s]+)*(?:'+questionWords+')(?![\\p{L}\\p{N}])','iu');
+const chineseQuestion=/(?:吗|嗎|呢|么|麼)\s*[。.]?$|什么|什麼|怎么|怎麼|为什么|為什麼|如何|哪|谁|誰|多少|请(?:你|您)?(?:介绍|讲|说|谈|描述|解释)|請(?:你|您)?(?:介紹|講|說|談|描述|解釋)|説明して|なぜ|どう|ですか/;
+export function likelyQuestion(text:string):boolean { const t=text.trim();if(t.length<(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Arabic}]/u.test(t)?4:12))return false;if(/[?？؟]\s*$/.test(t)||chineseQuestion.test(t))return true;return t.split(/(?<=[.!。！;；])\s*|[,，]\s+(?=\S)/u).some(sentence=>questionStarts.test(sentence.trim())); }
 export class AssistDetector {
  private lastText=''; private changedAt=0; private seen=new Set<string>(); private lastOffer=-Infinity;
  update(text:string,now:number):void { if (normalize(text)!==normalize(this.lastText)) {this.lastText=text;this.changedAt=now;} }
