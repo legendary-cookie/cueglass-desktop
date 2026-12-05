@@ -82,13 +82,13 @@ function widestGap(lines:Line[],start:0|1):[number,number] {
 }
 // Recursive XY-cut: split side-by-side panels at wide vertical gutters before splitting rows, so columns are not interleaved.
 function blocks(lines:Line[],lineHeight:number):Line[][] {
- if(lines.length<2)return [lines];
+ if(lines.length<2||!(lineHeight>0))return [lines];
  const [xGap,x]=widestGap(lines,0),[yGap,y]=widestGap(lines,1);
  const split=(axis:number,at:number)=>[lines.filter(l=>l.box[axis+2]<=at),lines.filter(l=>l.box[axis+2]>at)];
  const tall=(part:Line[])=>Math.max(...part.map(l=>l.box[3]))-Math.min(...part.map(l=>l.box[1]))>1.5*lineHeight;
  const columns=xGap>=1.2*lineHeight?split(0,x):undefined;
  const parts=yGap>=lineHeight?split(1,y):columns&&columns.every(tall)?columns:yGap>0?split(1,y):undefined;
- return parts?parts.flatMap(part=>blocks(part,lineHeight)):[lines];
+ return parts&&parts.every(part=>part.length)?parts.flatMap(part=>blocks(part,lineHeight)):[lines];
 }
 function ordered(lines:Line[]):Line[][] {
  const heights=lines.map(l=>l.box[3]-l.box[1]).sort((a,b)=>a-b),lineHeight=heights[heights.length>>1]??0;
@@ -141,7 +141,10 @@ export class ScreenOcr {
   })().finally(()=>{this.closing=undefined;});
  }
  private async open():Promise<Sessions> {
-  const [ort,raw]=await Promise.all([this.load(),readFile(join(this.dir,'dict.txt'),'utf8')]);
+  const [ort,raw]=await Promise.all([this.load().catch((error:unknown)=>{
+   // onnxruntime.dll needs the Microsoft Visual C++ 2015-2022 runtime (x64); a clean Windows install may lack it.
+   throw new Error('The text reader could not start. Install the Microsoft Visual C++ Redistributable (x64) from https://aka.ms/vs/17/release/vc_redist.x64.exe, then try again.',{cause:error});
+  }),readFile(join(this.dir,'dict.txt'),'utf8')]);
   const dict=raw.replace(/\r?\n$/,'').split(/\r?\n/);
   const options:InferenceSession.SessionOptions={executionProviders:['cpu'],intraOpNumThreads:Math.min(4,Math.max(1,Math.floor(availableParallelism()/2))),graphOptimizationLevel:'all'};
   const det=await ort.InferenceSession.create(join(this.dir,'det.onnx'),options);

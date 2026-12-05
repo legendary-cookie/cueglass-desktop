@@ -286,7 +286,8 @@ app.whenReady().then(async()=>{
   if(screenReadBusy)throw new Error('A screen text read is already in progress.');
   const kind=captureKind(id);screenReadBusy=true;
   try{
-   const {size,scaleFactor}=screen.getPrimaryDisplay(),w=size.width*scaleFactor,h=size.height*scaleFactor,scale=Math.min(1,3840/w,2160/h);
+   // Size the capture for the largest display so a big secondary monitor is not downscaled.
+   const displays=screen.getAllDisplays(),w=Math.max(...displays.map(d=>d.size.width*d.scaleFactor)),h=Math.max(...displays.map(d=>d.size.height*d.scaleFactor)),scale=Math.min(1,3840/w,2160/h);
    const {thumbnail,name}=await captureThumbnail(id,kind,Math.round(w*scale),Math.round(h*scale));
    const {width,height}=thumbnail.getSize(1);
    const {text,ms}=await screenOcr.read({width,height,bgra:thumbnail.toBitmap({scaleFactor:1})});

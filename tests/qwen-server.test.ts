@@ -2,7 +2,7 @@ import {afterEach,expect,it,vi} from 'vitest';
 import {EventEmitter} from 'node:events';
 import type {ChildProcess,spawn} from 'node:child_process';
 import {QwenServer,qwenBackend} from '../src/qwen-server';
-const message='Qwen speech engine could not start. It needs about 3 GB of free memory; choose Balanced in Speech presets.';
+const message='Qwen speech engine could not start. It needs about 3 GB of free memory and the Microsoft Visual C++ Redistributable (x64); otherwise choose Balanced in Speech presets.';
 const servers:QwenServer[]=[];
 function fixture(health:number[]=[],text=' language Chinese<asr_text> 你好 '){const children:(EventEmitter & {kill:ReturnType<typeof vi.fn>})[]=[];const spawner=vi.fn(()=>{const child=Object.assign(new EventEmitter(),{kill:vi.fn()});children.push(child);return child as unknown as ChildProcess;});const fetcher=vi.fn(async(url:string|URL|Request,_options?:RequestInit)=>{void _options;return String(url).endsWith('/health')?new Response('{}',{status:health.shift()??200}):new Response(JSON.stringify({text}));});const port=vi.fn(async()=>43210);const server=new QwenServer('crispasr.exe','model.gguf',spawner as unknown as typeof spawn,fetcher,port);servers.push(server);return {server,spawner,fetcher,children,port};}
 afterEach(()=>{for(const server of servers.splice(0))server.stop();vi.restoreAllMocks();vi.useRealTimers();});

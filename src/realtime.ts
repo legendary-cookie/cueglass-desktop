@@ -21,7 +21,7 @@ export class TurnGate {
  private speaking=false;private endedAt=0;private changedAt=0;private text='';private offered=new Set<string>();private lastOffer=-Infinity;private bypassCooldown=false;
  voice(active:boolean,now:number):boolean {const started=active&&!this.speaking;this.speaking=active;if(!active)this.endedAt=now;return started;}
  update(text:string,now:number):boolean {const changed=normalize(text)!==normalize(this.text);if(changed){this.text=text;this.changedAt=now;}return changed;}
- allowNext():void {this.bypassCooldown=true;}
+ allowNext():void {this.offered.delete(normalize(this.text));this.bypassCooldown=true;}
  offer(now:number,settings:RealtimeSettings,enabled:boolean,interviewer:boolean,busy:boolean):string|undefined {const key=normalize(this.text);if(!enabled||!interviewer||busy||this.speaking||now-Math.max(this.endedAt,this.changedAt)<settings.pauseMs||(!this.bypassCooldown&&now-this.lastOffer<settings.cooldownMs)||this.offered.has(key)||!likelyQuestion(this.text))return;this.bypassCooldown=false;this.offered.add(key);this.lastOffer=now;return this.text;}
  reset():void {this.speaking=false;this.endedAt=0;this.changedAt=0;this.text='';this.offered.clear();this.lastOffer=-Infinity;this.bypassCooldown=false;}
 }

@@ -64,3 +64,6 @@ it('reads side-by-side panels one at a time instead of interleaving their rows',
   .toBe('Title bar\nProblem line 1\nProblem line 2\ndef solve():\n  return 1');
  expect(readingOrder([line('Name',0,0),line('Ada',340,0)])).toBe('Name Ada');
 });
+it('does not recurse forever on zero-height boxes',()=>{
+ expect(readingOrder([{text:'a',score:1,box:[0,5,10,5]},{text:'b',score:1,box:[20,5,30,5]}])).toBe('a\nb');
+});

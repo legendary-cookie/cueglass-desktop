@@ -50,16 +50,16 @@
       "package.json",
       "node_modules/onnxruntime-node/package.json",
       "node_modules/onnxruntime-node/dist/**",
-      "node_modules/onnxruntime-node/lib/**",
       "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime_binding.node",
       "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime.dll",
-      "node_modules/onnxruntime-common/**",
-      "!**/node_modules/!(jose|opencc-js|onnxruntime-node|onnxruntime-common){,/**}",
-      "!**/node_modules/onnxruntime-node/!(package.json|dist|lib|bin){,/**}",
+      "node_modules/onnxruntime-common/{package.json,dist/cjs/**}",
+      "!**/node_modules/!(onnxruntime-node|onnxruntime-common){,/**}",
+      "!**/node_modules/onnxruntime-node/!(package.json|dist|bin){,/**}",
       "!**/node_modules/onnxruntime-node/bin/!(napi-v6){,/**}",
       "!**/node_modules/onnxruntime-node/bin/napi-v6/!(win32){,/**}",
       "!**/node_modules/onnxruntime-node/bin/napi-v6/win32/!(x64){,/**}",
-      "!**/node_modules/onnxruntime-node/bin/napi-v6/win32/x64/!(onnxruntime_binding.node|onnxruntime.dll){,/**}"
+      "!**/node_modules/onnxruntime-node/bin/napi-v6/win32/x64/!(onnxruntime_binding.node|onnxruntime.dll){,/**}",
+      "!**/node_modules/onnxruntime-*/**/*.map"
     ],
     "win": {
       "target": "dir",
