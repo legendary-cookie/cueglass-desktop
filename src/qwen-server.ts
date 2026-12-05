@@ -6,7 +6,7 @@ import {basename} from 'node:path';
 import {availableParallelism,constants,setPriority} from 'node:os';
 import {whisperThreads} from './languages';
 import type {SpeechLanguage} from './languages';
-const startError=(model:string)=>`Qwen speech engine could not start. It needs about ${qwenBackend(model)==='qwen3-1.7b'?5:3} GB of free memory and the Microsoft Visual C++ Redistributable (x64); otherwise choose Balanced in Speech presets.`;
+const startError=(model:string)=>`Qwen speech engine could not start. It needs about ${qwenBackend(model)==='qwen3-1.7b'?5:3} GB of free memory; choose Balanced in Speech presets.`;
 function loadingPause(signal:AbortSignal):Promise<void>{return new Promise((resolve,reject)=>{const abort=()=>{clearTimeout(timer);reject(signal.reason);};const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve();},250);signal.addEventListener('abort',abort,{once:true});if(signal.aborted)abort();});}
 async function freePort():Promise<number>{const server=createServer();return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{const address=server.address();server.close(error=>{if(error)reject(error);else if(address&&typeof address!=='string')resolve(address.port);else reject(new Error('Could not reserve a local port'));});});});}
 export class QwenServer {

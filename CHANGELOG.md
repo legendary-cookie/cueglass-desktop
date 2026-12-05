@@ -6,6 +6,7 @@
 - **Split questions:** if the interviewer pauses mid-question, the parts are joined into one question (within 10 s), and an automatic answer that started too early restarts with the full question when they stop. The default pause before an automatic answer is now 1.5 s (saved settings are kept).
 - **Smaller installer:** Qwen3-ASR **0.6B** is now the bundled default speech engine ("Recommended", 602 MiB). It is 1.7x faster than 1.7B on CPU and needs about 1.2 GB of RAM while listening. **Best accuracy** (Qwen3-ASR 1.7B, 1.4 GiB) is a one-click, hash-checked download in Speech presets. Measured on 1,162 clips: the 0.6B model makes a few more mistakes (English 14.4% vs 13.2%, Mandarin 8.8% vs 6.3%, Russian 18.5% vs 11.8%); see docs/MODELS.md.
 - The Qwen start error now names the memory the selected model needs (3 GB for 0.6B, 5 GB for 1.7B).
+- **No Visual C++ install needed:** the Qwen speech engine and the screen text reader need Microsoft's Visual C++ 2015–2022 runtime, which a clean Windows PC may lack. The installer now ships it (14.50, about 1 MB) next to them, so both work without installing anything else or administrator rights.
 
 ## 0.7.0 — 2026-12-04
 

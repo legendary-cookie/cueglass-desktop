@@ -95,6 +95,13 @@
         ]
       },
       {
+        "from": "bundled/vcruntime",
+        "to": "bundled/qwen",
+        "filter": [
+          "*.dll"
+        ]
+      },
+      {
         "from": "bundled/ocr",
         "to": "bundled/ocr",
         "filter": [
@@ -111,6 +118,7 @@
           "CueAudio.exe"
         ]
       }
-    ]
+    ],
+    "afterPack": "scripts/after-pack.mjs"
   }
 }

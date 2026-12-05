@@ -17,10 +17,12 @@ To build the offline speech bundle, review `scripts/bundle-whisper.ps1` and `scr
 ```powershell
 & ([scriptblock]::Create((Get-Content -Raw scripts/bundle-whisper.ps1)))
 & ([scriptblock]::Create((Get-Content -Raw scripts/bundle-qwen.ps1)))
+node scripts/bundle-ocr.mjs
+node scripts/bundle-vcruntime.mjs
 npm.cmd run package
 ```
 
-`bundle-whisper.ps1` downloads the official whisper.cpp x64 CPU runtime and the three pinned multilingual Whisper models (281,945,785 bytes). `bundle-qwen.ps1` downloads the CrispASR 0.8.55 Windows CPU runtime and the Qwen3-ASR 0.6B Q4_K model (631,026,336 bytes; the 1.7B model is an in-app download, not bundled). Both check sizes and SHA-256 and keep the licenses; they do not execute arbitrary model files. Packaging produces `release/<version>/win-unpacked`; keep every file together. Signing is not configured.
+`bundle-whisper.ps1` downloads the official whisper.cpp x64 CPU runtime and the three pinned multilingual Whisper models (281,945,785 bytes). `bundle-qwen.ps1` downloads the CrispASR 0.8.55 Windows CPU runtime and the Qwen3-ASR 0.6B Q4_K model (631,026,336 bytes; the 1.7B model is an in-app download, not bundled). Both check sizes and SHA-256 and keep the licenses; they do not execute arbitrary model files. `bundle-ocr.mjs` downloads the pinned PP-OCRv6_small detection and recognition ONNX models (size and SHA-256 checked; `--from <dir>` uses local copies). `bundle-vcruntime.mjs` copies the Microsoft Visual C++ x64 runtime DLLs (14.40 or newer) from the official redist folder of an installed Visual Studio or Build Tools (`VC\Redist\MSVC\<version>\x64`); packaging places them next to `crispasr.exe` and, through `scripts/after-pack.mjs`, next to `onnxruntime.dll`, and the installer build checks their hashes. Packaging produces `release/<version>/win-unpacked`; keep every file together. Signing is not configured.
 
 For the per-user installer, `scripts/build-installer.mjs` also requires the verified NSIS 3.0.4.1 compiler cache from electron-builder under `%LOCALAPPDATA%/electron-builder/Cache/nsis-3.0.4.1`. It stops clearly if that compiler is absent. Obtain the official electron-builder NSIS toolchain through its supported download/build setup; do not substitute an untrusted executable. Portable packaging does not require this NSIS cache.
 

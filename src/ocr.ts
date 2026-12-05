@@ -142,8 +142,8 @@ export class ScreenOcr {
  }
  private async open():Promise<Sessions> {
   const [ort,raw]=await Promise.all([this.load().catch((error:unknown)=>{
-   // onnxruntime.dll needs the Microsoft Visual C++ 2015-2022 runtime (x64); a clean Windows install may lack it.
-   throw new Error('The text reader could not start. Install the Microsoft Visual C++ Redistributable (x64) from https://aka.ms/vs/17/release/vc_redist.x64.exe, then try again.',{cause:error});
+   // The installer ships the VC++ runtime next to onnxruntime.dll; a failure here usually means damaged or blocked files.
+   throw new Error('The text reader could not start ('+(error instanceof Error?error.message:String(error))+'). Reinstall Cueglass to repair it.',{cause:error});
   }),readFile(join(this.dir,'dict.txt'),'utf8')]);
   const dict=raw.replace(/\r?\n$/,'').split(/\r?\n/);
   const options:InferenceSession.SessionOptions={executionProviders:['cpu'],intraOpNumThreads:Math.min(4,Math.max(1,Math.floor(availableParallelism()/2))),graphOptimizationLevel:'all'};

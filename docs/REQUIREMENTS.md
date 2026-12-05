@@ -16,7 +16,7 @@ These are **practical recommendations, not measured minimum specifications**:
 | Best accuracy (Qwen3-ASR 1.7B, optional 1.4 GiB download) | 6-core or better x64 CPU and 16 GB RAM recommended. While listening it uses about 1.9 GB of RAM and reserves 4.7 GB, so 8 GB PCs work only with little else open. |
 | Read screen text (OCR) | Runs on the CPU only when you read or watch a window: about 0.5 s for a 1100×900 window and about 3.5 s for a 2560-wide screen on the host below. Models add about 30 MB. |
 | GPU | Not required. All bundled speech runs on the CPU (Whisper: up to 4 threads; Qwen3-ASR: up to 4 threads); GPU capability is not used. |
-| Microsoft Visual C++ runtime | The Qwen speech engine and the screen text reader need the Microsoft Visual C++ 2015–2022 Redistributable (x64), which most Windows PCs already have. If either reports that it could not start, install it from https://aka.ms/vs/17/release/vc_redist.x64.exe. |
+| Microsoft Visual C++ runtime | Included. The Qwen speech engine and the screen text reader use the Microsoft Visual C++ 2015–2022 x64 runtime (14.50), shipped next to them in the app folder, so nothing extra needs installing and no administrator rights are needed. |
 | Disk | Allow about 3 GB free to download and install. Measured on 2026-12-05 (after 0.7.0): installer 1.09 GB, installed app 1.42 GB (0.7.0 with the 1.7B model: 1.89 GB and 2.23 GB). The optional Best accuracy model adds 1.4 GiB. Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
 | Network | Not needed for the three included Whisper presets or offline practice; needed for sign-in/catalog refresh/online answers/optional downloads. |
 

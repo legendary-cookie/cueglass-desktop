@@ -13,8 +13,11 @@ let t=Date.now();ok(run(setup,['/S','/D='+target])===0,'silent install exit 0');
 const qwen=join(target,'resources','bundled','qwen');const catalog=JSON.parse(await readFile('src/speech-catalog.json','utf8'));
 for(const m of catalog.filter(m=>['qwen3-asr-0.6b-q4_k','tiny-q5_1','base-q5_1','small-q5_1'].includes(m.id))){const bytes=await readFile(join(target,'resources','bundled',m.engine==='qwen3'?'qwen':'whisper',m.file));ok(bytes.length===m.bytes&&createHash('sha256').update(bytes).digest('hex')===m.sha256,'installed model hash ok: '+m.id);}
 for(const f of ['crispasr.exe','openblas.dll','manifest.json','LICENSE-CrispASR.txt','LICENSE-Qwen3-ASR.txt'])ok(existsSync(join(qwen,f)),'installed: qwen/'+f);
+const ortDir=join(qwen,'..','..','app.asar.unpacked','node_modules','onnxruntime-node','bin','napi-v6','win32','x64');
+for(const f of ['msvcp140.dll','msvcp140_1.dll','msvcp140_atomic_wait.dll','vcruntime140.dll','vcruntime140_1.dll','vcomp140.dll']){ok(existsSync(join(qwen,f)),'VC++ runtime next to crispasr: '+f);ok(existsSync(join(ortDir,f)),'VC++ runtime next to onnxruntime: '+f);}
+for(const f of ['det.onnx','rec.onnx','dict.txt'])ok(existsSync(join(qwen,'..','ocr',f)),'installed: ocr/'+f);
 ok(!existsSync(join(qwen,'_downloads')),'no staging folder shipped');
-const lic=await readdir(join(target,'documentation','licenses'));for(const f of ['LICENSE-opencc-js.txt','LICENSE-CrispASR.txt','LICENSE-Qwen3-ASR.txt'])ok(lic.includes(f),'license shipped: '+f);
+const lic=await readdir(join(target,'documentation','licenses'));for(const f of ['LICENSE-opencc-js.txt','LICENSE-CrispASR.txt','LICENSE-Qwen3-ASR.txt','LICENSE-onnxruntime.txt','LICENSE-PP-OCRv6.txt'])ok(lic.includes(f),'license shipped: '+f);
 findings.installedBytes=Number(execFileSync('powershell.exe',['-NoProfile','-Command',`(Get-ChildItem -LiteralPath '${target}' -Recurse -File | Measure-Object Length -Sum).Sum`]).toString().trim());
 const profile='installer-qwen-check';const userData=resolve('test-user-data',profile);await rm(userData,{recursive:true,force:true});await mkdir(userData,{recursive:true});
 const app=await electron.launch({executablePath:join(target,'Cueglass.exe'),args:['--smoke',`--smoke-profile=${profile}`],timeout:60000});
