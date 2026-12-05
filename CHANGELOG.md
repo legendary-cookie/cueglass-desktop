@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-06
 
 - **Read screen text:** new Screen block. Pick a window or display and select **Read screen text**; the text is read on this PC with PP-OCRv6_small (Apache-2.0) on ONNX Runtime (CPU), shown in an editable box, and sent with answers only when **Send screen text with answers** is ticked (off by default, reset when you change window). **Watch this window** re-reads it before every answer, manual or automatic. Works with text-only models such as DeepSeek; the image itself is never sent on this path. Side-by-side panels (for example a problem next to a code editor) are read one panel at a time.
 - **Split questions:** if the interviewer pauses mid-question, the parts are joined into one question (within 10 s), and an automatic answer that started too early restarts with the full question when they stop. The default pause before an automatic answer is now 1.5 s (saved settings are kept).

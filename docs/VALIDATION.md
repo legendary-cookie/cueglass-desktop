@@ -1,3 +1,12 @@
+# Release 0.8.0 validation (2026-12-06)
+
+- Lint, TypeScript, production build and 148 unit tests in 21 files passed; `npm run smoke` passed on Electron 44.12.1.
+- Installer: 1,086,334,275 bytes (1.09 GB), 156 files; the build re-checked the Qwen3-ASR 0.6B, Whisper and PP-OCRv6 model hashes and the bundled VC++ runtime.
+- `scripts/installer-qwen-check.mjs` (isolated silent install): installed in 9.2 s, 1.42 GB installed; model hashes, CrispASR runtime, OCR models, the six VC++ runtime DLLs next to both crispasr.exe and onnxruntime.dll, and the license files present; a clean profile starts on Qwen3-ASR 0.6B with speech ready; silent uninstall worked.
+- In-app **Best accuracy** download (isolated profile, `evidence/model-download-check.mjs`): Qwen3-ASR 1.7B downloaded from the pinned Hugging Face commit (1,490,915,200 bytes, SHA-256 checked) and selected, no page errors; profile deleted afterwards.
+- Read screen text (before release, same code): a Notepad window read exactly through the real UI; OCR about 0.3–0.5 s per normal window and about 3.5 s for a 2560-wide page. A module listing showed crispasr.exe and onnxruntime.dll loading the VC++ DLLs from the bundled folders, not System32.
+- Not tested: a clean Windows PC without the VC++ runtime installed (no Windows Sandbox on the test PC).
+
 # Release 0.7.0 validation (2026-12-04)
 
 - Lint, TypeScript, production build and 128 unit tests in 20 files passed.
