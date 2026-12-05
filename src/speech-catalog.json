@@ -1,5 +1,17 @@
 [
  {
+  "id": "qwen3-asr-0.6b-q4_k",
+  "name": "Qwen3-ASR 0.6B · Q4_K",
+  "file": "qwen3-asr-0.6b-q4_k.gguf",
+  "url": "https://huggingface.co/cstr/qwen3-asr-0.6b-GGUF/resolve/58bd3202f835f46b24b17142cb503b0860c737a5/qwen3-asr-0.6b-q4_k.gguf",
+  "bytes": 631026336,
+  "sha256": "f63771c02dfa486d9399d41ab6ab8cd2d8ca24e077cd32130ea1f67f4fd8dade",
+  "language": "Multilingual (auto detect)",
+  "tradeoff": "Bundled default. A little less accurate than the 1.7B model (most in Russian and Cantonese), faster, and less than half the size.",
+  "license": "Apache-2.0",
+  "engine": "qwen3"
+ },
+ {
   "id": "qwen3-asr-1.7b-q4_k",
   "name": "Qwen3-ASR 1.7B · Q4_K",
   "file": "qwen3-asr-1.7b-q4_k.gguf",
@@ -7,7 +19,7 @@
   "bytes": 1490915200,
   "sha256": "ec197cef7ccc589fdcae1becc3f4a3de119d0a41e790b898b519b1a048dad8d4",
   "language": "Multilingual (auto detect)",
-  "tradeoff": "Bundled default. Fewest mistakes in our accent tests; needs about 2 GB RAM in use (4.7 GB reserved) and a 6-core CPU for live use.",
+  "tradeoff": "Optional 1.4 GiB download. Fewest mistakes in our accent tests; needs about 2 GB RAM in use (4.7 GB reserved) and a 6-core CPU for live use.",
   "license": "Apache-2.0",
   "engine": "qwen3"
  },

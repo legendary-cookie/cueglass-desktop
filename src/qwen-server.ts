@@ -2,6 +2,7 @@ import {spawn} from 'node:child_process';
 import type {ChildProcess} from 'node:child_process';
 import {randomBytes} from 'node:crypto';
 import {createServer} from 'node:net';
+import {basename} from 'node:path';
 import {availableParallelism,constants,setPriority} from 'node:os';
 import {whisperThreads} from './languages';
 import type {SpeechLanguage} from './languages';
@@ -14,7 +15,7 @@ export class QwenServer {
  prewarm():Promise<void>{if(this.starting)return this.starting;if(this.child&&!this.lifetime?.signal.aborted)return Promise.resolve();const task=this.start();this.starting=task;void task.finally(()=>{if(this.starting===task)this.starting=undefined;}).catch(()=>{});return task;}
  private async start():Promise<void>{const lifetime=new AbortController();this.lifetime=lifetime;const timeout=setTimeout(()=>lifetime.abort(),120000);let child:ChildProcess|undefined;
   try{const port=await this.port();lifetime.signal.throwIfAborted();this.url=`http://127.0.0.1:${port}`;this.key=randomBytes(32).toString('hex');
-   child=this.spawner(this.executable,['--server','--host','127.0.0.1','--port',String(port),'--backend','qwen3-1.7b','-m',this.model,'-t',String(whisperThreads(availableParallelism())),'--api-keys',this.key,'--lid-backend','off'],{windowsHide:true,stdio:'ignore',shell:false});this.child=child;
+   child=this.spawner(this.executable,['--server','--host','127.0.0.1','--port',String(port),'--backend',qwenBackend(this.model),'-m',this.model,'-t',String(whisperThreads(availableParallelism())),'--api-keys',this.key,'--lid-backend','off'],{windowsHide:true,stdio:'ignore',shell:false});this.child=child;
    child.once('error',()=>lifetime.abort());child.once('exit',()=>lifetime.abort());if(child.pid)try{setPriority(child.pid,constants.priority.PRIORITY_BELOW_NORMAL);}catch{ /* Thread cap still applies. */ }
    const signal=lifetime.signal;
    while(true){signal.throwIfAborted();try{const response=await this.fetcher(this.url+'/health',{signal});if(response.status===200){signal.throwIfAborted();return;}if(response.status!==503)throw new Error(startError);}catch{signal.throwIfAborted();}await loadingPause(signal);}
@@ -25,3 +26,6 @@ export class QwenServer {
  }
  stop():void{this.lifetime?.abort();this.child?.kill();this.child=undefined;}
 }
+
+// CrispASR names the 0.6B backend 'qwen3' and the 1.7B one 'qwen3-1.7b'.
+export function qwenBackend(model:string):'qwen3'|'qwen3-1.7b'{return /qwen3-asr-1\.7b/i.test(basename(model))?'qwen3-1.7b':'qwen3';}

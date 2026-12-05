@@ -16,6 +16,7 @@ MODELS = {
  'whisper-large-v3-turbo': (GPU, 'whisper', os.path.join(E, 'models', 'ggml-large-v3-turbo-q5_0.bin'), ALL, 'yue'),
  'rumble-2-flash': (GPU, 'qwen3', os.path.join(M, 'rumble-2-flash-GGUF', 'rumble-2-flash-q4_k.gguf'), ALL, 'yue'),
  'qwen3-asr-1.7b': (GPU, 'qwen3-1.7b', os.path.join(M, 'qwen3-asr-1.7b-GGUF', 'qwen3-asr-1.7b-q4_k.gguf'), ALL, 'yue'),
+ 'qwen3-asr-0.6b-q4k': (GPU, 'qwen3', os.path.join(os.path.dirname(E), 'bundled', 'qwen', 'qwen3-asr-0.6b-q4_k.gguf'), ALL, 'yue'),
  'cohere-transcribe': (GPU, 'cohere', os.path.join(M, 'cohere-transcribe-03-2026-GGUF', 'cohere-transcribe-q4_k.gguf'), {'en', 'zh', 'yue', 'es', 'fr', 'ar'}, None),
  'voxtral-mini-4b-realtime': (GPU, 'voxtral4b', os.path.join(M, 'voxtral-mini-4b-realtime-GGUF', 'voxtral-mini-4b-realtime-q4_k.gguf'), ALL, None),
  'sensevoice-small': (GPU, 'sensevoice', os.path.join(M, 'sensevoice-small-GGUF', 'sensevoice-small-q4_k.gguf'), {'en', 'zh', 'yue'}, 'yue'),

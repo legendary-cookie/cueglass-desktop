@@ -53,7 +53,10 @@ const audio=new CaptureControl();const catalogs=new Map<ProviderId,Model[]>();co
 
 let nativeAudio:NativeAudio;let modelManager:ModelManager;let audioChoice:AudioSelection={kind:'microphone',id:'default'};let audioCatalog:AudioSource[]=[];let nativeQueued=false;let visionBusy=false;let audioGeneration=0;
 function resource(...parts:string[]):string{return join(app.isPackaged?process.resourcesPath:process.cwd(),'bundled',...parts);}
-function whisperSettings(){return {whisperExe:vault.data.settings.whisperExe||resource('whisper','whisper-cli.exe'),whisperModel:vault.data.settings.whisperModel||(existsSync(resource('qwen','qwen3-asr-1.7b-q4_k.gguf'))?resource('qwen','qwen3-asr-1.7b-q4_k.gguf'):resource('whisper','ggml-base-q5_1.bin'))};}
+function whisperSettings(){return {whisperExe:vault.data.settings.whisperExe||resource('whisper','whisper-cli.exe'),whisperModel:storedSpeechModel()??defaultSpeechModel()};}
+// A model chosen in an older version can be gone after an upgrade (0.7.0 bundled Qwen3-ASR 1.7B); fall back to the bundled default instead of failing.
+function storedSpeechModel():string|undefined{const stored=vault.data.settings.whisperModel;return stored&&existsSync(stored)?stored:undefined;}
+function defaultSpeechModel():string{const qwen=resource('qwen','qwen3-asr-0.6b-q4_k.gguf');return existsSync(qwen)?qwen:resource('whisper','ggml-base-q5_1.bin');}
 let qwenServer:QwenServer|undefined;
 function qwenSelected():boolean{return extname(whisperSettings().whisperModel).toLowerCase()==='.gguf';}
 function localQwen():QwenServer{return qwenServer??=new QwenServer(resource('qwen','crispasr.exe'),whisperSettings().whisperModel);}
@@ -217,7 +220,7 @@ app.whenReady().then(async()=>{
 
  for(const [id,models] of Object.entries(vault.data.models))catalogs.set(id as ProviderId,[...suggestedModels(id as ProviderId).filter(m=>!models?.includes(m.id)),...(models??[]).map(model=>({id:model,name:model+' · configured',capabilities:capabilities(id as ProviderId,model)}))]);
 
- modelManager=new ModelManager(join(app.getPath('userData'),'models'),speechCatalog as SpeechModel[],Object.fromEntries((speechCatalog as SpeechModel[]).filter(model=>['qwen3-asr-1.7b-q4_k','tiny-q5_1','base-q5_1','small-q5_1'].includes(model.id)).map(model=>[model.id,resource(model.engine==='qwen3'?'qwen':'whisper',model.file)])),progress=>send('model-download',progress));
+ modelManager=new ModelManager(join(app.getPath('userData'),'models'),speechCatalog as SpeechModel[],Object.fromEntries((speechCatalog as SpeechModel[]).filter(model=>['qwen3-asr-0.6b-q4_k','tiny-q5_1','base-q5_1','small-q5_1'].includes(model.id)).map(model=>[model.id,resource(model.engine==='qwen3'?'qwen':'whisper',model.file)])),progress=>send('model-download',progress));
  nativeAudio=new NativeAudio(resource('native','CueAudio.exe'),async (wav,turn)=>queueNative(wav,turn),peak=>send('audio-meter',peak),message=>{stopAudio('stopped');if(message)action('notice:'+message);},undefined,(active,turn)=>send('audio-voice',{active,turn:audioGeneration+':'+turn}),()=>action('notice:Local transcription is busy; an audio chunk was dropped. Use a faster model or pause and correct the transcript.'));
  experienceFile=join(app.getPath('userData'),'experience-preferences.json');try{const stored=JSON.parse(readFileSync(experienceFile,'utf8'));experience={languages:languagePreferences(stored.languages),realtime:realtimeSettings(stored.realtime),preferredProvider:providerPreference(stored.preferredProvider),preferredModels:savedSelections(stored.preferredModels)};}catch{ /* safe independent defaults */ }
  uiFile=join(app.getPath('userData'),'ui-preferences.json');try{ui=overlayPreferences(JSON.parse(readFileSync(uiFile,'utf8')));}catch{ui={...overlayDefaults};}

@@ -28,7 +28,7 @@ The user interface is currently English. The localization framework is extensibl
 
 ## Automatic assistance
 
-Speech-pause replies are per-session opt-in and require text-sharing permission for online models. Energy VAD, a stable transcript, a question-like-text heuristic, debounce and cooldown are used. Default pause is 1 second, adjustable 0.6–3 seconds; cooldown defaults to 6 seconds, adjustable 3–30 seconds. New speech cancels stale automatic responses. Silence does not prove a complete question, and question detection can miss questions or trigger incorrectly. It is not Smart Turn, Jev or Laya integration. Manual Answer now and correction remain available.
+Speech-pause replies are per-session opt-in and require text-sharing permission for online models. Energy VAD, a stable transcript, a question-like-text heuristic, debounce and cooldown are used. The pause defaults to 1.5 seconds and is adjustable from 0.6 to 3 seconds. The cooldown defaults to 6 seconds and is adjustable from 3 to 30 seconds. Cueglass joins parts of a question split by a short pause and answers them together. If the interviewer keeps talking during an automatic answer, Cueglass stops and answers the full question after the interviewer pauses again. Silence does not prove a complete question, and question detection can miss questions or trigger incorrectly. It is not Smart Turn, Jev or Laya integration. Manual Answer now and correction remain available.
 
 ## Vision
 

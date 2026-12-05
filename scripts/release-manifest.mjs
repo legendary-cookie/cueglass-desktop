@@ -12,12 +12,12 @@ const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?wal
 const payload=walk(resolve(`release/${version}/win-unpacked`));
 const electron=JSON.parse(readFileSync('node_modules/electron/package.json','utf8')).version;
 const ffmpeg=readdirSync(dir).find(n=>/^ffmpeg-[0-9a-f]{40}-source\.tar\.gz$/.test(n));const ffmpegRev=ffmpeg?.slice(7,47);
-const bundled=['qwen3-asr-1.7b-q4_k','tiny-q5_1','base-q5_1','small-q5_1'];
+const bundled=['qwen3-asr-0.6b-q4_k','tiny-q5_1','base-q5_1','small-q5_1'];
 const models=JSON.parse(readFileSync('src/speech-catalog.json','utf8')).filter(m=>bundled.includes(m.id));
 const json=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));const crisp=json('bundled/qwen/manifest.json');const whisper=json('bundled/whisper/manifest.json');
 const need=(v,what)=>{if(!v)throw new Error('Missing '+what);return v;};
 const release={version,platform:'Windows x64',signed:false,installer:'per-user NSIS, zlib compression, no auto-launch',
- payloadFiles:payload.length,payloadBytes:payload.reduce((n,f)=>n+statSync(f).size,0),models,modelBytes:models.reduce((n,m)=>n+m.bytes,0),defaultModel:'qwen3-asr-1.7b-q4_k',
+ payloadFiles:payload.length,payloadBytes:payload.reduce((n,f)=>n+statSync(f).size,0),models,modelBytes:models.reduce((n,m)=>n+m.bytes,0),defaultModel:'qwen3-asr-0.6b-q4_k',
  runtime:{crispasr:need(crisp.runtimeVersion,'qwen runtimeVersion'),whisperCpp:need(whisper.runtimeVersion,'whisper runtimeVersion'),electron,jose:JSON.parse(readFileSync('node_modules/jose/package.json','utf8')).version,openccJs:JSON.parse(readFileSync('node_modules/opencc-js/package.json','utf8')).version},
  validation:`docs/VALIDATION.md (Release ${version} validation)`,
  assets:[asset(`Cueglass-Setup-${version}-x64.exe`),...(ffmpeg?[asset(ffmpeg)]:[]),asset(`electron-${electron}-source-and-patches.zip`)],

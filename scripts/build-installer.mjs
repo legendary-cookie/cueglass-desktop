@@ -8,7 +8,7 @@ const payload=resolve(`release/${version}/win-unpacked`);const root=resolve(oldF
 mkdirSync(root,{recursive:true});
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const catalog=JSON.parse(readFileSync('src/speech-catalog.json'));
-for(const model of catalog.filter(m=>(oldFixture?['base-q5_1']:['qwen3-asr-1.7b-q4_k','tiny-q5_1','base-q5_1','small-q5_1']).includes(m.id))){const bytes=readFileSync(join(payload,'resources/bundled',model.engine==='qwen3'?'qwen':'whisper',model.file));if(bytes.length!==model.bytes||sha(bytes)!==model.sha256)throw new Error('Bundled model verification failed: '+model.id);}
+for(const model of catalog.filter(m=>(oldFixture?['base-q5_1']:['qwen3-asr-0.6b-q4_k','tiny-q5_1','base-q5_1','small-q5_1']).includes(m.id))){const bytes=readFileSync(join(payload,'resources/bundled',model.engine==='qwen3'?'qwen':'whisper',model.file));if(bytes.length!==model.bytes||sha(bytes)!==model.sha256)throw new Error('Bundled model verification failed: '+model.id);}
 const cache=join(process.env.LOCALAPPDATA,'electron-builder','Cache','nsis-3.0.4.1');
 const nsis=readdirSync(cache).map(name=>join(cache,name,'Bin','makensis.exe')).find(p=>existsSync(p));if(!nsis)throw new Error('Verified electron-builder NSIS 3.0.4.1 compiler is unavailable.');
 if(!oldFixture){
