@@ -1,6 +1,6 @@
 # Build the source snapshot
 
-This repository holds the Cueglass source; the `v0.7.0` tag is the commit the 0.7.0 installer was built from. Private development history is excluded. (The `v0.6.0-source` tag is the clean snapshot published after the original 0.6.0 installer.)
+This repository holds the Cueglass source; the `v0.8.0` tag is the commit the 0.8.0 installer was built from. Private development history is excluded. (The `v0.6.0-source` tag is the clean snapshot published after the original 0.6.0 installer.)
 
 Use Windows x64, Node 22.12 or later, npm, and the Windows .NET Framework 4.x C# compiler. Clone this public repository and use your ordinary account. Never copy another app's credentials or commit your own secrets.
 

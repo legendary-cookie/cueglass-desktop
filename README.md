@@ -71,7 +71,7 @@ Pin locks movement; Top controls always-on-top. Light/Dark/High contrast, custom
 
 ## Source and build
 
-This repository includes the Cueglass 0.7.0 source, tests, build scripts, and installer source. See [building from source](docs/BUILD.md). Private development history, credentials, personal sessions and raw diagnostic evidence are excluded. The `v0.6.0` tag records the original installer/documentation release; `v0.6.0-source` identifies the subsequently authorized source snapshot. The original installer bytes are unchanged.
+This repository includes the Cueglass 0.8.0 source, tests, build scripts, and installer source. See [building from source](docs/BUILD.md). Private development history, credentials, personal sessions and raw diagnostic evidence are excluded. The `v0.6.0` tag records the original installer/documentation release; `v0.6.0-source` identifies the subsequently authorized source snapshot. The original installer bytes are unchanged.
 
 ## License
 
