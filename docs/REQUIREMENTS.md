@@ -12,9 +12,12 @@ These are **practical recommendations, not measured minimum specifications**:
 | --- | --- |
 | Fast / light practice | Modern x64 CPU with at least four logical cores, 8 GB system RAM, SSD storage |
 | Meeting app + Balanced/Small | 16 GB RAM or more and spare CPU capacity while the meeting runs; SSD recommended |
-| Best accuracy (Qwen3-ASR 1.7B, the default) | 6-core or better x64 CPU and 16 GB RAM recommended. While listening it uses about 1.9 GB of RAM and reserves 4.7 GB (Windows commit charge), so 8 GB PCs work only with little else open. Choose Balanced or Fast on older or slower PCs. |
+| Recommended (Qwen3-ASR 0.6B, the default) | 4-core or better x64 CPU and 8 GB RAM. While listening it uses about 1.2 GB of RAM and reserves 3.1 GB (Windows commit charge). Choose Balanced or Fast on older or slower PCs. |
+| Best accuracy (Qwen3-ASR 1.7B, optional 1.4 GiB download) | 6-core or better x64 CPU and 16 GB RAM recommended. While listening it uses about 1.9 GB of RAM and reserves 4.7 GB, so 8 GB PCs work only with little else open. |
+| Read screen text (OCR) | Runs on the CPU only when you read or watch a window: about 0.5 s for a 1100×900 window and about 3.5 s for a 2560-wide screen on the host below. Models add about 30 MB. |
 | GPU | Not required. All bundled speech runs on the CPU (Whisper: up to 4 threads; Qwen3-ASR: up to 4 threads); GPU capability is not used. |
-| Disk | Allow about 5 GB free to download and install. Measured for 0.7.0: installer 1.89 GB, installed app 2.23 GB (most of it the Qwen3-ASR model). Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
+| Microsoft Visual C++ runtime | Included. The Qwen speech engine and the screen text reader use the Microsoft Visual C++ 2015–2022 x64 runtime (14.50), shipped next to them in the app folder, so nothing extra needs installing and no administrator rights are needed. |
+| Disk | Allow about 3 GB free to download and install. Measured on 2026-12-05 (after 0.7.0): installer 1.09 GB, installed app 1.42 GB (0.7.0 with the 1.7B model: 1.89 GB and 2.23 GB). The optional Best accuracy model adds 1.4 GiB. Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
 | Network | Not needed for the three included Whisper presets or offline practice; needed for sign-in/catalog refresh/online answers/optional downloads. |
 
 No low-end hardware certification or universal real-time guarantee is claimed. If transcription lags, use Fast, reduce competing workload, and pause/correct if chunks are dropped. Installation includes the CPU runtime and weights; Python, FFmpeg CLI, Ollama and another local model service are not required for these presets.
@@ -32,6 +35,17 @@ Host: AMD Ryzen 7 9700X (8 cores / 16 logical processors), approximately 32 GB R
 | Higher accuracy / Small Q5_1 | 3.848 s | Intended words recovered; original punctuation retained |
 
 This easy English fixture does not establish a WER, accent/noise quality ranking, multilingual accuracy, code-switch performance or meeting end-to-end latency. GPU/PyTorch speed charts elsewhere are not equivalent. Local capture/chunking, speech-pause gating and online provider streaming add additional delay.
+
+## Qwen3-ASR 0.6B measurement (2026-12-05)
+
+Same host and runtime, Qwen3-ASR 0.6B Q4_K and 1.7B Q4_K measured back to back on the same 70 real clips (528 s of audio), model already loaded, nothing else running. Peak memory of the speech process: 0.6B 1.2 GB in use, 3.1 GB reserved; 1.7B 2.0 GB in use, 4.8 GB reserved.
+
+| Threads | Qwen3-ASR 0.6B | Qwen3-ASR 1.7B |
+| --- | ---: | ---: |
+| 4 | 6.6x real time (median 0.9 s per clip, slowest 6.3 s) | 3.8x (median 1.8 s, slowest 4.9 s) |
+| 2 | 4.9x (median 1.2 s, slowest 6.4 s) | 3.1x (median 2.0 s, slowest 6.1 s) |
+
+Not measured on other hardware.
 
 ## Qwen3-ASR 1.7B measurement (2026-12-04)
 

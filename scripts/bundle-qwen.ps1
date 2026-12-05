@@ -6,11 +6,11 @@ $downloads=Join-Path $destinationPath '_downloads'
 New-Item -ItemType Directory -Force -Path $downloads | Out-Null
 $runtimeUrl='https://github.com/CrispStrobe/CrispASR/releases/download/v0.8.55/crispasr-windows-x86_64-cpu.zip'
 $runtimeHash='f3b9643b7874e66cd366cda81d37d101677f18ab6e3a3255ff65dae19a439740'
-$catalog=Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\src\speech-catalog.json') -Raw | ConvertFrom-Json
-$models=@($catalog | Where-Object {$_.id -eq 'qwen3-asr-1.7b-q4_k'})
+$catalog=Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\src\speech-catalog.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$models=@($catalog | Where-Object {$_.id -eq 'qwen3-asr-0.6b-q4_k'})
 if($models.Count -ne 1){throw 'The curated Qwen model entry is required.'}
 $model=$models[0]
-if($model.file -ne 'qwen3-asr-1.7b-q4_k.gguf' -or $model.url -ne 'https://huggingface.co/cstr/qwen3-asr-1.7b-GGUF/resolve/674df5d44b50a63e7102a18895ed20e3f91de301/qwen3-asr-1.7b-q4_k.gguf' -or $model.sha256 -ne 'ec197cef7ccc589fdcae1becc3f4a3de119d0a41e790b898b519b1a048dad8d4' -or $model.bytes -ne 1490915200){throw 'Unexpected model source.'}
+if($model.file -ne 'qwen3-asr-0.6b-q4_k.gguf' -or $model.url -ne 'https://huggingface.co/cstr/qwen3-asr-0.6b-GGUF/resolve/58bd3202f835f46b24b17142cb503b0860c737a5/qwen3-asr-0.6b-q4_k.gguf' -or $model.sha256 -ne 'f63771c02dfa486d9399d41ab6ab8cd2d8ca24e077cd32130ea1f67f4fd8dade' -or $model.bytes -ne 631026336){throw 'Unexpected model source.'}
 function Get-Verified([string]$Url,[string]$Path,[string]$Hash,[string]$LocalFile) {
  if($LocalFile){$source=[IO.Path]::GetFullPath($LocalFile)}else{$source=$Path;if(!(Test-Path -LiteralPath $source)){Invoke-WebRequest -Uri $Url -OutFile $source}}
  if((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Hash){throw 'Artifact checksum mismatch. File will not be executed or packaged.'}

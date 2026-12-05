@@ -1,6 +1,8 @@
 # Offline speech presets
 
-**Best accuracy (default): Qwen3-ASR 1.7B.** Bundled since 2026-12-04. It runs locally through the included **CrispASR 0.8.55 CPU runtime** (MIT) as a background process that listens only on 127.0.0.1, needs a random per-run key, starts when you start listening and closes when you pause, stop or quit. Weights: `qwen3-asr-1.7b-q4_k.gguf` (Apache-2.0, 1,490,915,200 bytes, SHA-256 `ec197cef7ccc589fdcae1becc3f4a3de119d0a41e790b898b519b1a048dad8d4`, from `cstr/qwen3-asr-1.7b-GGUF` revision `674df5d4`). It made the fewest mistakes in our tests (see [Expanded benchmark](#expanded-benchmark-1162-clips-71-accent-groups-13-models-plus-jais-asr-on-arabic-2026-12-04)); requirements are in [REQUIREMENTS.md](REQUIREMENTS.md).
+**Recommended (default): Qwen3-ASR 0.6B.** Bundled since 2026-12-05; the installer is about 0.9 GB smaller than with the 1.7B model. Weights: `qwen3-asr-0.6b-q4_k.gguf` (Apache-2.0, 631,026,336 bytes, SHA-256 `f63771c02dfa486d9399d41ab6ab8cd2d8ca24e077cd32130ea1f67f4fd8dade`, from `cstr/qwen3-asr-0.6b-GGUF` revision `58bd3202`). It makes a few more mistakes than the 1.7B model (most in Russian and Cantonese; see the Q4_K row in the [Expanded benchmark](#expanded-benchmark-1162-clips-71-accent-groups-13-models-plus-jais-asr-on-arabic-2026-12-04)) and needs about 1.2 GB of RAM while listening instead of about 2 GB.
+
+**Best accuracy (optional download): Qwen3-ASR 1.7B.** Bundled as the default from 2026-12-04 to 0.7.0; now downloaded once from Speech presets. It runs locally through the included **CrispASR 0.8.55 CPU runtime** (MIT) as a background process that listens only on 127.0.0.1, needs a random per-run key, starts when you start listening and closes when you pause, stop or quit. Download: `qwen3-asr-1.7b-q4_k.gguf` (Apache-2.0, 1,490,915,200 bytes, SHA-256 `ec197cef7ccc589fdcae1becc3f4a3de119d0a41e790b898b519b1a048dad8d4`, from `cstr/qwen3-asr-1.7b-GGUF` revision `674df5d4`). It made the fewest mistakes in our tests (see [Expanded benchmark](#expanded-benchmark-1162-clips-71-accent-groups-13-models-plus-jais-asr-on-arabic-2026-12-04)); requirements are in [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Set the speech language when you can.** With an explicit language Qwen3-ASR scored 10.1% / 3.0% / 7.2% / 2.2% / 7.1% / 14.4% / 57.6% (en / Mandarin / Cantonese / es / fr / ru / ar, 70-clip subset); with Auto it detects the language itself and scored 10.7% / 15.8% / 9.1% / 2.2% / 7.1% / 18.3% / 61.8%. In Auto mode it occasionally writes an English translation instead of the original words (2 of 40 non-Latin-script clips in that run).
 
@@ -13,7 +15,7 @@ The Whisper presets below run through the included official **whisper.cpp 1.9.2 
 | Accent mode | `small-q5_1` / `ggml-small-q5_1.bin` | 244 million | 190,085,487 | Use for strong accents, dialects and technical words. About 3x slower than Balanced; no guarantee on every utterance. |
 | Whisper large (optional download) | `large-v3-turbo-q5_0` / `ggml-large-v3-turbo-q5_0.bin` | 809 million | 574,041,195 | Not bundled. Downloaded from the pinned revision and hash-checked when you click it. Needs a fast CPU and about 1 GB RAM. |
 
-The three bundled presets are **multilingual**, not `.en` variants. Total weights: **281,945,785 bytes** (about 269 MiB). They are included in the installer, available immediately offline and hash-checked on selection. A clean profile starts on Best accuracy (Qwen3-ASR); without the Qwen files it falls back to Balanced. Your explicit saved choices are retained during upgrades.
+The three bundled presets are **multilingual**, not `.en` variants. Total weights: **281,945,785 bytes** (about 269 MiB). They are included in the installer, available immediately offline and hash-checked on selection. A clean profile starts on Recommended (Qwen3-ASR 0.6B); without the Qwen files it falls back to Balanced. Your explicit saved choices are retained during upgrades.
 
 ## What results to expect
 
@@ -79,7 +81,7 @@ What this means: Balanced is good enough for English with common accents, Chines
 | **All 28** | **25%** | **18%** | **11%** | **9%** | **9%** |
 | Time per clip (avg) | 1.6 s | 5.4 s | 23.1 s | 0.95 s | 0.13 s |
 
-Qwen3-ASR made the fewest mistakes overall at Balanced-like speed on CPU, writes Simplified Chinese and punctuation by itself, and is the best on accented English by a wide margin. Russian errors are mostly formatting ("Wi-Fi" vs "wifi", "седьмым" vs "7-м"). This first test used Qwen3-ASR-0.6B; the app now ships the 1.7B model (see the top of this page).
+Qwen3-ASR made the fewest mistakes overall at Balanced-like speed on CPU, writes Simplified Chinese and punctuation by itself, and is the best on accented English by a wide margin. Russian errors are mostly formatting ("Wi-Fi" vs "wifi", "седьмым" vs "7-м"). This first test used Qwen3-ASR-0.6B Q8_0 through llama.cpp; the app ships the same model as Q4_K through CrispASR (see the top of this page).
 
 ### Expanded benchmark: 1,162 clips, 71 accent groups, 13 models plus Jais-ASR on Arabic (2026-12-04)
 
@@ -102,6 +104,7 @@ Error rate by language (lower is better; – means the model does not support th
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Qwen3-ASR-1.7B** | **13.2%** | 6.3% | **6.9%** | 3.5% | 9.2% | 11.8% | 56.2% |
 | Qwen3-ASR-0.6B | 14.8% | 7.5% | 9.7% | 4.2% | 11.6% | 19.8% | 60.7% |
+| Qwen3-ASR-0.6B Q4_K (CrispASR, the bundled default since 2026-12-05) | 14.4% | 8.8% | 9.5% | 5.4% | 13.6% | 18.5% | 63.4% |
 | Rumble-2-Flash | 14.7% | 22.8% | 29.5% | 4.0% | 10.6% | 18.1% | 58.5% |
 | Cohere Transcribe | 16.6% | 32.6% | 22.7% | **2.1%** | **7.1%** | – | 54.0% |
 | Whisper large-v3-turbo (Best accuracy preset) | 17.1% | 28.3% | 17.3% | 2.2% | 8.0% | 12.2% | 51.2% |
@@ -131,11 +134,12 @@ Speed on CPU only (70 clips, 10 per language, 528 s of audio, 4 threads, nothing
 | Whisper base Q5_1 (Balanced) | CrispASR | 4.7x | 0.86 s | 12.7 s |
 | Qwen3-ASR-0.6B Q8_0 | llama.cpp | 4.2x | 1.43 s | 6.2 s |
 | Qwen3-ASR-1.7B Q4_K | CrispASR | 2.7x | 2.30 s | 12.5 s |
+| Qwen3-ASR-0.6B Q4_K (bundled default, measured 2026-12-05; 1.7B measured 3.8x in the same session) | CrispASR | 6.6x | 0.93 s | 6.3 s |
 | Whisper small Q5_1 (Accent mode) | CrispASR | 2.1x | 3.14 s | 16.3 s |
 
 On the GPU (Vulkan), Qwen3-ASR-1.7B ran at 31x and Qwen3-ASR-0.6B at 66x real time, measured while other tests shared the CPU.
 
-**Conclusion.** Qwen3-ASR-1.7B is the best all-rounder: lowest or near-lowest error in English, Mandarin, Cantonese, Spanish, French and Russian, and on four CPU threads it is faster than today's Accent mode while making fewer mistakes in every language: about half as many in Spanish, French and Russian, a fifth as many in Mandarin. Qwen3-ASR-0.6B would suit slower computers (Balanced-like speed with far fewer errors), but the app ships only the 1.7B model; slower PCs use the Whisper presets. Arabic is the exception: Qwen3-ASR-1.7B is mid-pack there (56%) and Jais-ASR is clearly better (40.5%). Specialists win single languages (Jais-ASR for Arabic, GigaAM-v4 for Russian, FireRedASR2 for Mandarin, Cohere Transcribe for Spanish and French) but none covers all six. Integrated on 2026-12-04 as the bundled default (see the top of this page). The shipped portable CPU runtime gave the same results on all 1,162 clips within about a point (en 13.4%, Mandarin 6.4%, Cantonese 6.9%, es 3.8%, fr 9.2%, ru 13.1%, ar 57.0%).
+**Conclusion.** Qwen3-ASR-1.7B is the best all-rounder: lowest or near-lowest error in English, Mandarin, Cantonese, Spanish, French and Russian, and on four CPU threads it is faster than today's Accent mode while making fewer mistakes in every language: about half as many in Spanish, French and Russian, a fifth as many in Mandarin. Qwen3-ASR-0.6B suits slower computers (Balanced-like speed with far fewer errors). Since 2026-12-05 the installer ships the 0.6B model (Q4_K, run through CrispASR on the same 1,162 clips: en 14.4%, Mandarin 8.8%, Cantonese 9.5%, es 5.4%, fr 13.6%, ru 18.5%, ar 63.4%) and offers the 1.7B model as a download. Arabic is the exception: Qwen3-ASR-1.7B is mid-pack there (56%) and Jais-ASR is clearly better (40.5%). Specialists win single languages (Jais-ASR for Arabic, GigaAM-v4 for Russian, FireRedASR2 for Mandarin, Cohere Transcribe for Spanish and French) but none covers all six. Integrated on 2026-12-04 as the bundled default (see the top of this page). The shipped portable CPU runtime gave the same results on all 1,162 clips within about a point (en 13.4%, Mandarin 6.4%, Cantonese 6.9%, es 3.8%, fr 9.2%, ru 13.1%, ar 57.0%).
 
 Not tested to the end: Phonon-2.5 (English, Spanish, French and Russian only), Hojo-ASR-Multi-V1 (Spanish and French only, about 19 s per clip on CPU), GigaAM-Multilingual-v2 and omniASR-CTC-1B. They were downloaded and transcribe correctly in spot checks, but cannot be the default for a six-language app, so the full runs were stopped. Gaps in the test set: no Taiwan Mandarin, Saudi Arabic or Spain-only Spanish data was available without sign-in; some EdAcc groups have only 6–10 clips; each L2-ARCTIC group is one speaker.
 

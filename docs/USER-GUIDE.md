@@ -28,11 +28,17 @@ The user interface is currently English. The localization framework is extensibl
 
 ## Automatic assistance
 
-Speech-pause replies are per-session opt-in and require text-sharing permission for online models. Energy VAD, a stable transcript, a question-like-text heuristic, debounce and cooldown are used. Default pause is 1 second, adjustable 0.6–3 seconds; cooldown defaults to 6 seconds, adjustable 3–30 seconds. New speech cancels stale automatic responses. Silence does not prove a complete question, and question detection can miss questions or trigger incorrectly. It is not Smart Turn, Jev or Laya integration. Manual Answer now and correction remain available.
+Speech-pause replies are per-session opt-in and require text-sharing permission for online models. Energy VAD, a stable transcript, a question-like-text heuristic, debounce and cooldown are used. The pause defaults to 1.5 seconds and is adjustable from 0.6 to 3 seconds. The cooldown defaults to 6 seconds and is adjustable from 3 to 30 seconds. Cueglass joins parts of a question split by a short pause and answers them together. If the interviewer keeps talking during an automatic answer, Cueglass stops and answers the full question after the interviewer pauses again. Silence does not prove a complete question, and question detection can miss questions or trigger incorrectly. It is not Smart Turn, Jev or Laya integration. Manual Answer now and correction remain available.
 
 ## Vision
 
-Screen capture is manual and separate from audio. Choose a permitted window/region, inspect the preview, and remove it if inappropriate before sending. Automatic screen capture is off. Send only to selected models with recognized image-input capability, with explicit sharing consent. Unsupported model/capture/size selections are rejected. Provider privacy and usage costs apply; real screen transmission was not used in development tests.
+**Add image** captures a preview for a manual answer. Choose a permitted window or screen, review or crop the image, and allow sharing before sending it to a model with image input. Provider privacy and usage costs apply.
+
+Open **Screen**, pick a window or display, and select **Read screen text** to run OCR on this PC. Review or edit the text before sharing. **Clear** removes the current text.
+
+**Send screen text with answers** starts unchecked and resets when you choose a different source. When it and session text sharing are enabled, the selected online providers receive the screen text with answers. The OCR capture image stays on this PC. This works with text-only models such as DeepSeek.
+
+With **Watch this window** and screen text sharing enabled, Cueglass reads the selected source again just before each manual or automatic answer. If the read fails or times out, Cueglass shows a notice and can use the text already in the box. Stopping audio leaves watching enabled. Untick **Watch this window** to stop the refreshes.
 
 ## Overlay, appearance and shortcuts
 

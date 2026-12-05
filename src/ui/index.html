@@ -43,6 +43,15 @@
    <div class="capture-banner glance-capture"><span id="capture-icon">◌</span><div><strong id="capture-title">Capture exclusion requested</strong><p id="capture-note">Check your meeting app’s share preview before use.</p></div></div>
    <section id="capture-picker" hidden><label for="capture-source">Choose what to capture locally</label><select id="capture-source"></select><div class="button-row"><button id="capture-now">Capture preview</button><button id="capture-cancel">Cancel</button></div><p class="muted">Screen previews include the selected monitor. Crop to a region before sharing. Closed/minimized/protected windows may be unavailable.</p></section>
    <section id="image-panel" hidden><canvas id="image-preview" aria-label="Captured image preview"></canvas><p id="image-info" class="muted"></p><div class="button-row"><button id="crop-image">Crop region</button><button id="remove-image">Remove image</button></div><label class="check"><input id="share-image" type="checkbox"> I reviewed this image and allow the selected vision models to receive it when I press Answer now.</label><details class="info-disclosure"><summary aria-label="More information">ⓘ Info</summary><p class="muted">Images stay in memory, are excluded from session exports, and are never included in automatic answers. Provider requests may incur image usage charges.</p></details></section>
+   <details id="screen-panel">
+    <summary>Screen <span id="screen-watching" class="status-pill" role="status" hidden></span></summary>
+    <label for="screen-source">Window or screen</label><select id="screen-source"><option value="">Select a window or screen</option></select>
+    <div class="button-row"><button id="read-screen" disabled>Read screen text</button><button id="clear-screen">Clear</button></div>
+    <label class="check"><input id="watch-screen" type="checkbox" disabled> Watch this window</label>
+    <label class="check"><input id="share-screen" type="checkbox" disabled> Send screen text with answers</label>
+    <label for="screen-text">Screen text</label><textarea id="screen-text" rows="3" maxlength="8000"></textarea>
+    <p id="screen-info" class="muted" role="status"></p>
+   </details>
    <section id="answers" class="answers" aria-label="Streaming answers" aria-live="off"><div class="answer-placeholder"><div class="cue-lines"><i></i><i></i><i></i></div><h3>Answers appear here</h3><p>Select one or more models. Enable speech-pause answers for hands-free replies, or choose Answer now after adding a transcript.</p></div></section>
    <details id="conversation-details" class="conversation-drawer">
     <summary>Conversation & optional prompt <span id="conversation-count">No transcript yet</span></summary>

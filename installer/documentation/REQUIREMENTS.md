@@ -12,9 +12,12 @@ These are **practical recommendations, not measured minimum specifications**:
 | --- | --- |
 | Fast / light practice | Modern x64 CPU with at least four logical cores, 8 GB system RAM, SSD storage |
 | Meeting app + Balanced/Accent mode | 16 GB RAM or more and spare CPU capacity while the meeting runs; SSD recommended |
-| Best accuracy (Qwen3-ASR 1.7B, default) | 6-core x64 CPU and 16 GB RAM; it uses about 2 GB in use and reserves 4.7 GB. Measured 4.7x faster than real time on 4 threads of a Ryzen 7 9700X |
+| Recommended (Qwen3-ASR 0.6B, default) | 4-core x64 CPU and 8 GB RAM; it uses about 1.2 GB in use and reserves 3.1 GB. Measured 6.6x faster than real time on 4 threads of a Ryzen 7 9700X |
+| Best accuracy (Qwen3-ASR 1.7B, optional download) | 6-core x64 CPU and 16 GB RAM; it uses about 2 GB in use and reserves 4.7 GB. Measured 3.8x faster than real time on 4 threads of the same CPU |
+| Read screen text (OCR) | Runs on the CPU only when you read or watch a window; about 0.5 s for a typical window and 3.5 s for a 2560-wide screen on the same CPU |
 | GPU | Not required. Transcription is CPU-only (Whisper up to 4 threads; Qwen3-ASR uses the same thread cap); GPU capability is not used automatically. |
-| Disk | Allow about 5 GB free to download and install. Measured for 0.7.0: installer 1.89 GB, installed app 2.23 GB (most of it the Qwen3-ASR model). Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
+| Microsoft Visual C++ runtime | Included. The Qwen speech engine and the screen text reader use the Microsoft Visual C++ 2015–2022 x64 runtime (14.50), shipped next to them in the app folder, so nothing extra needs installing and no administrator rights are needed. |
+| Disk | Allow about 3 GB free to download and install. Measured on 2026-12-05 (after 0.7.0): installer 1.09 GB, installed app 1.42 GB (0.7.0 with the 1.7B model: 1.89 GB and 2.23 GB). The optional Best accuracy model adds 1.4 GiB. Optional downloads/exports need additional space. Exact installer and installed-payload sizes are in the release manifest. |
 | Network | Not needed for the four included speech presets or offline practice; needed for sign-in/catalog refresh/online answers/optional downloads. |
 
 No low-end hardware certification or universal real-time guarantee is claimed. If transcription lags, use Fast, reduce competing workload, and pause/correct if chunks are dropped. Installation includes the CPU runtime and weights; Python, FFmpeg CLI, Ollama and another local model service are not required for these presets.

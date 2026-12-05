@@ -12,7 +12,10 @@ export class Runner {
  reserveProbe(consent?:ProbeConsent):void {if(!consent||consent.shareText!==true||consent.allowPaid!==true)throw new Error('Allow session sharing and paid requests before a one-token probe.');if(!Number.isInteger(consent.maxRequests)||consent.maxRequests<1||consent.maxRequests>100||this.requestCount>=consent.maxRequests)throw new Error('Session request limit reached.');this.requestCount++;}
  cancel():void {this.generation++;this.controller?.abort();this.running=false;this.last='';}
  async start(request:AssistRequest):Promise<string> {
-  validateRequest(request);if(request.image){validateImage(request.image);if(request.shareImage!==true)throw new Error('Review the image and allow sharing before sending it.');if(request.selections.some(s=>s.provider==='practice'))throw new Error('Offline practice cannot analyze images.');}const chosen=route(request.selections,request.allowPaid);
+  validateRequest(request);
+  if(request.screenText!==undefined&&(typeof request.screenText!=='string'||request.screenText.length>8000))throw new Error('Screen text must be a string of at most 8,000 characters.');
+  if(request.screenText&&(request.shareScreen!==true||request.shareText!==true))throw new Error('Allow screen text and session text sharing before sending screen text.');
+  if(request.image){validateImage(request.image);if(request.shareImage!==true)throw new Error('Review the image and allow sharing before sending it.');if(request.selections.some(s=>s.provider==='practice'))throw new Error('Offline practice cannot analyze images.');}const chosen=route(request.selections,request.allowPaid);
   if(chosen.some(s=>s.provider!=='practice')&&request.shareText!==true)throw new Error('Allow selected providers to receive this session text first.');
   if(chosen.some(s=>!this.known(s)))throw new Error('Connect each selected provider and choose an available model.');
   const key=normalize(request.question);if(this.running&&key===this.last)throw new Error('This question is already being answered.');
@@ -20,7 +23,7 @@ export class Runner {
   if(this.requestCount+reserved>request.maxRequests)throw new Error('Session request limit reached. Increase it deliberately in Controls.');
   this.cancel();this.running=true;this.last=key;const generation=this.generation;const run=randomUUID();const controller=new AbortController();this.controller=controller;
   this.requestCount+=reserved;
-  const prompt=languagePrompt(request.answerLanguage)+'\n'+capContext(request.question,request.context,request.transcript,request.maxContext,request.profile);
+  const prompt=languagePrompt(request.answerLanguage)+'\n'+capContext(request.question,request.context,request.transcript,request.maxContext,request.profile,request.screenText);
   // Queue after returning the run ID so the renderer can attach to it.
   setTimeout(()=>void this.execute(run,generation,controller,request,chosen,prompt),0);return run;
  }

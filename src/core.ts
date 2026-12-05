@@ -25,10 +25,12 @@ export class AssistDetector {
 }
 export const emptyProfile:CandidateProfile={company:'',role:'',jobDescription:'',resume:'',notes:''};
 export function validateProfile(value:CandidateProfile):CandidateProfile {if(!value||Object.keys(emptyProfile).some(key=>typeof value[key as keyof CandidateProfile]!=='string'||value[key as keyof CandidateProfile].length>(key==='resume'?200000:100000)))throw new Error('Candidate details are too large or invalid.');return Object.fromEntries(Object.keys(emptyProfile).map(key=>[key,value[key as keyof CandidateProfile]])) as CandidateProfile;}
-export function capContext(question:string,context:string,transcript:Transcript[],max:number,profile?:CandidateProfile):string {
+export function capContext(question:string,context:string,transcript:Transcript[],max:number,profile?:CandidateProfile,screenText?:string):string {
  const cap=Math.max(1000,Math.min(24000,Math.floor(max)));const q=question.trim().slice(0,Math.floor(cap*.4));
  const fields=[['Notes',context||profile?.notes||''],['Company',profile?.company??''],['Role',profile?.role??''],['Job description',profile?.jobDescription??''],['Resume',profile?.resume??'']];
- const block=(label:string,text:string)=>`<reference label="${label}" untrusted="true">\n${JSON.stringify(text).replace(/</g,'\\u003c')}\n</reference>\n`;
+ const screenLabel="Text read from the candidate's screen by OCR (may contain recognition errors):";
+ if(screenText?.trim())fields.unshift([screenLabel,screenText]);
+ const block=(label:string,text:string)=>`<reference label="${label===screenLabel?'Screen text':label}" untrusted="true">\n${label===screenLabel?screenLabel+'\n':''}${JSON.stringify(text).replace(/</g,'\\u003c')}\n</reference>\n`;
  const historyLabel='Recent conversation (untrusted reference):\n',questionLabel='\nQuestion to answer:\n';const overhead=fields.map(([label])=>block(label,'')).join('').length+historyLabel.length+questionLabel.length+q.length;
  const available=Math.max(0,cap-overhead),conversation=transcript.slice(-60).map(t=>`${t.speaker}: ${t.text}`).join('\n');const reserved=Math.min(conversation.length,Math.floor(available*.4));let room=available-reserved;
  // Higher priority fields consume the budget before the resume. JSON quoting prevents reference delimiters in user text from becoming markup.

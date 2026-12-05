@@ -6,7 +6,7 @@ $downloads=Join-Path $destinationPath '_downloads'
 New-Item -ItemType Directory -Force -Path $downloads | Out-Null
 $runtimeUrl='https://github.com/ggml-org/whisper.cpp/releases/download/v1.9.2/whisper-bin-x64.zip'
 $runtimeHash='49dcc16de826f20bd53d44f947a1ae49dfa81f86cad67a64d80820cb192d674a'
-$catalog=Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\src\speech-catalog.json') -Raw | ConvertFrom-Json
+$catalog=Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\src\speech-catalog.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $models=@($catalog | Where-Object {$_.id -in @('tiny-q5_1','base-q5_1','small-q5_1')})
 if($models.Count -ne 3){throw 'Three curated multilingual model entries are required.'}
 function Get-Verified([string]$Url,[string]$Path,[string]$Hash) {
