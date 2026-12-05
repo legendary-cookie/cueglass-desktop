@@ -40,6 +40,7 @@ import { trayCommands,toggleTray,closeToTray } from './tray-controls';
 import { shortcutDefaults, shortcutPreferences, rebind, recoveryCandidates } from './shortcuts';
 import type { Shortcuts, ShortcutAction } from './shortcuts';
 import { CaptureControl,emptyProfile,validateProfile } from './core';
+import { ScreenOcr } from './ocr';
 
 import type { AssistRequest, Model, ProviderId, Status, ProviderConfig, ProviderRegion, ProbeConsent, CandidateProfile } from './shared';
 
@@ -53,6 +54,20 @@ const audio=new CaptureControl();const catalogs=new Map<ProviderId,Model[]>();co
 
 let nativeAudio:NativeAudio;let modelManager:ModelManager;let audioChoice:AudioSelection={kind:'microphone',id:'default'};let audioCatalog:AudioSource[]=[];let nativeQueued=false;let visionBusy=false;let audioGeneration=0;
 function resource(...parts:string[]):string{return join(app.isPackaged?process.resourcesPath:process.cwd(),'bundled',...parts);}
+const screenOcr=new ScreenOcr(resource('ocr'));let screenReadBusy=false;
+function captureKind(id:string):'window'|'screen' {
+ if(typeof id!=='string'||! /^(window|screen):[a-zA-Z0-9:.-]{1,100}$/.test(id))throw new Error('Select an available window or screen.');
+ return id.startsWith('window:')?'window':'screen';
+}
+function externalCaptureSource(source:Electron.DesktopCapturerSource):boolean {
+ return source.name!=='Cueglass'&&!source.id.startsWith('window:'+window.getNativeWindowHandle().readBigUInt64LE().toString()+':')&&!/^window:[^:]+:1$/.test(source.id);
+}
+async function captureThumbnail(id:string,kind:'window'|'screen',width:number,height:number):Promise<Electron.DesktopCapturerSource> {
+ const sources=await desktopCapturer.getSources({types:[kind],thumbnailSize:{width,height},fetchWindowIcons:false});
+ const source=sources.find(s=>s.id===id&&externalCaptureSource(s));
+ if(!source||source.thumbnail.isEmpty())throw new Error('This window cannot be captured. It may be closed, minimized or protected.');
+ return source;
+}
 function whisperSettings(){return {whisperExe:vault.data.settings.whisperExe||resource('whisper','whisper-cli.exe'),whisperModel:storedSpeechModel()??defaultSpeechModel()};}
 // A model chosen in an older version can be gone after an upgrade (0.7.0 bundled Qwen3-ASR 1.7B); fall back to the bundled default instead of failing.
 function storedSpeechModel():string|undefined{const stored=vault.data.settings.whisperModel;return stored&&existsSync(stored)?stored:undefined;}
@@ -265,8 +280,19 @@ app.whenReady().then(async()=>{
  handle('experience',(patch:ExperiencePatch)=>{if(!patch||typeof patch!=='object')throw new Error('Invalid language/realtime settings.');const languageNext=languagePreferences(patch.languages,experience.languages);if(audio.state==='recording'&&(languageNext.speechLanguage!==experience.languages.speechLanguage||languageNext.mixedSpeech!==experience.languages.mixedSpeech))throw new Error('Pause audio before changing speech language.');experience={...experience,languages:languagePreferences(patch.languages,experience.languages),realtime:realtimeSettings(patch.realtime,experience.realtime)};writeFileSync(experienceFile,JSON.stringify(experience),'utf8');changed();});
  handle('save-selection',(selection:Selection,primary=true)=>{const validated=savedSelections({[selection?.provider]:selection});if(!Object.hasOwn(validated,selection?.provider))throw new Error('Invalid model preference.');experience.preferredModels={...experience.preferredModels,...validated};if(primary===true)experience.preferredProvider=selection.provider;writeFileSync(experienceFile,JSON.stringify(experience),'utf8');changed();});
 
- handle('capture-sources',async()=>{const sources=await desktopCapturer.getSources({types:['window','screen'],thumbnailSize:{width:0,height:0},fetchWindowIcons:false});return sources.filter(s=>s.name!=='Cueglass'&&!s.id.startsWith('window:'+window.getNativeWindowHandle().readBigUInt64LE().toString()+':')).map(s=>({id:s.id,name:s.name,kind:s.id.startsWith('window:')?'window':'screen'}));});
- handle('capture-image',async(id:string)=>{if(visionBusy)throw new Error('A capture is already in progress.');if(typeof id!=='string'||! /^(window|screen):[a-zA-Z0-9:.-]{1,100}$/.test(id))throw new Error('Select an available window or screen.');visionBusy=true;try{const sources=await desktopCapturer.getSources({types:[id.startsWith('window:')?'window':'screen'],thumbnailSize:{width:1920,height:1080},fetchWindowIcons:false});const source=sources.find(s=>s.id===id&&s.name!=='Cueglass');if(!source||source.thumbnail.isEmpty())throw new Error('This window cannot be captured. It may be closed, minimized or protected.');const size=source.thumbnail.getSize();const bytes=source.thumbnail.toJPEG(88);const preview={dataUrl:'data:image/jpeg;base64,'+bytes.toString('base64'),width:size.width,height:size.height};validateImage(preview);return preview;}finally{visionBusy=false;}});
+ handle('capture-sources',async()=>{const sources=await desktopCapturer.getSources({types:['window','screen'],thumbnailSize:{width:0,height:0},fetchWindowIcons:false});return sources.filter(externalCaptureSource).map(s=>({id:s.id,name:s.name,kind:s.id.startsWith('window:')?'window':'screen'}));});
+ handle('capture-image',async(id:string)=>{if(visionBusy)throw new Error('A capture is already in progress.');const kind=captureKind(id);visionBusy=true;try{const {thumbnail}=await captureThumbnail(id,kind,1920,1080);const size=thumbnail.getSize();const bytes=thumbnail.toJPEG(88);const preview={dataUrl:'data:image/jpeg;base64,'+bytes.toString('base64'),width:size.width,height:size.height};validateImage(preview);return preview;}finally{visionBusy=false;}});
+ handle('read-screen',async(id:string)=>{
+  if(screenReadBusy)throw new Error('A screen text read is already in progress.');
+  const kind=captureKind(id);screenReadBusy=true;
+  try{
+   const {size,scaleFactor}=screen.getPrimaryDisplay(),w=size.width*scaleFactor,h=size.height*scaleFactor,scale=Math.min(1,3840/w,2160/h);
+   const {thumbnail,name}=await captureThumbnail(id,kind,Math.round(w*scale),Math.round(h*scale));
+   const {width,height}=thumbnail.getSize(1);
+   const {text,ms}=await screenOcr.read({width,height,bgra:thumbnail.toBitmap({scaleFactor:1})});
+   return {text,ms,width,height,name};
+  }finally{screenReadBusy=false;}
+ });
 
  handle('sign-in',async(id?:string)=>{runner.cancel();const r=await auth.signIn(id);await refresh();return r;});
 
@@ -346,4 +372,4 @@ app.on('second-instance',()=>{if(window){recover();}});
 app.on('before-quit',()=>{quitting=true;stopQwen();});
 app.on('window-all-closed',()=>{if(quitting||!tray||tray.isDestroyed())app.quit();});
 
-app.on('will-quit',()=>{clearTimeout(recoveryTimer);clearTimeout(geometryTimer);modelManager?.cancel();nativeAudio?.stop();stopQwen();tray?.destroy();globalShortcut.unregisterAll();transcriptionProcess?.kill();});
+app.on('will-quit',()=>{void screenOcr.dispose().catch(()=>{});clearTimeout(recoveryTimer);clearTimeout(geometryTimer);modelManager?.cancel();nativeAudio?.stop();stopQwen();tray?.destroy();globalShortcut.unregisterAll();transcriptionProcess?.kill();});

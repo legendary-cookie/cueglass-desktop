@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "jose": "^6.1.0",
+    "onnxruntime-node": "1.31.1",
     "opencc-js": "1.4.2"
   },
   "build": {
@@ -46,13 +47,29 @@
     },
     "files": [
       "dist/**",
-      "package.json"
+      "package.json",
+      "node_modules/onnxruntime-node/package.json",
+      "node_modules/onnxruntime-node/dist/**",
+      "node_modules/onnxruntime-node/lib/**",
+      "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime_binding.node",
+      "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime.dll",
+      "node_modules/onnxruntime-common/**",
+      "!**/node_modules/!(jose|opencc-js|onnxruntime-node|onnxruntime-common){,/**}",
+      "!**/node_modules/onnxruntime-node/!(package.json|dist|lib|bin){,/**}",
+      "!**/node_modules/onnxruntime-node/bin/!(napi-v6){,/**}",
+      "!**/node_modules/onnxruntime-node/bin/napi-v6/!(win32){,/**}",
+      "!**/node_modules/onnxruntime-node/bin/napi-v6/win32/!(x64){,/**}",
+      "!**/node_modules/onnxruntime-node/bin/napi-v6/win32/x64/!(onnxruntime_binding.node|onnxruntime.dll){,/**}"
     ],
     "win": {
       "target": "dir",
       "signAndEditExecutable": false
     },
     "asar": true,
+    "asarUnpack": [
+      "**/*.node",
+      "**/onnxruntime.dll"
+    ],
     "extraResources": [
       {
         "from": "bundled/whisper",
@@ -74,6 +91,16 @@
           "*.gguf",
           "LICENSE*.txt",
           "THIRD_PARTY_NOTICES*.txt",
+          "manifest.json"
+        ]
+      },
+      {
+        "from": "bundled/ocr",
+        "to": "bundled/ocr",
+        "filter": [
+          "*.onnx",
+          "dict.txt",
+          "LICENSE*.txt",
           "manifest.json"
         ]
       },

@@ -32,7 +32,13 @@ Speech-pause replies are per-session opt-in and require text-sharing permission 
 
 ## Vision
 
-Screen capture is manual and separate from audio. Choose a permitted window/region, inspect the preview, and remove it if inappropriate before sending. Automatic screen capture is off. Send only to selected models with recognized image-input capability, with explicit sharing consent. Unsupported model/capture/size selections are rejected. Provider privacy and usage costs apply; real screen transmission was not used in development tests.
+**Add image** captures a preview for a manual answer. Choose a permitted window or screen, review or crop the image, and allow sharing before sending it to a model with image input. Provider privacy and usage costs apply.
+
+Open **Screen**, pick a window or display, and select **Read screen text** to run OCR on this PC. Review or edit the text before sharing. **Clear** removes the current text.
+
+**Send screen text with answers** starts unchecked and resets when you choose a different source. When it and session text sharing are enabled, the selected online providers receive the screen text with answers. The OCR capture image stays on this PC. This works with text-only models such as DeepSeek.
+
+With **Watch this window** and screen text sharing enabled, Cueglass reads the selected source again just before each manual or automatic answer. If the read fails or times out, Cueglass shows a notice and can use the text already in the box. Stopping audio leaves watching enabled. Untick **Watch this window** to stop the refreshes.
 
 ## Overlay, appearance and shortcuts
 
