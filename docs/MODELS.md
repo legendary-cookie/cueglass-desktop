@@ -134,6 +134,7 @@ Speed on CPU only (70 clips, 10 per language, 528 s of audio, 4 threads, nothing
 | Whisper base Q5_1 (Balanced) | CrispASR | 4.7x | 0.86 s | 12.7 s |
 | Qwen3-ASR-0.6B Q8_0 | llama.cpp | 4.2x | 1.43 s | 6.2 s |
 | Qwen3-ASR-1.7B Q4_K | CrispASR | 2.7x | 2.30 s | 12.5 s |
+| Qwen3-ASR-0.6B Q4_K (bundled default, measured 2026-12-05; 1.7B measured 3.8x in the same session) | CrispASR | 6.6x | 0.93 s | 6.3 s |
 | Whisper small Q5_1 (Accent mode) | CrispASR | 2.1x | 3.14 s | 16.3 s |
 
 On the GPU (Vulkan), Qwen3-ASR-1.7B ran at 31x and Qwen3-ASR-0.6B at 66x real time, measured while other tests shared the CPU.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Read screen text:** new Screen block. Pick a window or display and select **Read screen text**; the text is read on this PC with PP-OCRv6_small (Apache-2.0) on ONNX Runtime (CPU), shown in an editable box, and sent with answers only when **Send screen text with answers** is ticked (off by default, reset when you change window). **Watch this window** re-reads it before every answer, manual or automatic. Works with text-only models such as DeepSeek; the image itself is never sent on this path. Side-by-side panels (for example a problem next to a code editor) are read one panel at a time.
+- **Split questions:** if the interviewer pauses mid-question, the parts are joined into one question (within 10 s), and an automatic answer that started too early restarts with the full question when they stop. The default pause before an automatic answer is now 1.5 s (saved settings are kept).
+- **Smaller installer:** Qwen3-ASR **0.6B** is now the bundled default speech engine ("Recommended", 602 MiB). It is 1.7x faster than 1.7B on CPU and needs about 1.2 GB of RAM while listening. **Best accuracy** (Qwen3-ASR 1.7B, 1.4 GiB) is a one-click, hash-checked download in Speech presets. Measured on 1,162 clips: the 0.6B model makes a few more mistakes (English 14.4% vs 13.2%, Mandarin 8.8% vs 6.3%, Russian 18.5% vs 11.8%); see docs/MODELS.md.
+- The Qwen start error now names the memory the selected model needs (3 GB for 0.6B, 5 GB for 1.7B).
+
 ## 0.7.0 — 2026-12-04
 
 - New look: icon title bar, status pills (listening, capture exclusion, active model), first-run checklist, answer cards with the question, a bold direct answer, numbered points, Copy and timing footer.
